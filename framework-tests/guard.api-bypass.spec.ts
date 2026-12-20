@@ -89,24 +89,34 @@ test.describe('redirects', () => {
     expect(localApp.hits).toContainEqual({ method: 'GET', path: target });
   });
 
-  // Known limit (documented in docs/production-guard.md): Chromium does not pass
-  // redirect hops to route handlers, so the hop DOES reach the other host.
-  // The guard detects it and fails the test; it cannot prevent it.
-  test('browser redirect hop to a non-allowed host is detected (not prevented)', async ({ page, foreignApp, guard }) => {
-    guard.expectBlocked('redirect-escaped');
+  // Chromium does not pass redirect hops to route handlers, and on Linux a cross-origin fetch hop is
+  // sometimes not reported at all. The guard therefore follows fetch/XHR redirects itself and checks
+  // every hop before it is sent (docs/production-guard.md).
+  test('browser fetch redirect to a non-allowed host is stopped before the hop', async ({ page, localApp, foreignApp, guard }) => {
+    guard.expectBlocked('redirect-blocked');
     await page.goto('/');
     const target = `${foreignApp.origin}/api/${randomUUID()}`;
-    await page.evaluate(async (url) => fetch(url).then(() => undefined, () => undefined), `/redirect/${randomUUID()}?to=${encodeURIComponent(target)}`);
-    expect(foreignApp.hits.some((h) => target.endsWith(h.path)), 'limit: the hop reaches the network').toBe(true);
-    await expect.poll(() => guard.events.some((e) => e.outcome === 'escaped' && e.category === 'redirect-escaped')).toBe(true);
+    const path = `/redirect/${randomUUID()}?to=${encodeURIComponent(target)}`;
+    const ok = await page.evaluate(async (url) => fetch(url).then(() => true, () => false), path);
+    expect(ok).toBe(false);
+    expect(localApp.hits.some((h) => h.path === path)).toBe(true);
+    expect(foreignApp.hits.some((h) => target.endsWith(h.path))).toBe(false);
+    expect(guard.events.some((e) => e.outcome === 'blocked' && e.category === 'redirect-blocked' && e.url === target)).toBe(true);
   });
 
-   
-  test.fail('an undeclared escaped redirect fails the test at teardown', async ({ page, foreignApp }) => {
+  test('browser fetch redirect within the allowed host is followed', async ({ page, localApp }) => {
+    await page.goto('/');
+    const target = unique();
+    const body = await page.evaluate(async (url) => fetch(url).then((r) => r.json() as Promise<{ ok: boolean }>), `/redirect/${randomUUID()}?to=${encodeURIComponent(target)}`);
+    expect(body.ok).toBe(true);
+    expect(localApp.hits).toContainEqual({ method: 'GET', path: target });
+  });
+
+  // eslint-disable-next-line playwright/expect-expect -- the oracle is the guard's teardown failure (test.fail)
+  test.fail('an undeclared blocked redirect fails the test at teardown', async ({ page, foreignApp }) => {
     await page.goto('/');
     const target = `${foreignApp.origin}/api/${randomUUID()}`;
     await page.evaluate(async (url) => fetch(url).then(() => undefined, () => undefined), `/redirect/${randomUUID()}?to=${encodeURIComponent(target)}`);
-    await expect.poll(() => foreignApp.hits.some((h) => target.endsWith(h.path))).toBe(true);
   });
 });
 

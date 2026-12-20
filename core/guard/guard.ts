@@ -45,6 +45,8 @@ const API_METHODS = ['fetch', 'get', 'head', 'post', 'put', 'patch', 'delete'] a
 type ApiMethod = (typeof API_METHODS)[number];
 const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
 const DEFAULT_MAX_REDIRECTS = 20;
+/** Browser requests whose redirects the guard follows itself (see followRedirects). */
+const FOLLOWED_TYPES: ReadonlySet<string> = new Set(['fetch', 'xhr']);
 
 /** Contexts and request proxies already guarded, so double installation is a no-op. */
 const guardedContexts = new WeakSet<BrowserContext>();
@@ -94,7 +96,7 @@ export class NetworkGuard {
   unexpectedWrites(): GuardEvent[] {
     return this.events.filter((e) => {
       if (!e.category || e.category === 'mocked' || e.category === 'analytics-stubbed' || this.expected.has(e.category)) return false;
-      if (e.outcome === 'escaped') return true;
+      if (e.outcome === 'escaped' || e.category === 'redirect-blocked') return true;
       return (e.outcome === 'blocked' || e.wouldBlock === true) && !READ_METHODS.includes(e.method);
     });
   }
@@ -151,9 +153,9 @@ export class NetworkGuard {
     }
     await context.route('**/*', (route) => this.handleRoute(route));
     await context.routeWebSocket(/.*/, (ws) => this.handleWebSocket(ws));
-    // Redirect hops are not passed to route handlers (observed in Chromium 1.65).
-    // They cannot be stopped here, only detected: record any hop that reached
-    // the network although the policy does not allow it.
+    // Redirect hops are not passed to route handlers (observed in Chromium 1.65). fetch/XHR hops are
+    // followed and checked in handleRoute; for the rest (page navigations) a hop can only be
+    // detected: record any hop that reached the network although the policy does not allow it.
     const onNetwork = (request: Request, reachedNetwork: boolean) => {
       if (!reachedNetwork || !request.redirectedFrom() || this.routedRequests.has(request)) return;
       const { decision, enforced } = this.decide(request.url(), request.method());
@@ -208,7 +210,52 @@ export class NetworkGuard {
     if (decision.action === 'block' || decision.category) {
       this.record({ ...base, outcome: 'allowed', ...(decision.action === 'block' ? { wouldBlock: true } : {}) });
     }
+    if (FOLLOWED_TYPES.has(request.resourceType())) {
+      await this.followRedirects(route, request);
+      return;
+    }
     await route.fallback();
+  }
+
+  /**
+   * fetch/XHR: follow redirects here, one hop at a time, so every hop is checked before it is sent.
+   * The browser only receives the final response. Left to the browser, a hop is not routed and on
+   * Linux Chromium a cross-origin hop is sometimes not even reported (no response, no request
+   * event), so it could neither be stopped nor detected.
+   */
+  private async followRedirects(route: Route, request: Request): Promise<void> {
+    let url = request.url();
+    let method = request.method();
+    let rewritten = false;
+    for (let hop = 0; ; hop++) {
+      let response: APIResponse;
+      try {
+        response = await route.fetch({ url, method, maxRedirects: 0, ...(rewritten ? { postData: '' } : {}) });
+      } catch {
+        await route.abort('failed').catch(() => undefined);
+        return;
+      }
+      const location = response.headers()['location'];
+      if (!REDIRECT_STATUSES.has(response.status()) || !location || hop >= DEFAULT_MAX_REDIRECTS) {
+        await route.fulfill({ response });
+        return;
+      }
+      const status = response.status();
+      url = new URL(location, url).toString();
+      if (status === 303 || ((status === 301 || status === 302) && method === 'POST')) {
+        // Same method rewrite browsers apply; the body is dropped.
+        method = 'GET';
+        rewritten = true;
+      }
+      const { decision, enforced } = this.decide(url, method);
+      const base = { channel: 'browser' as const, method, url, resourceType: request.resourceType(), rule: decision.rule };
+      if (enforced !== 'allow') {
+        this.record({ ...base, outcome: 'blocked', reason: `Redirect hop stopped before it was sent. ${decision.reason}`, category: 'redirect-blocked' });
+        await route.abort('blockedbyclient');
+        return;
+      }
+      if (decision.category) this.record({ ...base, outcome: 'allowed', reason: decision.reason, category: decision.category, ...(decision.action === 'block' ? { wouldBlock: true } : {}) });
+    }
   }
 
   private handleWebSocket(ws: WebSocketRoute): void {
