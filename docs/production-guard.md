@@ -7,7 +7,8 @@ ESLint rules are a review aid on top of it, not network security.
 ## How it works
 - `core/guard/policy.ts` — data-driven decision table (`evaluateRequest`, pure function).
 - `core/guard/guard.ts` — `NetworkGuard`:
-  - browser: `context.route('**/*')` + `context.routeWebSocket()` + redirect-hop detection,
+  - browser: `context.route('**/*')` + `context.routeWebSocket()`; fetch/XHR redirects are followed by the
+    guard and every hop is checked; page-navigation redirect hops are detected,
   - API: a proxy around `APIRequestContext` that checks every call and **every redirect hop**.
 - `core/fixtures/index.ts` installs it automatically:
   - the `context`, `page`, `request` fixtures,
@@ -37,17 +38,21 @@ Declare intended blocks with `guard.expectBlocked('<category>')`.
 | `request` fixture, `page.request`, `context.request` | **blocked** (throws `GuardViolationError`) | server never receives the call |
 | `playwright.request.newContext()`, `browser.newContext()/newPage()` inside a test | **blocked** | server never receives the call |
 | API redirects (`maxRedirects` honoured as hop limit) | **each hop checked** | second host never receives the hop |
-| Browser redirect hops | **detected, NOT prevented** | the hop *does* reach the other host; the guard records `redirect-escaped` and fails the test |
+| Browser fetch/XHR redirect hops | **blocked** (`redirect-blocked`) | the guard follows the redirect itself; the second host never receives the hop (Chromium, Firefox, WebKit) |
+| Page-navigation redirect hops | **detected, NOT prevented** | the hop *does* reach the other host; the guard records `redirect-escaped` and fails the test |
 | WebSockets | **blocked** for non-allowed hosts | Supabase realtime socket closed |
 | `navigator.sendBeacon` | **intercepted** (Chromium) | analytics beacon stubbed |
 | Service worker requests | not routable → **service workers are blocked** | `serviceWorkers: 'block'` |
 | Requests outside Playwright (Node `fetch`, `chromium.launch()` in a script, other processes) | **not covered** | ESLint forbids `chromium`/`playwright` imports in `apps/` |
 | Firefox/WebKit-specific routing differences | not separately verified | guard self-tests run on Chromium |
 
-Why browser redirects cannot be blocked: Chromium does not pass redirect hops to route
-handlers (observed with Playwright 1.65, `framework-tests/guard.api-bypass.spec.ts`).
-In production the first hop of a write is already blocked; the residual risk is a GET
-redirect to another host, or a 307/308 write redirect in ci/staging where writes are allowed.
+Why fetch/XHR redirects are followed by the guard: browsers do not pass redirect hops to route
+handlers, and on Linux Chromium a cross-origin fetch hop is sometimes not reported at all (no
+response or request event; observed with Playwright 1.65 in CI). Left to the browser, such a hop
+could be neither stopped nor detected. The guard therefore fetches fetch/XHR requests itself with
+`maxRedirects: 0`, checks each `Location` against the policy and returns only the final response
+(`framework-tests/guard.api-bypass.spec.ts`). Page navigations are still left to the browser, so
+their hops are only detected; the residual risk is a navigation redirect to another host.
 
 ## Using real backends safely
 ```ts

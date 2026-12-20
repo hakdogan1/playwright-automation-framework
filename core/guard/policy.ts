@@ -17,8 +17,10 @@ export type ViolationCategory =
   | 'unknown-host'
   | 'backend-blocked'
   | 'analytics-stubbed'
-  /** A browser redirect hop to a host the policy does not allow. Detected, not prevented. */
-  | 'redirect-escaped';
+  /** A page navigation redirect hop to a host the policy does not allow. Detected, not prevented. */
+  | 'redirect-escaped'
+  /** A fetch/XHR redirect hop the policy does not allow. Stopped before it reaches the network. */
+  | 'redirect-blocked';
 
 export interface StubResponse {
   status: number;
