@@ -57,6 +57,7 @@ export const test = base.extend<CoreOptions & CoreFixtures>({
       await attachFile(testInfo, 'guard-report.json', JSON.stringify(report, null, 2), 'application/json');
     }
     // Checked here (not in `context`) so browser, API and WebSocket channels are treated alike.
+    await guard.settle();
     const writes = guard.unexpectedWrites();
     if (guardFailOnWrite && writes.length > 0) {
       const lines = writes.map((w) => `  ${w.channel} ${w.method} ${redactUrl(w.url)} (${w.outcome}, ${w.rule})`).join('\n');
@@ -71,6 +72,7 @@ export const test = base.extend<CoreOptions & CoreFixtures>({
 
     await use(context);
 
+    await guard.settle();
     const writes = guard.unexpectedWrites();
     const guardWillFail = guardFailOnWrite && writes.length > 0;
     const failed = testInfo.status !== testInfo.expectedStatus || guardWillFail;

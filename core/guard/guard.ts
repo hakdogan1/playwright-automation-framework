@@ -62,6 +62,9 @@ export class NetworkGuard {
   private readonly mocks: GuardMock[] = [];
   private readonly expected = new Set<ViolationCategory>();
   private readonly routedRequests = new WeakSet<Request>();
+  /** Guarded contexts and their requests still in flight, for settle(). */
+  private readonly contexts = new Set<BrowserContext>();
+  private readonly inFlight = new Map<Request, BrowserContext>();
 
   constructor(
     readonly policy: GuardPolicy,
@@ -105,6 +108,24 @@ export class NetworkGuard {
     return { decision, enforced };
   }
 
+  /**
+   * Waits until the browser requests still in flight have finished, so a redirect hop that escaped
+   * at the very end of a test is recorded before the teardown check. Network events reach this
+   * process after the server has already seen the request (CI run 50685302410: the check ran first
+   * and missed the escape). Bounded: a long-lived request delays the teardown by at most timeoutMs.
+   */
+  async settle(timeoutMs = 2_000): Promise<void> {
+    const deadline = Date.now() + timeoutMs;
+    for (;;) {
+      const left = deadline - Date.now();
+      // A round trip to each open page delivers the network events the browser has already sent.
+      const roundTrips = [...this.contexts].flatMap((c) => c.pages()).map((p) => p.evaluate(() => 0).catch(() => undefined));
+      await Promise.race([Promise.all(roundTrips), new Promise((r) => setTimeout(r, Math.max(left, 0)))]);
+      if (this.inFlight.size === 0 || Date.now() >= deadline) return;
+      await new Promise((r) => setTimeout(r, 50));
+    }
+  }
+
   private record(event: Omit<GuardEvent, 'at'>): void {
     this.events.push({ at: new Date().toISOString(), ...event });
   }
@@ -112,6 +133,15 @@ export class NetworkGuard {
   async installOn(context: BrowserContext, analyticsIds: readonly string[]): Promise<void> {
     if (guardedContexts.has(context)) return;
     guardedContexts.add(context);
+    this.contexts.add(context);
+    context.on('request', (request) => this.inFlight.set(request, context));
+    context.on('requestfinished', (request) => this.inFlight.delete(request));
+    context.on('requestfailed', (request) => this.inFlight.delete(request));
+    context.on('close', () => {
+      this.contexts.delete(context);
+      // A closed context sends no more events for its unfinished requests.
+      for (const [request, owner] of this.inFlight) if (owner === context) this.inFlight.delete(request);
+    });
     if (analyticsIds.length > 0) {
       // GA's documented opt-out flag: gtag stops sending hits for these IDs.
       await context.addInitScript((ids: string[]) => {
