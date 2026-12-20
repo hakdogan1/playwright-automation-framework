@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 /**
  * Invariants of .github/workflows/ci.yml that keep the first push from passing without the
@@ -76,5 +78,60 @@ test.describe('CI workflow: first push cannot skip the baseline approval', () =>
     const triggers = WORKFLOW.slice(WORKFLOW.indexOf('\non:'), WORKFLOW.indexOf('\npermissions:'));
     expect(triggers).not.toContain('pull_request_target');
     expect(WORKFLOW).toMatch(/^permissions:\n {2}contents: read$/m);
+  });
+});
+
+test.describe('CI workflow: approval label and QA Practice gating', () => {
+  const script = stepScript('AI Guard approval label');
+  const SHA = 'a'.repeat(40);
+  const LABEL = { name: 'assertion-change-approved' };
+  const merged = (over: Record<string, unknown> = {}) => ({ merged_at: '2026-12-21T00:00:00Z', base: { ref: 'main' }, merge_commit_sha: SHA, labels: [LABEL], ...over });
+
+  /** Runs the approval step with a stand-in `gh` that prints `pulls` (or fails) and returns its output. */
+  function approval(env: Record<string, string>, pulls: unknown[] | 'fail' = []): { status: number | null; approved: string } {
+    const dir = mkdtempSync(join(tmpdir(), 'ci-approval-'));
+    try {
+      const gh = join(dir, 'gh');
+      writeFileSync(gh, pulls === 'fail' ? '#!/bin/sh\nexit 1\n' : `#!/bin/sh\ncat <<'JSON'\n${JSON.stringify(pulls)}\nJSON\n`);
+      chmodSync(gh, 0o755);
+      const out = join(dir, 'output');
+      writeFileSync(out, '');
+      const r = spawnSync('bash', ['-e', '-c', script], {
+        env: { PATH: `${dir}:${process.env.PATH ?? ''}`, GITHUB_OUTPUT: out, GITHUB_REPOSITORY: 'owner/repo', SHA, REF: 'refs/heads/main', PR_APPROVED: '0', ...env },
+        encoding: 'utf8',
+      });
+      return { status: r.status, approved: /^approved=(.*)$/m.exec(readFileSync(out, 'utf8'))?.[1] ?? '' };
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  test('pull request: the label on the pull request decides', () => {
+    expect(approval({ EVENT: 'pull_request', PR_APPROVED: '1' })).toEqual({ status: 0, approved: '1' });
+    expect(approval({ EVENT: 'pull_request', PR_APPROVED: '0' })).toEqual({ status: 0, approved: '0' });
+  });
+
+  test('push to main: approved only by the labelled, merged pull request of this exact commit', () => {
+    expect(approval({ EVENT: 'push' }, [merged()])).toEqual({ status: 0, approved: '1' });
+    expect(approval({ EVENT: 'push' }, [])).toEqual({ status: 0, approved: '0' });
+    expect(approval({ EVENT: 'push' }, [merged({ labels: [] })])).toEqual({ status: 0, approved: '0' });
+    expect(approval({ EVENT: 'push' }, [merged({ merged_at: null })])).toEqual({ status: 0, approved: '0' });
+    expect(approval({ EVENT: 'push' }, [merged({ base: { ref: 'other' } })])).toEqual({ status: 0, approved: '0' });
+    expect(approval({ EVENT: 'push' }, [merged({ merge_commit_sha: 'b'.repeat(40) })])).toEqual({ status: 0, approved: '0' });
+  });
+
+  test('push elsewhere, manual runs and lookup failures are never approved', () => {
+    expect(approval({ EVENT: 'push', REF: 'refs/heads/feature' }, [merged()])).toEqual({ status: 0, approved: '0' });
+    expect(approval({ EVENT: 'workflow_dispatch', PR_APPROVED: '1' }, [merged()])).toEqual({ status: 0, approved: '0' });
+    expect(approval({ EVENT: 'push' }, 'fail').status).not.toBe(0);
+  });
+
+  test('ai-guard reads the approval step; the label is re-checked when it changes', () => {
+    expect(job('quality')).toContain('AI_GUARD_APPROVED: ${{ steps.approval.outputs.approved }}');
+    expect(WORKFLOW).toContain('types: [opened, synchronize, reopened, labeled, unlabeled]');
+  });
+
+  test('QA Practice runs whenever quality succeeded, also when the baseline job was skipped', () => {
+    expect(job('qa-practice')).toMatch(/^ {4}if: always\(\) && needs\.quality\.result == 'success'$/m);
   });
 });
