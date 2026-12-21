@@ -15,6 +15,8 @@ name: CI
 
 on:
   pull_request:
+    # labeled/unlabeled: adding or removing the approval label re-runs the checks with the new labels.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
   workflow_dispatch:
@@ -97,6 +99,9 @@ jobs:
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - name: AI Guard gate (fail closed)
         env:
@@ -120,17 +125,41 @@ jobs:
       - name: privacy gate (fail-closed publication check)
         run: npm run privacy:check
       # Normal commits and pull requests: unchanged. The root commit is covered by ai-guard-baseline.
+      # Pull request: the label on the pull request. Push to main: the label on the merged pull request
+      # whose merge commit is this commit. Anything else, or no such pull request, is not approved.
+      - name: AI Guard approval label
+        id: approval
+        if: needs.ai-guard-scan.outputs.is_root != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          SHA: ${{ github.sha }}
+          PR_APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'assertion-change-approved') && '1' || '0' }}
+        run: |
+          approved=0
+          if [ "$EVENT" = "pull_request" ]; then
+            approved="$PR_APPROVED"
+          elif [ "$EVENT" = "push" ] && [ "$REF" = "refs/heads/main" ]; then
+            pulls="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/pulls")"
+            approved="$(printf '%s' "$pulls" | jq -r --arg sha "$SHA" '[.[] | select(.merged_at != null and .base.ref == "main" and .merge_commit_sha == $sha and any(.labels[]; .name == "assertion-change-approved"))] | if length > 0 then "1" else "0" end')"
+          fi
+          if [ "$approved" != "1" ]; then approved=0; fi
+          echo "AI Guard approval label: $approved"
+          echo "approved=$approved" >> "$GITHUB_OUTPUT"
       - name: ai-guard (test oracle protection)
         if: needs.ai-guard-scan.outputs.is_root != 'true'
         env:
           AI_GUARD_BASE: ${{ github.event.pull_request.base.sha || 'HEAD~1' }}
-          AI_GUARD_APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'assertion-change-approved') && '1' || '0' }}
+          AI_GUARD_APPROVED: ${{ steps.approval.outputs.approved }}
         run: npm run ai:guard
       - run: npx playwright install --with-deps chromium
       - run: npm run test:framework
 
   qa-practice:
     needs: quality
+    # quality runs with always(), so a skipped baseline job would otherwise skip this job too.
+    if: always() && needs.quality.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:

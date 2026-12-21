@@ -55,7 +55,9 @@ an inspection error is never reported as PASS.
 | Guard code: `.github/workflows/*.yml`, `.github/CODEOWNERS`, `scripts/ai-guard.ts`, `core/ai/*.ts` (added or content changed) | content |
 | Deleted or renamed protected files | git name-status |
 
-Approval: `AI_GUARD_APPROVED=1` (CI: reviewer-applied label `assertion-change-approved`).
+Approval: `AI_GUARD_APPROVED=1` (CI: reviewer-applied label `assertion-change-approved`; on the push to
+`main` CI reads the label of the merged pull request whose merge commit is being checked, and adding or
+removing the label re-runs the pull request checks).
 The first commit of a new repository needs approval once, because every protected file is new
 to the empty tree (intentional `test.fail` self-tests and the config are reported).
 
