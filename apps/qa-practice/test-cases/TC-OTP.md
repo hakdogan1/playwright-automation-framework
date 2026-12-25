@@ -1,6 +1,6 @@
 # OTP Login — test cases
 
-Module: `/ui-elements/otp-login/` · Automated in `apps/qa-practice/tests/otp-login/otp-login.spec.ts`
+Module: `/ui/otp-login/` · Automated in `apps/qa-practice/tests/otp-login/otp-login.spec.ts`
 Source of expected values: QA Practice `OtpLoginWidget` (`forms.tsx`) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/otp-files.data.ts`.
 
 > **Safety.** The OTP is a fixed demo code (`123456`) shown on the page. The widget makes no request, sends no e-mail and writes no storage; TC-OTP-002 checks the network (no request other than GET, no request body; Next.js may prefetch route chunks with GET). The Production Guard reports confirm it.
@@ -12,7 +12,7 @@ Source of expected values: QA Practice `OtpLoginWidget` (`forms.tsx`) at revisio
 ## TC-OTP-001 — Starts idle with six empty digit boxes
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/otp-login/` is open; fresh browser context.
+- **Preconditions:** `/ui/otp-login/` is open; fresh browser context.
 
 **Acceptance criteria**
 - The initial state is idle and accessible.
@@ -26,7 +26,7 @@ Source of expected values: QA Practice `OtpLoginWidget` (`forms.tsx`) at revisio
 ## TC-OTP-002 — Request, type the demo code and verify — without any write request
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/otp-login/` is open; fresh browser context. Request listener attached.
+- **Preconditions:** `/ui/otp-login/` is open; fresh browser context. Request listener attached.
 
 **Acceptance criteria**
 - The happy path works entirely in the browser.
@@ -43,7 +43,7 @@ Source of expected values: QA Practice `OtpLoginWidget` (`forms.tsx`) at revisio
 ## TC-OTP-003 — Fetching without a username is refused (data-driven: empty, whitespace-only)
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/otp-login/` is open; fresh browser context.
+- **Preconditions:** `/ui/otp-login/` is open; fresh browser context.
 
 **Acceptance criteria**
 - A username is required, after trimming.
@@ -57,7 +57,7 @@ Source of expected values: QA Practice `OtpLoginWidget` (`forms.tsx`) at revisio
 ## TC-OTP-004 — Verifying before requesting an OTP is refused
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/otp-login/` is open; fresh browser context.
+- **Preconditions:** `/ui/otp-login/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Verification needs a requested OTP.
@@ -71,7 +71,7 @@ Source of expected values: QA Practice `OtpLoginWidget` (`forms.tsx`) at revisio
 ## TC-OTP-005 — An incomplete code is refused
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/otp-login/` is open; fresh browser context. Username `qa-runner` entered and an OTP requested.
+- **Preconditions:** `/ui/otp-login/` is open; fresh browser context. Username `qa-runner` entered and an OTP requested.
 
 **Acceptance criteria**
 - All six digits are required.
@@ -85,7 +85,7 @@ Source of expected values: QA Practice `OtpLoginWidget` (`forms.tsx`) at revisio
 ## TC-OTP-006 — A wrong code is refused
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/otp-login/` is open; fresh browser context. Username `qa-runner` entered and an OTP requested.
+- **Preconditions:** `/ui/otp-login/` is open; fresh browser context. Username `qa-runner` entered and an OTP requested.
 
 **Acceptance criteria**
 - Only the demo code is accepted.
@@ -99,7 +99,7 @@ Source of expected values: QA Practice `OtpLoginWidget` (`forms.tsx`) at revisio
 ## TC-OTP-007 — A pasted code is spread over the boxes and non-digits are dropped
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/otp-login/` is open; fresh browser context. Username `qa-runner` entered and an OTP requested.
+- **Preconditions:** `/ui/otp-login/` is open; fresh browser context. Username `qa-runner` entered and an OTP requested.
 
 **Acceptance criteria**
 - Pasting into the first box fills the following boxes with digits only.
@@ -115,7 +115,7 @@ Source of expected values: QA Practice `OtpLoginWidget` (`forms.tsx`) at revisio
 ## TC-OTP-008 — A code pasted into the fourth box fills only the remaining boxes
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/otp-login/` is open; fresh browser context. Username `qa-runner` entered and an OTP requested.
+- **Preconditions:** `/ui/otp-login/` is open; fresh browser context. Username `qa-runner` entered and an OTP requested.
 
 **Acceptance criteria**
 - Digits beyond the last box are discarded.
@@ -129,7 +129,7 @@ Source of expected values: QA Practice `OtpLoginWidget` (`forms.tsx`) at revisio
 ## TC-OTP-009 — "Resend OTP" clears the entered digits
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/otp-login/` is open; fresh browser context. Username `qa-runner` entered and an OTP requested.
+- **Preconditions:** `/ui/otp-login/` is open; fresh browser context. Username `qa-runner` entered and an OTP requested.
 
 **Acceptance criteria**
 - A new request starts with empty boxes.
@@ -144,7 +144,7 @@ Source of expected values: QA Practice `OtpLoginWidget` (`forms.tsx`) at revisio
 ## TC-OTP-010 — Editing the username or a digit clears the previous result
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/otp-login/` is open; fresh browser context. Username `qa-runner` entered and an OTP requested.
+- **Preconditions:** `/ui/otp-login/` is open; fresh browser context. Username `qa-runner` entered and an OTP requested.
 
 **Acceptance criteria**
 - A stale result is never shown for changed input.

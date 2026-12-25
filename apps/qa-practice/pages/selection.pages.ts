@@ -1,9 +1,9 @@
 import type { Locator, Page } from '@playwright/test';
 import { moduleHeading, openModule } from '../support/module';
 
-/** /ui-elements/checkbox/ — parent "select all" checkbox with three children. */
+/** /ui/checkbox/ — parent "select all" checkbox with three children. */
 export class CheckboxPage {
-  static readonly path = '/ui-elements/checkbox/';
+  static readonly path = '/ui/checkbox/';
   readonly heading: Locator;
   readonly selectAll: Locator;
   readonly state: Locator;
@@ -24,9 +24,9 @@ export class CheckboxPage {
   }
 }
 
-/** /ui-elements/radio/ — "Plan tier" radio group. */
+/** /ui/radio/ — "Plan tier" radio group. */
 export class RadioPage {
-  static readonly path = '/ui-elements/radio/';
+  static readonly path = '/ui/radio/';
   readonly heading: Locator;
   readonly group: Locator;
   readonly selected: Locator;
@@ -46,9 +46,9 @@ export class RadioPage {
   }
 }
 
-/** /ui-elements/multi-select/ — toggle buttons that add removable chips. */
+/** /ui/multi-select/ — toggle buttons that add removable chips. */
 export class MultiSelectPage {
-  static readonly path = '/ui-elements/multi-select/';
+  static readonly path = '/ui/multi-select/';
   readonly heading: Locator;
   readonly picker: Locator;
   readonly options: Locator;

@@ -2,9 +2,9 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { Combobox } from '../components/combobox.component';
 import { waitForHydration } from '../support/ready';
 
-/** /ui-elements/select/ — native single select. */
+/** /ui/select/ — native single select. */
 export class NativeSelectPage {
-  static readonly path = '/ui-elements/select/';
+  static readonly path = '/ui/select/';
 
   readonly heading: Locator;
   readonly select: Locator;
@@ -23,9 +23,9 @@ export class NativeSelectPage {
   }
 }
 
-/** /ui-elements/searchable-select/ — custom country combobox. */
+/** /ui/searchable-select/ — custom country combobox. */
 export class SearchableSelectPage {
-  static readonly path = '/ui-elements/searchable-select/';
+  static readonly path = '/ui/searchable-select/';
 
   readonly heading: Locator;
   readonly country: Combobox;

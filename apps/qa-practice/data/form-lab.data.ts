@@ -24,7 +24,7 @@ export interface LabFormDefinition<F extends string = string> {
 
 const def = <F extends string>(slug: string, title: string, submitLabel: string, fields: Record<F, string>): LabFormDefinition<F> => ({
   slug,
-  path: `/ui-elements/${slug}/`,
+  path: `/ui/${slug}/`,
   title,
   submitLabel,
   fields,

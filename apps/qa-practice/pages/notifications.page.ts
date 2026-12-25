@@ -4,9 +4,9 @@ import { moduleHeading, openModule } from '../support/module';
 
 export type NotificationKind = 'success' | 'info' | 'warning' | 'error';
 
-/** /ui-elements/notifications/ — toasts with auto-dismiss (success/info 3.2 s, warning 4.5 s; error stays). */
+/** /ui/notifications/ — toasts with auto-dismiss (success/info 3.2 s, warning 4.5 s; error stays). */
 export class NotificationsPage {
-  static readonly path = '/ui-elements/notifications/';
+  static readonly path = '/ui/notifications/';
   readonly heading: Locator;
   readonly region: Locator;
   readonly emptyState: Locator;

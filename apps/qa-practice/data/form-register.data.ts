@@ -1,5 +1,5 @@
 /**
- * Form Register (/ui-elements/form-register/) — expectations read from the app source
+ * Form Register (/ui/form-register/) — expectations read from the app source
  * (`form-lab.tsx`, QA Practice revision 3d14d23; identical in the local build d856264).
  * All values are synthetic: no real person, a reserved `.test` mail domain, no real password.
  */

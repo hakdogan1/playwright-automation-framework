@@ -3,12 +3,12 @@ import { FRAMES, SUPPORT_FORM } from '../data/iframes.data';
 import { moduleHeading, openModule } from '../support/module';
 
 /**
- * /ui-elements/iframes/ — an embedded demo site and a support form, both inline `srcdoc` frames.
+ * /ui/iframes/ — an embedded demo site and a support form, both inline `srcdoc` frames.
  * The support form posts a message to the parent window, which counts the submissions.
  * Elements inside a frame are reached only through its frame locator (never from `page`).
  */
 export class IframesPage {
-  static readonly path = '/ui-elements/iframes/';
+  static readonly path = '/ui/iframes/';
   readonly heading: Locator;
   readonly shell: Locator;
   readonly siteFrameElement: Locator;

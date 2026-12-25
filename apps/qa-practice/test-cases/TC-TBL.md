@@ -1,12 +1,12 @@
 # Static Table — test cases
 
-Module: `/ui-elements/static-table/` · Automated in `apps/qa-practice/tests/tables/static-table.spec.ts`
+Module: `/ui/static-table/` · Automated in `apps/qa-practice/tests/tables/static-table.spec.ts`
 Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-practice/data/ui-modules.data.ts`).
 
 ## TC-TBL-001 — The table shows the expected columns and rows
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/static-table/` is open; fresh browser context.
+- **Preconditions:** `/ui/static-table/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Fixed columns and four users.
@@ -20,7 +20,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-TBL-002 — Each row has the right role and status
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/static-table/` is open; fresh browser context.
+- **Preconditions:** `/ui/static-table/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Cells are found by column header and row content, not by index.
@@ -34,7 +34,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-TBL-003 — View reports the row it belongs to
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/static-table/` is open; fresh browser context.
+- **Preconditions:** `/ui/static-table/` is open; fresh browser context.
 
 **Acceptance criteria**
 - The row action acts on its own row.
@@ -48,7 +48,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-TBL-004 — Every email in the table is unique
 - **Type:** Edge
 - **Priority:** P3
-- **Preconditions:** `/ui-elements/static-table/` is open; fresh browser context.
+- **Preconditions:** `/ui/static-table/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Data integrity of the Email column.

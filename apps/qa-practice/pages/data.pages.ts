@@ -3,9 +3,9 @@ import { DataTable } from '../components/data-table.component';
 import { Paginator } from '../components/paginator.component';
 import { moduleHeading, openModule } from '../support/module';
 
-/** /ui-elements/static-table/ — fixed users table with a View action per row. */
+/** /ui/static-table/ — fixed users table with a View action per row. */
 export class StaticTablePage {
-  static readonly path = '/ui-elements/static-table/';
+  static readonly path = '/ui/static-table/';
   readonly heading: Locator;
   readonly table: DataTable;
   readonly lastAction: Locator;
@@ -26,9 +26,9 @@ export class StaticTablePage {
   }
 }
 
-/** /ui-elements/pagination/ — 15 records, 5 per page. */
+/** /ui/pagination/ — 15 records, 5 per page. */
 export class PaginationPage {
-  static readonly path = '/ui-elements/pagination/';
+  static readonly path = '/ui/pagination/';
   readonly heading: Locator;
   readonly records: Locator;
   readonly currentPage: Locator;

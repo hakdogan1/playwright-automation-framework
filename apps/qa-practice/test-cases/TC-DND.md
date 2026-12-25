@@ -1,12 +1,12 @@
 # Drag & Drop — test cases
 
-Module: `/ui-elements/drag-drop/` · Automated in `apps/qa-practice/tests/drag-drop/drag-drop.spec.ts`
+Module: `/ui/drag-drop/` · Automated in `apps/qa-practice/tests/drag-drop/drag-drop.spec.ts`
 Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-practice/data/phase2c.data.ts`).
 
 ## TC-DND-001 — The board starts with the expected cards per column
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/drag-drop/` is open; fresh browser context (board state is not persisted).
+- **Preconditions:** `/ui/drag-drop/` is open; fresh browser context (board state is not persisted).
 
 **Acceptance criteria**
 - Initial board matches the seed.
@@ -20,7 +20,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DND-002 — Dragging a card to another column moves it to the end
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/drag-drop/` is open; fresh browser context (board state is not persisted).
+- **Preconditions:** `/ui/drag-drop/` is open; fresh browser context (board state is not persisted).
 
 **Acceptance criteria**
 - A drop appends the card to the target column.
@@ -34,7 +34,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DND-003 — Cards can be moved back and forth without duplication
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/drag-drop/` is open; fresh browser context (board state is not persisted).
+- **Preconditions:** `/ui/drag-drop/` is open; fresh browser context (board state is not persisted).
 
 **Acceptance criteria**
 - A card exists exactly once after repeated moves.
@@ -48,7 +48,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DND-004 — Dropping a card on its own column moves it to the end
 - **Type:** Edge
 - **Priority:** P3
-- **Preconditions:** `/ui-elements/drag-drop/` is open; fresh browser context (board state is not persisted).
+- **Preconditions:** `/ui/drag-drop/` is open; fresh browser context (board state is not persisted).
 
 **Acceptance criteria**
 - Same-column drop re-appends.
@@ -62,7 +62,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DND-005 — Dropping outside any column changes nothing
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/drag-drop/` is open; fresh browser context (board state is not persisted).
+- **Preconditions:** `/ui/drag-drop/` is open; fresh browser context (board state is not persisted).
 
 **Acceptance criteria**
 - Drops outside drop zones are ignored.
@@ -76,7 +76,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DND-006 — Every card can end up in one column
 - **Type:** Edge
 - **Priority:** P3
-- **Preconditions:** `/ui-elements/drag-drop/` is open; fresh browser context (board state is not persisted).
+- **Preconditions:** `/ui/drag-drop/` is open; fresh browser context (board state is not persisted).
 
 **Acceptance criteria**
 - A column can hold all cards; others can be empty.

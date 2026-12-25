@@ -1,12 +1,12 @@
 # Radio Buttons — test cases
 
-Module: `/ui-elements/radio/` · Automated in `apps/qa-practice/tests/radio/radio.spec.ts`
+Module: `/ui/radio/` · Automated in `apps/qa-practice/tests/radio/radio.spec.ts`
 Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-practice/data/ui-modules.data.ts`).
 
 ## TC-RAD-001 — The plan group defaults to Starter
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/radio/` is open; fresh browser context.
+- **Preconditions:** `/ui/radio/` is open; fresh browser context.
 
 **Acceptance criteria**
 - The "Plan tier" group offers three plans with Starter selected.
@@ -20,7 +20,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-RAD-002 — Choosing a plan selects only that option
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/radio/` is open; fresh browser context.
+- **Preconditions:** `/ui/radio/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Exactly one plan is selected at a time.
@@ -34,7 +34,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-RAD-003 — Clicking the selected option keeps it selected
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/radio/` is open; fresh browser context.
+- **Preconditions:** `/ui/radio/` is open; fresh browser context.
 
 **Acceptance criteria**
 - A radio cannot be deselected by clicking it again.
@@ -48,7 +48,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-RAD-004 — Arrow keys move the selection within the group
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/radio/` is open; fresh browser context.
+- **Preconditions:** `/ui/radio/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Native keyboard behaviour of a radio group is preserved.

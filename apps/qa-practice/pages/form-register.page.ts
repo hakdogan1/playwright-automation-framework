@@ -17,12 +17,12 @@ const FIELD_IDS: Record<keyof Registration, string> = {
 };
 
 /**
- * /ui-elements/form-register/ — client-side register form (no network, no account is created).
+ * /ui/form-register/ — client-side register form (no network, no account is created).
  * Timers are always faked and paused (page.clock) so the 360 ms validation delay is advanced
  * exactly instead of being waited for in real time.
  */
 export class FormRegisterPage {
-  static readonly path = '/ui-elements/form-register/';
+  static readonly path = '/ui/form-register/';
   readonly heading: Locator;
   readonly form: LabForm;
 

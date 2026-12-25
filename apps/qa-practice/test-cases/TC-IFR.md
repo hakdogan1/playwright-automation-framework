@@ -1,6 +1,6 @@
 # Iframes — test cases
 
-Module: `/ui-elements/iframes/` · Automated in `apps/qa-practice/tests/iframes/iframes.spec.ts`
+Module: `/ui/iframes/` · Automated in `apps/qa-practice/tests/iframes/iframes.spec.ts`
 Source of expected values: QA Practice `IframesWidget` (`data.tsx`) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/iframes.data.ts`.
 
 > **Frame sources.** Both frames are inline `srcdoc` documents (`about:srcdoc`, no `src`), so nothing is loaded from another origin and the Production Guard allowlist needs no frame host. TC-IFR-007 asserts this.
@@ -12,7 +12,7 @@ Source of expected values: QA Practice `IframesWidget` (`data.tsx`) at revision 
 ## TC-IFR-001 — Both frames render their documents and the parent counter starts at 0
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/iframes/` is open; fresh browser context.
+- **Preconditions:** `/ui/iframes/` is open; fresh browser context.
 
 **Acceptance criteria**
 - The embedded site frame and the support form frame are present, titled and rendered; the parent shows the submission counter.
@@ -26,7 +26,7 @@ Source of expected values: QA Practice `IframesWidget` (`data.tsx`) at revision 
 ## TC-IFR-002 — Frame content is reachable only through its frame
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/iframes/` is open; fresh browser context.
+- **Preconditions:** `/ui/iframes/` is open; fresh browser context.
 
 **Acceptance criteria**
 - The frame boundary is real: frame elements are not part of the parent document, and parent elements are not part of a frame.
@@ -41,7 +41,7 @@ Source of expected values: QA Practice `IframesWidget` (`data.tsx`) at revision 
 ## TC-IFR-003 — The embedded site shows its navigation, practice areas and call to action
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/iframes/` is open; fresh browser context.
+- **Preconditions:** `/ui/iframes/` is open; fresh browser context.
 
 **Acceptance criteria**
 - The site frame renders the full mock page.
@@ -55,7 +55,7 @@ Source of expected values: QA Practice `IframesWidget` (`data.tsx`) at revision 
 ## TC-IFR-004 — Sending a message from the support frame increments the parent counter
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/iframes/` is open; fresh browser context; message recorder active.
+- **Preconditions:** `/ui/iframes/` is open; fresh browser context; message recorder active.
 
 **Acceptance criteria**
 - A submission inside the frame reaches the parent window, which updates its counter.
@@ -70,7 +70,7 @@ Source of expected values: QA Practice `IframesWidget` (`data.tsx`) at revision 
 ## TC-IFR-005 — Each submission is counted once
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/iframes/` is open; fresh browser context; message recorder active.
+- **Preconditions:** `/ui/iframes/` is open; fresh browser context; message recorder active.
 
 **Acceptance criteria**
 - The counter equals the number of submissions; no submission is lost or counted twice.
@@ -84,7 +84,7 @@ Source of expected values: QA Practice `IframesWidget` (`data.tsx`) at revision 
 ## TC-IFR-006 — Typing or pressing Enter does not send; only the button does
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/iframes/` is open; fresh browser context; message recorder active.
+- **Preconditions:** `/ui/iframes/` is open; fresh browser context; message recorder active.
 
 **Acceptance criteria**
 - The support form has no `<form>`; only the button sends.
@@ -99,7 +99,7 @@ Source of expected values: QA Practice `IframesWidget` (`data.tsx`) at revision 
 ## TC-IFR-007 — Both frames are inline documents and load nothing over the network
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/iframes/` is open; fresh browser context; request listener attached before a reload.
+- **Preconditions:** `/ui/iframes/` is open; fresh browser context; request listener attached before a reload.
 
 **Acceptance criteria**
 - The frames are self-contained: no `src`, an inline `srcdoc`, and no request from either frame.
@@ -114,7 +114,7 @@ Source of expected values: QA Practice `IframesWidget` (`data.tsx`) at revision 
 ## TC-IFR-008 — Markup and special characters are sent as plain text
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/iframes/` is open; fresh browser context; message recorder active.
+- **Preconditions:** `/ui/iframes/` is open; fresh browser context; message recorder active.
 
 **Acceptance criteria**
 - Input text crosses the frame boundary unchanged and is never rendered as HTML.

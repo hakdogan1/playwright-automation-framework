@@ -1,6 +1,6 @@
 # Dropdowns — test cases
 
-Modules: `/ui-elements/select/` (native select) and `/ui-elements/searchable-select/` (custom combobox)
+Modules: `/ui/select/` (native select) and `/ui/searchable-select/` (custom combobox)
 Automated in `apps/qa-practice/tests/dropdowns/dropdowns.spec.ts`
 
 ## TC-DDL-001 — Native select defaults to Playwright and lists the supported tools
@@ -12,7 +12,7 @@ Automated in `apps/qa-practice/tests/dropdowns/dropdowns.spec.ts`
 - Default value is Playwright; the option list is exactly the five supported tools in order.
 
 **Steps**
-1. Open `/ui-elements/select/`.
+1. Open `/ui/select/`.
 2. Inspect the "Preferred QA tool" select.
 
 **Expected result**
@@ -42,7 +42,7 @@ Automated in `apps/qa-practice/tests/dropdowns/dropdowns.spec.ts`
 - Nothing is selected initially; focusing opens the full list.
 
 **Steps**
-1. Open `/ui-elements/searchable-select/`.
+1. Open `/ui/searchable-select/`.
 2. Focus the Country field.
 
 **Expected result**

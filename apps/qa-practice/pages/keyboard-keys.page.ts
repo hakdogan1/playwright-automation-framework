@@ -4,12 +4,12 @@ import { pauseClock } from '../support/clock';
 import { moduleHeading, openModule } from '../support/module';
 
 /**
- * /ui-elements/keyboard-keys/ — typing playground, OTP, debounced search,
+ * /ui/keyboard-keys/ — typing playground, OTP, debounced search,
  * password strength, phone mask and a disabled input.
  * Most inputs in the app have no labels, so test ids are the stable hooks.
  */
 export class KeyboardKeysPage {
-  static readonly path = '/ui-elements/keyboard-keys/';
+  static readonly path = '/ui/keyboard-keys/';
   readonly heading: Locator;
   readonly liveInput: Locator;
   readonly liveDetails: Locator;

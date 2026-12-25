@@ -3,9 +3,9 @@ import { OtpInput } from '../components/otp-input.component';
 import { captureDownload, objectUrlLog, recordObjectUrls, type CapturedDownload } from '../support/downloads';
 import { moduleHeading, openModule } from '../support/module';
 
-/** /ui-elements/otp-login/ — username, "Fetch OTP", six digit boxes and "Verify OTP" (client-only demo). */
+/** /ui/otp-login/ — username, "Fetch OTP", six digit boxes and "Verify OTP" (client-only demo). */
 export class OtpLoginPage {
-  static readonly path = '/ui-elements/otp-login/';
+  static readonly path = '/ui/otp-login/';
   readonly heading: Locator;
   readonly form: Locator;
   readonly username: Locator;
@@ -34,9 +34,9 @@ export class OtpLoginPage {
   }
 }
 
-/** /ui-elements/pdf-download/ — one button that downloads a fixed PDF built as a Blob (no network). */
+/** /ui/pdf-download/ — one button that downloads a fixed PDF built as a Blob (no network). */
 export class PdfDownloadPage {
-  static readonly path = '/ui-elements/pdf-download/';
+  static readonly path = '/ui/pdf-download/';
   readonly heading: Locator;
   readonly button: Locator;
   readonly result: Locator;
@@ -62,9 +62,9 @@ export class PdfDownloadPage {
   }
 }
 
-/** /ui-elements/generate-text-file/ — a textarea whose content is downloaded as a .txt Blob (no network). */
+/** /ui/generate-text-file/ — a textarea whose content is downloaded as a .txt Blob (no network). */
 export class GenerateTextFilePage {
-  static readonly path = '/ui-elements/generate-text-file/';
+  static readonly path = '/ui/generate-text-file/';
   readonly heading: Locator;
   readonly text: Locator;
   readonly button: Locator;

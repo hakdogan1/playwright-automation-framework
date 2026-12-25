@@ -1,6 +1,6 @@
 # Inputs — test cases
 
-Module: `/ui-elements/inputs/` · Automated in `apps/qa-practice/tests/inputs/inputs.spec.ts`
+Module: `/ui/inputs/` · Automated in `apps/qa-practice/tests/inputs/inputs.spec.ts`
 Test data: `apps/qa-practice/data/inputs.data.ts` (synthetic, `@example.test` only).
 
 ## TC-INP-001 — The form renders empty and waits for input
@@ -13,7 +13,7 @@ Test data: `apps/qa-practice/data/inputs.data.ts` (synthetic, `@example.test` on
 - No result and no rule state is shown before interaction.
 
 **Steps**
-1. Open `/ui-elements/inputs/`.
+1. Open `/ui/inputs/`.
 
 **Expected result**
 - Email and password fields are empty, password type is `password`.

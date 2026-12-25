@@ -1,12 +1,12 @@
 # Tabs — test cases
 
-Module: `/ui-elements/tabs/` · Automated in `apps/qa-practice/tests/tabs/tabs.spec.ts`
+Module: `/ui/tabs/` · Automated in `apps/qa-practice/tests/tabs/tabs.spec.ts`
 Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-practice/data/ui-modules.data.ts`).
 
 ## TC-TAB-001 — Overview is active on load
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/tabs/` is open; fresh browser context.
+- **Preconditions:** `/ui/tabs/` is open; fresh browser context.
 
 **Acceptance criteria**
 - The "Project tabs" tablist shows three tabs with Overview selected.
@@ -21,7 +21,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-TAB-002 — Selecting a tab shows its panel and updates the URL hash
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/tabs/` is open; fresh browser context.
+- **Preconditions:** `/ui/tabs/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Selecting a tab switches the panel and mirrors the tab in the URL hash.
@@ -36,7 +36,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-TAB-003 — A deep link with a hash opens that tab
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/tabs/` is open; fresh browser context.
+- **Preconditions:** `/ui/tabs/` is open; fresh browser context.
 
 **Acceptance criteria**
 - A URL hash selects the tab on load.
@@ -50,7 +50,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-TAB-004 — An unknown hash falls back to Overview
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/tabs/` is open; fresh browser context.
+- **Preconditions:** `/ui/tabs/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Invalid hashes are ignored.
@@ -64,7 +64,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-TAB-005 — A focused tab is activated with Enter
 - **Type:** Edge
 - **Priority:** P3
-- **Preconditions:** `/ui-elements/tabs/` is open; fresh browser context.
+- **Preconditions:** `/ui/tabs/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Tabs are keyboard operable.

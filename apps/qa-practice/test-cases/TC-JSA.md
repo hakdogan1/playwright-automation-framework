@@ -1,12 +1,12 @@
 # JavaScript Alerts — test cases
 
-Module: `/ui-elements/javascript-alerts/` · Automated in `apps/qa-practice/tests/javascript-alerts/javascript-alerts.spec.ts`
+Module: `/ui/javascript-alerts/` · Automated in `apps/qa-practice/tests/javascript-alerts/javascript-alerts.spec.ts`
 Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-practice/data/ui-modules.data.ts`).
 
 ## TC-JSA-001 — No dialog has been handled on load
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/javascript-alerts/` is open; fresh browser context.
+- **Preconditions:** `/ui/javascript-alerts/` is open; fresh browser context.
 
 **Acceptance criteria**
 - The result panel starts empty.
@@ -20,7 +20,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-JSA-002 — An alert is shown and accepted
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/javascript-alerts/` is open; fresh browser context.
+- **Preconditions:** `/ui/javascript-alerts/` is open; fresh browser context.
 
 **Acceptance criteria**
 - The alert button opens a native alert with the expected message.
@@ -34,7 +34,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-JSA-003 — A confirm is reported as accepted or dismissed
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/javascript-alerts/` is open; fresh browser context.
+- **Preconditions:** `/ui/javascript-alerts/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Both confirm outcomes are recorded.
@@ -48,7 +48,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-JSA-004 — A required prompt rejects an empty value and re-asks
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/javascript-alerts/` is open; fresh browser context.
+- **Preconditions:** `/ui/javascript-alerts/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Whitespace-only input is rejected with a warning and the prompt is shown again.
@@ -64,7 +64,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-JSA-005 — Dismissing the required prompt is reported as dismissed
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/javascript-alerts/` is open; fresh browser context.
+- **Preconditions:** `/ui/javascript-alerts/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Cancelling the prompt is not an error loop.
@@ -78,7 +78,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-JSA-006 — The optional prompt accepts an empty value
 - **Type:** Edge
 - **Priority:** P3
-- **Preconditions:** `/ui-elements/javascript-alerts/` is open; fresh browser context.
+- **Preconditions:** `/ui/javascript-alerts/` is open; fresh browser context.
 
 **Acceptance criteria**
 - An empty optional note is valid.

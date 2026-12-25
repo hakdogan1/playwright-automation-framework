@@ -1,6 +1,6 @@
 # Date Picker — test cases
 
-Module: `/ui-elements/date-picker/` · Automated in `apps/qa-practice/tests/date-picker/date-picker.spec.ts`
+Module: `/ui/date-picker/` · Automated in `apps/qa-practice/tests/date-picker/date-picker.spec.ts`
 Source of expected values: QA Practice `DatePickerWidget` (`forms.tsx`) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/embed-dates.data.ts`. Time formatting: `lib/datetime-display.ts`.
 
 > **Today.** Fixed with `page.clock.setFixedTime('2026-01-15T12:00:00Z')` (TC-DTP-006: 2028-02-15), as for the Date Range Picker. `Date` only; timers and animation frames stay real.
@@ -10,7 +10,7 @@ Source of expected values: QA Practice `DatePickerWidget` (`forms.tsx`) at revis
 ## TC-DTP-001 — Starts empty and the calendar shows the current month
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/date-picker/` is open; today = 15 January 2026; fresh browser context.
+- **Preconditions:** `/ui/date-picker/` is open; today = 15 January 2026; fresh browser context.
 
 **Acceptance criteria**
 - Initial state and calendar of the current month.
@@ -26,7 +26,7 @@ Source of expected values: QA Practice `DatePickerWidget` (`forms.tsx`) at revis
 ## TC-DTP-002 — Picking a day fills the combined field and closes the calendar
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/date-picker/` is open; today = 15 January 2026; fresh browser context.
+- **Preconditions:** `/ui/date-picker/` is open; today = 15 January 2026; fresh browser context.
 
 **Acceptance criteria**
 - A pick sets the date and closes the calendar.
@@ -40,7 +40,7 @@ Source of expected values: QA Practice `DatePickerWidget` (`forms.tsx`) at revis
 ## TC-DTP-003 — The time is applied before and after the day is picked
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/date-picker/` is open; today = 15 January 2026; fresh browser context.
+- **Preconditions:** `/ui/date-picker/` is open; today = 15 January 2026; fresh browser context.
 
 **Acceptance criteria**
 - The field always uses the current time input.
@@ -55,7 +55,7 @@ Source of expected values: QA Practice `DatePickerWidget` (`forms.tsx`) at revis
 ## TC-DTP-004 — Picking another day replaces the date
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/date-picker/` is open; today = 15 January 2026; fresh browser context.
+- **Preconditions:** `/ui/date-picker/` is open; today = 15 January 2026; fresh browser context.
 
 **Acceptance criteria**
 - Only one date is kept.
@@ -69,7 +69,7 @@ Source of expected values: QA Practice `DatePickerWidget` (`forms.tsx`) at revis
 ## TC-DTP-005 — A day in another month and year can be picked, and the calendar reopens there
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/date-picker/` is open; today = 15 January 2026; fresh browser context.
+- **Preconditions:** `/ui/date-picker/` is open; today = 15 January 2026; fresh browser context.
 
 **Acceptance criteria**
 - Navigation crosses the year; the viewed month is kept.
@@ -84,7 +84,7 @@ Source of expected values: QA Practice `DatePickerWidget` (`forms.tsx`) at revis
 ## TC-DTP-006 — 29 February exists in a leap year
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/date-picker/` opened with today = 15 February 2028.
+- **Preconditions:** `/ui/date-picker/` opened with today = 15 February 2028.
 
 **Acceptance criteria**
 - February 2028 has 29 days.
@@ -98,7 +98,7 @@ Source of expected values: QA Practice `DatePickerWidget` (`forms.tsx`) at revis
 ## TC-DTP-007 — Changing the time or closing the calendar without a day leaves the field empty
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/date-picker/` is open; today = 15 January 2026; fresh browser context.
+- **Preconditions:** `/ui/date-picker/` is open; today = 15 January 2026; fresh browser context.
 
 **Acceptance criteria**
 - A time alone never creates a value.

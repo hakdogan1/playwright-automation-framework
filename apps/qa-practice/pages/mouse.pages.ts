@@ -2,9 +2,9 @@ import type { Locator, Page } from '@playwright/test';
 import { ContextMenu } from '../components/context-menu.component';
 import { moduleHeading, openModule } from '../support/module';
 
-/** /ui-elements/double-click/ — double-click a label to edit it inline. */
+/** /ui/double-click/ — double-click a label to edit it inline. */
 export class DoubleClickPage {
-  static readonly path = '/ui-elements/double-click/';
+  static readonly path = '/ui/double-click/';
   readonly heading: Locator;
   readonly label: Locator;
   readonly editor: Locator;
@@ -24,9 +24,9 @@ export class DoubleClickPage {
   }
 }
 
-/** /ui-elements/right-click/ — right-click a target to open a custom menu. */
+/** /ui/right-click/ — right-click a target to open a custom menu. */
 export class RightClickPage {
-  static readonly path = '/ui-elements/right-click/';
+  static readonly path = '/ui/right-click/';
   readonly heading: Locator;
   readonly target: Locator;
   readonly selection: Locator;

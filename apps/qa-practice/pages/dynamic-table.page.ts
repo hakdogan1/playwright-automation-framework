@@ -2,17 +2,17 @@ import type { Locator, Page } from '@playwright/test';
 import { DataTable } from '../components/data-table.component';
 import { moduleHeading, openModule } from '../support/module';
 
-/** A route that renders the dynamic table widget: /ui-elements/dynamic-table/ and /ui-elements/tables/ (same `DynamicTableWidget`). */
+/** A route that renders the dynamic table widget: /ui/dynamic-table/ and /ui/tables/ (same `DynamicTableWidget`). */
 export interface DynamicTableRoute {
   path: string;
   title: string;
 }
 
-/** /ui-elements/dynamic-table/ — searchable, filterable, sortable, editable users table (4 rows per page). */
+/** /ui/dynamic-table/ — searchable, filterable, sortable, editable users table (4 rows per page). */
 export class DynamicTablePage {
-  static readonly path = '/ui-elements/dynamic-table/';
+  static readonly path = '/ui/dynamic-table/';
   static readonly dynamicTableRoute: DynamicTableRoute = { path: DynamicTablePage.path, title: 'Dynamic Table' };
-  static readonly tablesRoute: DynamicTableRoute = { path: '/ui-elements/tables/', title: 'Tables' };
+  static readonly tablesRoute: DynamicTableRoute = { path: '/ui/tables/', title: 'Tables' };
   readonly heading: Locator;
   readonly search: Locator;
   readonly statusFilter: Locator;

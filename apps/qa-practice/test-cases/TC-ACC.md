@@ -1,12 +1,12 @@
 # Accordions — test cases
 
-Module: `/ui-elements/accordions/` · Automated in `apps/qa-practice/tests/accordions/accordions.spec.ts`
+Module: `/ui/accordions/` · Automated in `apps/qa-practice/tests/accordions/accordions.spec.ts`
 Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-practice/data/ui-modules.data.ts`).
 
 ## TC-ACC-001 — Account is expanded by default, the others collapsed
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/accordions/` is open; fresh browser context.
+- **Preconditions:** `/ui/accordions/` is open; fresh browser context.
 
 **Acceptance criteria**
 - One section is open on load.
@@ -21,7 +21,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-ACC-002 — Opening a section closes the previously open one
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/accordions/` is open; fresh browser context.
+- **Preconditions:** `/ui/accordions/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Single-open behaviour.
@@ -35,7 +35,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-ACC-003 — Clicking the open section collapses it
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/accordions/` is open; fresh browser context.
+- **Preconditions:** `/ui/accordions/` is open; fresh browser context.
 
 **Acceptance criteria**
 - All sections can be closed.
@@ -49,7 +49,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-ACC-004 — Each header controls exactly its own panel
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/accordions/` is open; fresh browser context.
+- **Preconditions:** `/ui/accordions/` is open; fresh browser context.
 
 **Acceptance criteria**
 - aria-controls points to the panel that is shown.

@@ -1,12 +1,12 @@
 # Keyboard Keys — test cases
 
-Module: `/ui-elements/keyboard-keys/` · Automated in `apps/qa-practice/tests/keyboard-keys/keyboard-keys.spec.ts`
+Module: `/ui/keyboard-keys/` · Automated in `apps/qa-practice/tests/keyboard-keys/keyboard-keys.spec.ts`
 Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-practice/data/phase2c.data.ts`).
 
 ## TC-KEY-001 — The playground reports typing, last key and validation
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/keyboard-keys/` is open; fresh browser context. "Show live keyboard details" expanded.
+- **Preconditions:** `/ui/keyboard-keys/` is open; fresh browser context. "Show live keyboard details" expanded.
 
 **Acceptance criteria**
 - Metrics react to real key events.
@@ -21,7 +21,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-KEY-002 — Validation stays Invalid below 12 characters or without a digit
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/keyboard-keys/` is open; fresh browser context.
+- **Preconditions:** `/ui/keyboard-keys/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Valid needs ≥12 characters, a letter and a digit (400 ms debounce).
@@ -37,7 +37,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-KEY-003 — OTP boxes auto-advance and accept digits only
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/keyboard-keys/` is open; fresh browser context.
+- **Preconditions:** `/ui/keyboard-keys/` is open; fresh browser context.
 
 **Acceptance criteria**
 - A digit moves focus forward; a non-digit is dropped.
@@ -51,7 +51,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-KEY-004 — Backspace in an empty OTP box moves focus back
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/keyboard-keys/` is open; fresh browser context.
+- **Preconditions:** `/ui/keyboard-keys/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Backspace on an empty box focuses the previous box without clearing it.
@@ -66,7 +66,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-KEY-005 — Search shows a spinner, then debounced results
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/keyboard-keys/` is open; fresh browser context. Fake clock installed and paused (only advance() moves time).
+- **Preconditions:** `/ui/keyboard-keys/` is open; fresh browser context. Fake clock installed and paused (only advance() moves time).
 
 **Acceptance criteria**
 - Results appear only after the 550 ms debounce.
@@ -82,7 +82,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-KEY-006 — A search without "play" reports no strong matches
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/keyboard-keys/` is open; fresh browser context. Fake clock installed and paused (only advance() moves time).
+- **Preconditions:** `/ui/keyboard-keys/` is open; fresh browser context. Fake clock installed and paused (only advance() moves time).
 
 **Acceptance criteria**
 - Non-matching queries give a single message.
@@ -97,7 +97,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-KEY-007 — Password strength scoring (data-driven: 4 rows)
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/keyboard-keys/` is open; fresh browser context.
+- **Preconditions:** `/ui/keyboard-keys/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Score label follows the documented 0–4 scale.
@@ -111,7 +111,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-KEY-008 — Phone mask formats digits, strips letters and stops at 10 digits
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/keyboard-keys/` is open; fresh browser context.
+- **Preconditions:** `/ui/keyboard-keys/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Mask (XXX) XXX-XXXX; letters ignored; max 10 digits.
@@ -125,7 +125,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-KEY-009 — The disabled input cannot be edited
 - **Type:** Negative
 - **Priority:** P3
-- **Preconditions:** `/ui-elements/keyboard-keys/` is open; fresh browser context.
+- **Preconditions:** `/ui/keyboard-keys/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Disabled field keeps its seeded value.
@@ -139,7 +139,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-KEY-010 — Completing all inputs passes the challenge
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/keyboard-keys/` is open; fresh browser context.
+- **Preconditions:** `/ui/keyboard-keys/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Challenge banner appears only when OTP, search, password ≥3 and phone are complete.

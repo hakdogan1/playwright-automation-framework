@@ -1,6 +1,6 @@
 # Toast Messages — test cases
 
-Module: `/ui-elements/toasts/` · Automated in `apps/qa-practice/tests/toasts/toasts.spec.ts`
+Module: `/ui/toasts/` · Automated in `apps/qa-practice/tests/toasts/toasts.spec.ts`
 Source of expected values: QA Practice `ToastsWidget` (`overlays.tsx`) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/async-overlays.data.ts`.
 
 > **Clock strategy (as TC-NTF).** Auto-dismiss timing uses the installed and paused fake clock, so the boundary is exact. A removed toast stays in the DOM until its exit animation ends, which needs real time: tests resume the clock before checking that it is gone, and manual Close (TC-TST-006) runs on the real clock. The empty state renders on `toasts.length === 0`, so it flips at the dismissal itself and is the timing oracle.
@@ -8,7 +8,7 @@ Source of expected values: QA Practice `ToastsWidget` (`overlays.tsx`) at revisi
 ## TC-TST-001 — Two scenario buttons and an empty viewport on load
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/toasts/` is open; fresh browser context.
+- **Preconditions:** `/ui/toasts/` is open; fresh browser context.
 
 **Acceptance criteria**
 - No toast on load.
@@ -22,7 +22,7 @@ Source of expected values: QA Practice `ToastsWidget` (`overlays.tsx`) at revisi
 ## TC-TST-002 — Each scenario shows its title, text, time and live-region role (data-driven: success, error)
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/toasts/` is open; fresh browser context. Fake clock installed and paused.
+- **Preconditions:** `/ui/toasts/` is open; fresh browser context. Fake clock installed and paused.
 
 **Acceptance criteria**
 - Each kind has its own text and the right ARIA role; only errors can be closed.
@@ -38,7 +38,7 @@ Source of expected values: QA Practice `ToastsWidget` (`overlays.tsx`) at revisi
 ## TC-TST-003 — A success toast stays until 5000 ms and then disappears
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/toasts/` is open; fresh browser context. Fake clock installed and paused.
+- **Preconditions:** `/ui/toasts/` is open; fresh browser context. Fake clock installed and paused.
 
 **Acceptance criteria**
 - Success toasts auto-dismiss after exactly 5 s.
@@ -54,7 +54,7 @@ Source of expected values: QA Practice `ToastsWidget` (`overlays.tsx`) at revisi
 ## TC-TST-004 — An error toast does not auto-dismiss, even after 60 seconds
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/toasts/` is open; fresh browser context. Fake clock installed and paused.
+- **Preconditions:** `/ui/toasts/` is open; fresh browser context. Fake clock installed and paused.
 
 **Acceptance criteria**
 - Errors stay until the user closes them.
@@ -68,7 +68,7 @@ Source of expected values: QA Practice `ToastsWidget` (`overlays.tsx`) at revisi
 ## TC-TST-005 — Toasts stack in firing order and only the success toast expires
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/toasts/` is open; fresh browser context. Fake clock installed and paused.
+- **Preconditions:** `/ui/toasts/` is open; fresh browser context. Fake clock installed and paused.
 
 **Acceptance criteria**
 - New toasts are appended; expiry removes only the success toast.
@@ -83,7 +83,7 @@ Source of expected values: QA Practice `ToastsWidget` (`overlays.tsx`) at revisi
 ## TC-TST-006 — Close removes only its own error toast
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/toasts/` is open; fresh browser context. Real clock.
+- **Preconditions:** `/ui/toasts/` is open; fresh browser context. Real clock.
 
 **Acceptance criteria**
 - Close dismisses exactly one toast.

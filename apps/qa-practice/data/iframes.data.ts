@@ -1,5 +1,5 @@
 /**
- * Iframes (/ui-elements/iframes/) — expectations read from the app source (`IframesWidget`,
+ * Iframes (/ui/iframes/) — expectations read from the app source (`IframesWidget`,
  * `data.tsx`, QA Practice revision 3d14d23; identical in the local build d856264).
  * Both frames are inline `srcdoc` documents, so nothing is loaded from another origin.
  */

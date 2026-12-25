@@ -1,5 +1,5 @@
 /**
- * File Download (/ui-elements/file-download/) — expectations read from the app source
+ * File Download (/ui/file-download/) — expectations read from the app source
  * (`FileDownloadWidget` / `downloadBlob` in `data.tsx`, QA Practice revision 3d14d23; identical in
  * the local build d856264). Files are built as Blobs in the browser; nothing is fetched or sent.
  *

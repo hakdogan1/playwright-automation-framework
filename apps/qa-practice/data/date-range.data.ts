@@ -1,5 +1,5 @@
 /**
- * Date Range Picker (/ui-elements/date-range/) — expectations read from the app source
+ * Date Range Picker (/ui/date-range/) — expectations read from the app source
  * (`DateRangeWidget`, `extras.tsx`, and `lib/datetime-display.ts`, QA Practice revision 3d14d23;
  * identical in the local build d856264).
  *

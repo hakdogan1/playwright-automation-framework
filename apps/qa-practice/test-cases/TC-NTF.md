@@ -1,6 +1,6 @@
 # Notifications — test cases
 
-Module: `/ui-elements/notifications/` · Automated in `apps/qa-practice/tests/notifications/notifications.spec.ts`
+Module: `/ui/notifications/` · Automated in `apps/qa-practice/tests/notifications/notifications.spec.ts`
 Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-practice/data/phase2c.data.ts`).
 
 > **Clock strategy.** Auto-dismiss timing (TC-NTF-003/004) uses Playwright's fake clock, installed and paused, so the assertions are exact. Manual Close (TC-NTF-006/007) runs on the real clock: with the fake clock installed, a toast removed by Close never finished its exit animation (12/12 local attempts, all four kinds, also after `clock.resume()`), while on the real clock it was removed every time (4/4). That is a test-harness interaction, not a product defect. The root cause inside the animation library is UNKNOWN.
@@ -8,7 +8,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-NTF-001 — Four triggers and an empty viewport on load
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/notifications/` is open; fresh browser context.
+- **Preconditions:** `/ui/notifications/` is open; fresh browser context.
 
 **Acceptance criteria**
 - No toast on load.
@@ -22,7 +22,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-NTF-002 — Each kind shows its message with the right live-region role (data-driven: 4 rows)
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/notifications/` is open; fresh browser context. Fake clock.
+- **Preconditions:** `/ui/notifications/` is open; fresh browser context. Fake clock.
 
 **Acceptance criteria**
 - Text, role and close button per kind.
@@ -36,7 +36,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-NTF-003 — Auto-dismiss happens exactly at the documented delay (data-driven: 3 rows)
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/notifications/` is open; fresh browser context. Fake clock installed **and paused** (only `advance()` moves time).
+- **Preconditions:** `/ui/notifications/` is open; fresh browser context. Fake clock installed **and paused** (only `advance()` moves time).
 
 **Acceptance criteria**
 - The toast is dismissed exactly at its delay: not 1 ms earlier, and at the delay itself.
@@ -63,7 +63,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-NTF-004 — Error does not auto-dismiss, even after 60 seconds
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/notifications/` is open; fresh browser context. Fake clock.
+- **Preconditions:** `/ui/notifications/` is open; fresh browser context. Fake clock.
 
 **Acceptance criteria**
 - Errors persist until the user acts.
@@ -78,7 +78,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-NTF-005 — Toasts stack in the order they were fired
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/notifications/` is open; fresh browser context. Fake clock.
+- **Preconditions:** `/ui/notifications/` is open; fresh browser context. Fake clock.
 
 **Acceptance criteria**
 - Stacking order is the firing order.
@@ -92,7 +92,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-NTF-006 — Close removes a toast before its timer (data-driven: 4 rows)
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/notifications/` is open; fresh browser context. Real clock.
+- **Preconditions:** `/ui/notifications/` is open; fresh browser context. Real clock.
 
 **Acceptance criteria**
 - Close removes the toast within 2× the exit animation.
@@ -107,7 +107,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-NTF-007 — Closing one toast leaves the others intact
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/notifications/` is open; fresh browser context. Real clock.
+- **Preconditions:** `/ui/notifications/` is open; fresh browser context. Real clock.
 
 **Acceptance criteria**
 - Close only affects its own toast.

@@ -1,6 +1,6 @@
 # Address Form — test cases
 
-Module: `/ui-elements/form-address/` · Automated in `apps/qa-practice/tests/forms/form-address.spec.ts`
+Module: `/ui/form-address/` · Automated in `apps/qa-practice/tests/forms/form-address.spec.ts`
 Source of expected values: QA Practice `form-lab.tsx` (`form-address` config) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/form-lab.data.ts` (synthetic, `.test` mail domain).
 
 > **Scope and clock.** Client-only Form Lab form (`ConfiguredForm`): `form-lab.tsx` has no network or storage calls; the Production Guard reports confirm it. The page object (`LabFormPage`, shared by the six configured forms) installs and pauses the fake clock; `submit()` advances exactly the 360 ms validation delay.
@@ -10,7 +10,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-address` config) at
 ## TC-ADR-001 — A complete address is saved; line 2 is optional
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-address/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-address/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - All required fields valid → success without line 2.
@@ -24,7 +24,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-address` config) at
 ## TC-ADR-002 — An empty submit reports all eight issues in order
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-address/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-address/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - All issues are listed in source order.
@@ -38,7 +38,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-address` config) at
 ## TC-ADR-003 — Postal code boundaries (data-driven: 6 rows)
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-address/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-address/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - Length 4–10, letters, digits, space and hyphen only.
@@ -52,7 +52,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-address` config) at
 ## TC-ADR-004 — Phone boundaries (data-driven: 5 rows)
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-address/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-address/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - 7–15 digits, nothing else.
@@ -66,7 +66,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-address` config) at
 ## TC-ADR-005 — Without a country the address is rejected
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/form-address/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-address/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - The country select is required.
@@ -80,7 +80,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-address` config) at
 ## TC-ADR-006 — Reset returns every field and the result to the initial state
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/form-address/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-address/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - Reset clears every field.

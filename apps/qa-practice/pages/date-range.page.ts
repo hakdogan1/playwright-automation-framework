@@ -2,7 +2,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { moduleHeading, openModule } from '../support/module';
 
 /**
- * /ui-elements/date-range/ — two time inputs, a toggleable calendar of the viewed month and a chip
+ * /ui/date-range/ — two time inputs, a toggleable calendar of the viewed month and a chip
  * "HH:MM - DD/MM/YYYY → HH:MM - DD/MM/YYYY". Day cells have no accessible state, so the chip is
  * the oracle for the selection.
  *
@@ -10,7 +10,7 @@ import { moduleHeading, openModule } from '../support/module';
  * Date only and keeps timers and animation frames real (the open animation must run).
  */
 export class DateRangePage {
-  static readonly path = '/ui-elements/date-range/';
+  static readonly path = '/ui/date-range/';
   readonly heading: Locator;
   readonly panel: Locator;
   readonly startTime: Locator;

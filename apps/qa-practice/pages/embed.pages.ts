@@ -2,11 +2,11 @@ import type { Locator, Page } from '@playwright/test';
 import { moduleHeading, openModule } from '../support/module';
 
 /**
- * /ui-elements/shadow-dom/ — a button and a counter inside an open shadow root attached by the app.
+ * /ui/shadow-dom/ — a button and a counter inside an open shadow root attached by the app.
  * Playwright locators pierce open shadow roots, so they are used as for any other element.
  */
 export class ShadowDomPage {
-  static readonly path = '/ui-elements/shadow-dom/';
+  static readonly path = '/ui/shadow-dom/';
   readonly heading: Locator;
   readonly host: Locator;
   readonly button: Locator;
@@ -24,10 +24,10 @@ export class ShadowDomPage {
   }
 }
 
-/** /ui-elements/new-tab/ — a target="_blank" link to a destination page. */
+/** /ui/new-tab/ — a target="_blank" link to a destination page. */
 export class NewTabPage {
-  static readonly path = '/ui-elements/new-tab/';
-  static readonly destinationPath = '/ui-elements/new-tab/destination/';
+  static readonly path = '/ui/new-tab/';
+  static readonly destinationPath = '/ui/new-tab/destination/';
   readonly heading: Locator;
   readonly link: Locator;
 

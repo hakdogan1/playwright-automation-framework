@@ -4,9 +4,9 @@ import { moduleHeading, openModule } from '../support/module';
 export type SliderBug = 'dragStale' | 'clickOffset' | 'keyboardBlocked' | 'displayOffByOne';
 export const SLIDER_BUGS: readonly SliderBug[] = ['dragStale', 'clickOffset', 'keyboardBlocked', 'displayOffByOne'];
 
-/** /ui-elements/slider/ — range input lab with four intentional bug switches (all on by default). */
+/** /ui/slider/ — range input lab with four intentional bug switches (all on by default). */
 export class SliderPage {
-  static readonly path = '/ui-elements/slider/';
+  static readonly path = '/ui/slider/';
   readonly heading: Locator;
   readonly slider: Locator;
   readonly directInput: Locator;

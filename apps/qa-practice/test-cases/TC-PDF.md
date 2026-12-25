@@ -1,6 +1,6 @@
 # PDF Download — test cases
 
-Module: `/ui-elements/pdf-download/` · Automated in `apps/qa-practice/tests/pdf-download/pdf-download.spec.ts`
+Module: `/ui/pdf-download/` · Automated in `apps/qa-practice/tests/pdf-download/pdf-download.spec.ts`
 Source of expected values: QA Practice `PdfDownloadWidget / downloadBlob` (`data.tsx`) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/otp-files.data.ts`.
 
 > **Reuse.** Same Blob download mechanism and helpers as File Download (`support/downloads.ts`, TC-DWN). The file is checked in memory and never attached to evidence.
@@ -10,7 +10,7 @@ Source of expected values: QA Practice `PdfDownloadWidget / downloadBlob` (`data
 ## TC-PDF-001 — The PDF has the exact name and content, and the UI reports its size
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/pdf-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` recorded by a test-side init script (observation only).
+- **Preconditions:** `/ui/pdf-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` recorded by a test-side init script (observation only).
 
 **Acceptance criteria**
 - The sample PDF is generated with fixed content.
@@ -26,7 +26,7 @@ Source of expected values: QA Practice `PdfDownloadWidget / downloadBlob` (`data
 ## TC-PDF-002 — The Blob is application/pdf, matches the file and its URL is revoked
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/pdf-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` recorded by a test-side init script (observation only).
+- **Preconditions:** `/ui/pdf-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` recorded by a test-side init script (observation only).
 
 **Acceptance criteria**
 - MIME type and size agree; the object URL is released.
@@ -40,7 +40,7 @@ Source of expected values: QA Practice `PdfDownloadWidget / downloadBlob` (`data
 ## TC-PDF-003 — Downloading twice gives two independent, identical files
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/pdf-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` recorded by a test-side init script (observation only).
+- **Preconditions:** `/ui/pdf-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` recorded by a test-side init script (observation only).
 
 **Acceptance criteria**
 - Each press creates a new file and URL.
@@ -54,7 +54,7 @@ Source of expected values: QA Practice `PdfDownloadWidget / downloadBlob` (`data
 ## TC-PDF-004 — The file comes from a blob: URL, not from the server
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/pdf-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` recorded by a test-side init script (observation only). Request listener attached.
+- **Preconditions:** `/ui/pdf-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` recorded by a test-side init script (observation only). Request listener attached.
 
 **Acceptance criteria**
 - Nothing is downloaded from the server.

@@ -1,7 +1,7 @@
 import { test, expect, tc } from '../../fixtures';
 import { DYNAMIC_PAGE_SIZE, DYNAMIC_USERS } from '../../data/phase2c.data';
 
-// /ui-elements/tables/ renders the same component as /ui-elements/dynamic-table/
+// /ui/tables/ renders the same component as /ui/dynamic-table/
 // (TablesWidget returns <DynamicTableWidget />, 3d14d23). Its behaviour is covered in depth by
 // TC-DTB-001…009; these tests only prove that this route renders and wires that widget.
 
@@ -13,7 +13,7 @@ test.describe('Tables', () => {
   });
 
   test('the Tables route renders the dynamic users table', { tag: ['@smoke'], annotation: [tc('TC-TBS-001')] }, async ({ tablesPage: t, page }) => {
-    await expect(page).toHaveURL(/\/ui-elements\/tables\/$/);
+    await expect(page).toHaveURL(/\/ui\/tables\/$/);
     await expect(t.matchCount).toHaveText(`${DYNAMIC_USERS.length} matches`);
     await expect(t.names()).toHaveText(names(DYNAMIC_USERS.slice(0, DYNAMIC_PAGE_SIZE)));
     await expect(t.pageIndicator).toContainText('Page 1 / 2');

@@ -1,6 +1,6 @@
 # File Download — test cases
 
-Module: `/ui-elements/file-download/` · Automated in `apps/qa-practice/tests/file-download/file-download.spec.ts`
+Module: `/ui/file-download/` · Automated in `apps/qa-practice/tests/file-download/file-download.spec.ts`
 Source of expected values: QA Practice `FileDownloadWidget` / `downloadBlob` (`data.tsx`) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/file-download.data.ts`.
 
 > **Scope and safety.** The files are Blobs built in the browser and downloaded through a temporary `<a download>`; nothing is fetched or sent, and the Production Guard reports confirm it. Downloaded files live only in Playwright's temporary download folder for the test and are never attached to evidence.
@@ -14,7 +14,7 @@ Source of expected values: QA Practice `FileDownloadWidget` / `downloadBlob` (`d
 ## TC-DWN-001 — The TXT download has the exact name and content
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/file-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` are recorded by a test-side init script (observation only).
+- **Preconditions:** `/ui/file-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` are recorded by a test-side init script (observation only).
 
 **Acceptance criteria**
 - The TXT file is generated in the browser with fixed content.
@@ -30,7 +30,7 @@ Source of expected values: QA Practice `FileDownloadWidget` / `downloadBlob` (`d
 ## TC-DWN-002 — The CSV download has the expected header, one data row and four fields per row
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/file-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` are recorded by a test-side init script (observation only).
+- **Preconditions:** `/ui/file-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` are recorded by a test-side init script (observation only).
 
 **Acceptance criteria**
 - The CSV structure is correct. Its content is never copied into test data or messages (it holds a real-looking address).
@@ -44,7 +44,7 @@ Source of expected values: QA Practice `FileDownloadWidget` / `downloadBlob` (`d
 ## TC-DWN-003 — The PDF download has a PDF header, an end marker and the catalog and pages objects
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/file-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` are recorded by a test-side init script (observation only).
+- **Preconditions:** `/ui/file-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` are recorded by a test-side init script (observation only).
 
 **Acceptance criteria**
 - The PDF starts and ends as a PDF and contains the two objects the app writes.
@@ -58,7 +58,7 @@ Source of expected values: QA Practice `FileDownloadWidget` / `downloadBlob` (`d
 ## TC-DWN-004 — Name, size and MIME type agree between the download, the Blob and the UI (data-driven: txt, csv, pdf)
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/file-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` are recorded by a test-side init script (observation only).
+- **Preconditions:** `/ui/file-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` are recorded by a test-side init script (observation only).
 
 **Acceptance criteria**
 - Playwright's download, the Blob the page created and the UI text describe the same file.
@@ -72,7 +72,7 @@ Source of expected values: QA Practice `FileDownloadWidget` / `downloadBlob` (`d
 ## TC-DWN-005 — Consecutive TXT, CSV and PDF downloads are separate files
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/file-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` are recorded by a test-side init script (observation only).
+- **Preconditions:** `/ui/file-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` are recorded by a test-side init script (observation only).
 
 **Acceptance criteria**
 - Each click produces its own file with its own content.
@@ -86,7 +86,7 @@ Source of expected values: QA Practice `FileDownloadWidget` / `downloadBlob` (`d
 ## TC-DWN-006 — Downloading the same file twice gives two independent, identical files
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/file-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` are recorded by a test-side init script (observation only).
+- **Preconditions:** `/ui/file-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` are recorded by a test-side init script (observation only).
 
 **Acceptance criteria**
 - A repeated download is a new file, not a reuse.
@@ -100,7 +100,7 @@ Source of expected values: QA Practice `FileDownloadWidget` / `downloadBlob` (`d
 ## TC-DWN-007 — The UI reports the download and the blob URL is revoked afterwards
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/file-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` are recorded by a test-side init script (observation only).
+- **Preconditions:** `/ui/file-download/` is open; fresh browser context; `URL.createObjectURL`/`revokeObjectURL` are recorded by a test-side init script (observation only).
 
 **Acceptance criteria**
 - The app releases each blob: URL (500 ms after the click) and the saved file stays complete.
