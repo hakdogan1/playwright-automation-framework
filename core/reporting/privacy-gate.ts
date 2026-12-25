@@ -46,7 +46,7 @@ const DENIED_DIRS = /(^|\/)(evidence|evidence-export|test-results|playwright-rep
 const DENIED_FILES = /(^|\/)(trace\.zip|error-context\.md|\.last-run\.json|results\.json|run\.json|retention-audit\.jsonl)$|\.(trace|network|har|webm|mp4|log)$/i;
 const TEXT_EXTENSIONS = new Set(['.ts', '.tsx', '.mts', '.cts', '.js', '.mjs', '.cjs', '.json', '.jsonc', '.md', '.yml', '.yaml', '.txt', '.example']);
 const TEXT_DOTFILES = new Set(['.gitignore', '.gitattributes', '.editorconfig', '.npmrc', '.nvmrc', '.prettierrc', '.prettierignore']);
-const TEXT_PLAIN_NAMES = new Set(['LICENSE', 'CODEOWNERS', 'Dockerfile']);
+const TEXT_PLAIN_NAMES = new Set(['LICENSE', 'CODEOWNERS', 'Dockerfile', 'Jenkinsfile']);
 /** Paths that must be ignored by .gitignore (probed with git check-ignore). */
 export const REQUIRED_IGNORED = [
   'evidence/runs/probe/trace.zip',

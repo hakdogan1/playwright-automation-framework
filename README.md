@@ -34,6 +34,7 @@ npm run evidence:export -- <runId>  # sanitized, metadata-only copy of one run (
 npm run test:qa-practice      # QA Practice on Chromium + mobile (production, read-only)
 npm run report                # open the HTML report of the latest run
 ```
+The same checks run in CI: [GitHub Actions](.github/workflows/ci.yml) or Jenkins ([Jenkinsfile](Jenkinsfile), Linux agent with Docker). AI Guard runs only on GitHub.
 Without `TEST_ENV`, tests run with the strictest (production) policy.
 Every run writes its evidence to `evidence/runs/<runId>/` (git-ignored). Evidence is preserved by default; see the retention policy.
 
