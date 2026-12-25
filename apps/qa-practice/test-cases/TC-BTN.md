@@ -1,6 +1,6 @@
 # Buttons — test cases
 
-Module: `/ui-elements/buttons/` · Automated in `apps/qa-practice/tests/buttons/buttons.spec.ts`
+Module: `/ui/buttons/` · Automated in `apps/qa-practice/tests/buttons/buttons.spec.ts`
 
 ## TC-BTN-001 — All button variants render in their initial state
 - **Type:** Smoke
@@ -14,7 +14,7 @@ Module: `/ui-elements/buttons/` · Automated in `apps/qa-practice/tests/buttons/
 - The feedback panel shows the initial instruction.
 
 **Steps**
-1. Open `/ui-elements/buttons/`.
+1. Open `/ui/buttons/`.
 2. Inspect every button and the feedback panel.
 
 **Expected result**

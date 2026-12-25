@@ -1,5 +1,5 @@
 /**
- * File Upload (/ui-elements/file-upload/) — expectations read from the app source
+ * File Upload (/ui/file-upload/) — expectations read from the app source
  * (`FileUploadWidget` in `data.tsx`, QA Practice revision 3d14d23; identical in the local build d856264).
  * Everything happens in the browser: the file is read with URL.createObjectURL, nothing is sent.
  */

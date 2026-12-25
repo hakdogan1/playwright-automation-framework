@@ -1,6 +1,6 @@
 # Date Range Picker — test cases
 
-Module: `/ui-elements/date-range/` · Automated in `apps/qa-practice/tests/date-range/date-range.spec.ts`
+Module: `/ui/date-range/` · Automated in `apps/qa-practice/tests/date-range/date-range.spec.ts`
 Source of expected values: QA Practice `DateRangeWidget` (`extras.tsx`) and `lib/datetime-display.ts` at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/date-range.data.ts`.
 
 > **Today.** The calendar opens on the current month, so every test fixes the date with `page.clock.setFixedTime('2026-01-15T12:00:00Z')` (TC-DTR-009 uses other dates). This fixes `Date` only; timers and animation frames stay real, so the calendar's open animation runs. Noon UTC is the same calendar day from UTC-11 to UTC+11.
@@ -12,7 +12,7 @@ Source of expected values: QA Practice `DateRangeWidget` (`extras.tsx`) and `lib
 ## TC-DTR-001 — Starts empty with default times and toggles the calendar of the current month
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/date-range/` is open; today = 15 January 2026; fresh browser context.
+- **Preconditions:** `/ui/date-range/` is open; today = 15 January 2026; fresh browser context.
 
 **Acceptance criteria**
 - Initial state is an empty range with default times; the toggle opens and closes the calendar of the current month.
@@ -58,7 +58,7 @@ Source of expected values: QA Practice `DateRangeWidget` (`extras.tsx`) and `lib
 ## TC-DTR-004 — Start and end times are applied to the range, also after the days are picked
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/date-range/` is open; today = 15 January 2026.
+- **Preconditions:** `/ui/date-range/` is open; today = 15 January 2026.
 
 **Acceptance criteria**
 - The chip uses the current time inputs, before and after the days are picked.
@@ -133,7 +133,7 @@ Source of expected values: QA Practice `DateRangeWidget` (`extras.tsx`) and `lib
 ## TC-DTR-009 — The calendar has the right number of days per month (data-driven)
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/date-range/` opened with today fixed to the 15th of each month below.
+- **Preconditions:** `/ui/date-range/` opened with today fixed to the 15th of each month below.
 
 **Acceptance criteria**
 - The grid has one cell per day of the viewed month, including February in a leap year.
@@ -161,7 +161,7 @@ Source of expected values: QA Practice `DateRangeWidget` (`extras.tsx`) and `lib
 ## TC-DTR-011 — Changing times or pressing Reset without picked days leaves the range empty
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/date-range/` is open; today = 15 January 2026; no days picked.
+- **Preconditions:** `/ui/date-range/` is open; today = 15 January 2026; no days picked.
 
 **Acceptance criteria**
 - Times alone never create a range; Reset without a range is harmless.

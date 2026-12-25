@@ -1,6 +1,6 @@
 # Lazy Loaded Elements — test cases
 
-Module: `/ui-elements/lazy-load/` · Automated in `apps/qa-practice/tests/lazy-load/lazy-load.spec.ts`
+Module: `/ui/lazy-load/` · Automated in `apps/qa-practice/tests/lazy-load/lazy-load.spec.ts`
 Source of expected values: QA Practice `LazyLoadWidget` (`async.tsx`) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/async-overlays.data.ts`.
 
 > **Clock.** The 1.2 s delay is a `setTimeout` on the installed and paused fake clock. The panel's exit animation needs real time, so TC-LZY-003 resumes the clock at the end.
@@ -10,7 +10,7 @@ Source of expected values: QA Practice `LazyLoadWidget` (`async.tsx`) at revisio
 ## TC-LZY-001 — The trigger switches to "Loading…" and nothing is mounted yet
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/lazy-load/` is open; fresh browser context. Fake clock installed and paused.
+- **Preconditions:** `/ui/lazy-load/` is open; fresh browser context. Fake clock installed and paused.
 
 **Acceptance criteria**
 - The delayed panel is not in the DOM before its time.
@@ -25,7 +25,7 @@ Source of expected values: QA Practice `LazyLoadWidget` (`async.tsx`) at revisio
 ## TC-LZY-002 — The panel is mounted exactly after 1200 ms
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/lazy-load/` is open; fresh browser context. Fake clock installed and paused.
+- **Preconditions:** `/ui/lazy-load/` is open; fresh browser context. Fake clock installed and paused.
 
 **Acceptance criteria**
 - The panel mounts after the delay.
@@ -40,7 +40,7 @@ Source of expected values: QA Practice `LazyLoadWidget` (`async.tsx`) at revisio
 ## TC-LZY-003 — Triggering again after the panel is shown mounts it again, once
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/lazy-load/` is open; fresh browser context. Fake clock installed and paused. Panel mounted.
+- **Preconditions:** `/ui/lazy-load/` is open; fresh browser context. Fake clock installed and paused. Panel mounted.
 
 **Acceptance criteria**
 - A new trigger reloads the panel without duplicating it.

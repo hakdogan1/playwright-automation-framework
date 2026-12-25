@@ -4,7 +4,7 @@ import { pauseClock } from '../support/clock';
 import { moduleHeading, openModule } from '../support/module';
 
 /**
- * /ui-elements/broken-images/ (Image Handling Lab) — five image cards (working, 404, slow, 403,
+ * /ui/broken-images/ (Image Handling Lab) — five image cards (working, 404, slow, 403,
  * corrupted) with status chips, retry buttons, fallbacks and four intentional bug switches that
  * are ON by default. The slow image's 1.4 s delay is a timer; tests that need it install and pause
  * the fake clock (goto({ freezeTimers: true })).
@@ -14,7 +14,7 @@ import { moduleHeading, openModule } from '../support/module';
  * and WebKit; OBS-08). retryLoad() remounts the image after hydration, so its events are handled.
  */
 export class BrokenImagesPage {
-  static readonly path = '/ui-elements/broken-images/';
+  static readonly path = '/ui/broken-images/';
   readonly heading: Locator;
   readonly lab: Locator;
   readonly failedCount: Locator;

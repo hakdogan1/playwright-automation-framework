@@ -1,6 +1,6 @@
 # Contact Form — test cases
 
-Module: `/ui-elements/form-contact/` · Automated in `apps/qa-practice/tests/forms/form-contact.spec.ts`
+Module: `/ui/form-contact/` · Automated in `apps/qa-practice/tests/forms/form-contact.spec.ts`
 Source of expected values: QA Practice `form-lab.tsx` (`form-contact` config) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/form-lab.data.ts` (synthetic, `.test` mail domain).
 
 > **Scope and clock.** Client-only Form Lab form (`ConfiguredForm`): `form-lab.tsx` has no network or storage calls; the Production Guard reports confirm it. The page object (`LabFormPage`, shared by the six configured forms) installs and pauses the fake clock; `submit()` advances exactly the 360 ms validation delay.
@@ -12,7 +12,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-contact` config) at
 ## TC-CNT-001 — A complete message without attachment is sent
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-contact/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-contact/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - Required fields filled → success.
@@ -26,7 +26,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-contact` config) at
 ## TC-CNT-002 — An attachment is named in the selection and in the success message
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/form-contact/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-contact/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - The attachment name is shown and reported.
@@ -41,7 +41,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-contact` config) at
 ## TC-CNT-003 — An empty submit reports all six issues in order
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-contact/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-contact/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - All issues are listed in source order.
@@ -55,7 +55,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-contact` config) at
 ## TC-CNT-004 — The message needs 20 characters after trimming
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-contact/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-contact/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - Boundary 19/20 on the trimmed value.
@@ -70,7 +70,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-contact` config) at
 ## TC-CNT-005 — An invalid email is rejected
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/form-contact/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-contact/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - The email format is checked.
@@ -84,7 +84,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-contact` config) at
 ## TC-CNT-006 — Reset clears the text fields, the result and the attachment name
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-contact/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-contact/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - Reset returns the visible form to its initial state.

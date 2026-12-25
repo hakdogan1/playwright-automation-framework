@@ -1,12 +1,12 @@
 # Multi Select — test cases
 
-Module: `/ui-elements/multi-select/` · Automated in `apps/qa-practice/tests/multi-select/multi-select.spec.ts`
+Module: `/ui/multi-select/` · Automated in `apps/qa-practice/tests/multi-select/multi-select.spec.ts`
 Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-practice/data/ui-modules.data.ts`).
 
 ## TC-MSL-001 — Every skill is offered and nothing is picked
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/multi-select/` is open; fresh browser context.
+- **Preconditions:** `/ui/multi-select/` is open; fresh browser context.
 
 **Acceptance criteria**
 - All five skills are offered; no chip exists initially.
@@ -21,7 +21,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-MSL-002 — Picked skills appear as chips in pick order
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/multi-select/` is open; fresh browser context.
+- **Preconditions:** `/ui/multi-select/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Each picked skill becomes a chip, in the order picked.
@@ -35,7 +35,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-MSL-003 — Clicking a picked option again removes it
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/multi-select/` is open; fresh browser context.
+- **Preconditions:** `/ui/multi-select/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Options toggle.
@@ -50,7 +50,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-MSL-004 — The chip remove button removes a skill and the empty state returns
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/multi-select/` is open; fresh browser context.
+- **Preconditions:** `/ui/multi-select/` is open; fresh browser context.
 
 **Acceptance criteria**
 - The × button removes its chip; with no chips the empty state is shown.
@@ -65,7 +65,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-MSL-005 — All skills can be picked at once
 - **Type:** Edge
 - **Priority:** P3
-- **Preconditions:** `/ui-elements/multi-select/` is open; fresh browser context.
+- **Preconditions:** `/ui/multi-select/` is open; fresh browser context.
 
 **Acceptance criteria**
 - There is no limit on the number of picked skills.

@@ -8,7 +8,7 @@ import { moduleHeading, openModule } from '../support/module';
 export type LabFieldValue = string | boolean | SyntheticFile;
 
 /**
- * One configured Form Lab form: /ui-elements/form-login/, -contact/, -address/, -payment/,
+ * One configured Form Lab form: /ui/form-login/, -contact/, -address/, -payment/,
  * -checkout/ and -profile/. The app renders all of them (and form-register) with one
  * configurable widget (`ConfiguredForm` in `form-lab.tsx`, 3d14d23), so one page object class
  * serves them; each module gets its own instance and definition (fields, title, path) from
@@ -71,9 +71,9 @@ export class LabFormPage<F extends string = string> {
   }
 }
 
-/** /ui-elements/form-multi-step/ — a five-step wizard with per-step validation (no timers). */
+/** /ui/form-multi-step/ — a five-step wizard with per-step validation (no timers). */
 export class MultiStepFormPage {
-  static readonly path = '/ui-elements/form-multi-step/';
+  static readonly path = '/ui/form-multi-step/';
   readonly heading: Locator;
   readonly root: Locator;
   readonly progress: Locator;
@@ -117,9 +117,9 @@ export class MultiStepFormPage {
   }
 }
 
-/** /ui-elements/form-validation-errors/ — nine buttons that each show one canned negative result. */
+/** /ui/form-validation-errors/ — nine buttons that each show one canned negative result. */
 export class ValidationErrorsPage {
-  static readonly path = '/ui-elements/form-validation-errors/';
+  static readonly path = '/ui/form-validation-errors/';
   readonly heading: Locator;
   readonly root: Locator;
   readonly result: Locator;

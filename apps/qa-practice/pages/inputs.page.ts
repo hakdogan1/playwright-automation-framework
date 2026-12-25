@@ -2,9 +2,9 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { PasswordRules } from '../components/password-rules.component';
 import { waitForHydration } from '../support/ready';
 
-/** /ui-elements/inputs/ — email + password form with client-side validation. */
+/** /ui/inputs/ — email + password form with client-side validation. */
 export class InputsPage {
-  static readonly path = '/ui-elements/inputs/';
+  static readonly path = '/ui/inputs/';
 
   readonly heading: Locator;
   readonly form: Locator;

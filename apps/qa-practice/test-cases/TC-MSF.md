@@ -1,6 +1,6 @@
 # Multi-Step Form — test cases
 
-Module: `/ui-elements/form-multi-step/` · Automated in `apps/qa-practice/tests/forms/form-multi-step.spec.ts`
+Module: `/ui/form-multi-step/` · Automated in `apps/qa-practice/tests/forms/form-multi-step.spec.ts`
 Source of expected values: QA Practice `form-lab.tsx` (`MultiStepFormLab`) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/form-lab.data.ts` (synthetic, `.test` mail domain).
 
 > **Scope.** Client-only wizard without timers: Personal Info → Address → Preferences → Review → Submit. Only steps 1 and 2 validate.
@@ -10,7 +10,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`MultiStepFormLab`) at re
 ## TC-MSF-001 — A valid wizard goes through all five steps and submits
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-multi-step/` is open; fresh browser context.
+- **Preconditions:** `/ui/form-multi-step/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Happy path through every step.
@@ -28,7 +28,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`MultiStepFormLab`) at re
 ## TC-MSF-002 — Step 1 blocks Next until first name and a valid email are given
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-multi-step/` is open; fresh browser context.
+- **Preconditions:** `/ui/form-multi-step/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Step 1 validation.
@@ -43,7 +43,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`MultiStepFormLab`) at re
 ## TC-MSF-003 — Step 2 blocks Next until address and city are given
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-multi-step/` is open; fresh browser context.
+- **Preconditions:** `/ui/form-multi-step/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Step 2 validation.
@@ -57,7 +57,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`MultiStepFormLab`) at re
 ## TC-MSF-004 — Back keeps the entered values and clears the errors
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/form-multi-step/` is open; fresh browser context.
+- **Preconditions:** `/ui/form-multi-step/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Navigation does not lose data.
@@ -71,7 +71,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`MultiStepFormLab`) at re
 ## TC-MSF-005 — Back after submitting leaves the success state
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/form-multi-step/` is open; fresh browser context.
+- **Preconditions:** `/ui/form-multi-step/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Success belongs to the submit step only.

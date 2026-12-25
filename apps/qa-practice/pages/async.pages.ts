@@ -9,9 +9,9 @@ async function openWithPausedClock(page: Page, module: { path: string; heading: 
   await pauseClock(page);
 }
 
-/** /ui-elements/loader/ — "Load metrics" shows a spinner for 1.6 s, then three metric cards. */
+/** /ui/loader/ — "Load metrics" shows a spinner for 1.6 s, then three metric cards. */
 export class LoaderPage {
-  static readonly path = '/ui-elements/loader/';
+  static readonly path = '/ui/loader/';
   readonly heading: Locator;
   readonly trigger: Locator;
   readonly forceError: Locator;
@@ -43,9 +43,9 @@ export class LoaderPage {
   }
 }
 
-/** /ui-elements/lazy-load/ — the button mounts a panel 1.2 s after the click. */
+/** /ui/lazy-load/ — the button mounts a panel 1.2 s after the click. */
 export class LazyLoadPage {
-  static readonly path = '/ui-elements/lazy-load/';
+  static readonly path = '/ui/lazy-load/';
   readonly heading: Locator;
   readonly trigger: Locator;
   readonly panel: Locator;
@@ -71,9 +71,9 @@ export class LazyLoadPage {
   }
 }
 
-/** /ui-elements/infinite-scroll/ — a scroll box that appends 12 items per load (350 ms) up to 60. */
+/** /ui/infinite-scroll/ — a scroll box that appends 12 items per load (350 ms) up to 60. */
 export class InfiniteScrollPage {
-  static readonly path = '/ui-elements/infinite-scroll/';
+  static readonly path = '/ui/infinite-scroll/';
   readonly heading: Locator;
   readonly scroller: Locator;
   readonly items: Locator;

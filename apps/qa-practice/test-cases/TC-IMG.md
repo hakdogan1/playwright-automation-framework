@@ -1,6 +1,6 @@
 # Image Handling Lab — test cases
 
-Module: `/ui-elements/broken-images/` · Automated in `apps/qa-practice/tests/broken-images/broken-images.spec.ts`
+Module: `/ui/broken-images/` · Automated in `apps/qa-practice/tests/broken-images/broken-images.spec.ts`
 Source of expected values: QA Practice `ImageHandlingLabWidget` (`extras.tsx`) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/broken-images.data.ts`.
 
 > **Intentional lab bugs.** The four switches (missing fallback, wrong alt, infinite spinner, layout shift) are lab features, ON by default. As for the Slider lab (TC-SLD), each case checks that the defect reproduces when its switch is ON and that the intended behaviour holds when it is OFF.
@@ -12,7 +12,7 @@ Source of expected values: QA Practice `ImageHandlingLabWidget` (`extras.tsx`) a
 ## TC-IMG-001 — Five image cases, four bug switches on by default
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/broken-images/` is open; fresh browser context.
+- **Preconditions:** `/ui/broken-images/` is open; fresh browser context.
 
 **Acceptance criteria**
 - The lab shows all cases and its default bug configuration.
@@ -26,7 +26,7 @@ Source of expected values: QA Practice `ImageHandlingLabWidget` (`extras.tsx`) a
 ## TC-IMG-002 — With the bugs off, the working image loads with its alt text and cannot be retried
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/broken-images/` is open; fresh browser context. All switches off.
+- **Preconditions:** `/ui/broken-images/` is open; fresh browser context. All switches off.
 
 **Acceptance criteria**
 - A working image is shown, described and final.
@@ -40,7 +40,7 @@ Source of expected values: QA Practice `ImageHandlingLabWidget` (`extras.tsx`) a
 ## TC-IMG-003 — With the bugs off, each failing image shows its fallback and real alt text (data-driven: 404, 403, corrupted)
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/broken-images/` is open; fresh browser context. All switches off.
+- **Preconditions:** `/ui/broken-images/` is open; fresh browser context. All switches off.
 
 **Acceptance criteria**
 - Every failure has a specific fallback and the real alt text.
@@ -54,7 +54,7 @@ Source of expected values: QA Practice `ImageHandlingLabWidget` (`extras.tsx`) a
 ## TC-IMG-004 — The failed counter counts every failed card
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/broken-images/` is open; fresh browser context. All switches off.
+- **Preconditions:** `/ui/broken-images/` is open; fresh browser context. All switches off.
 
 **Acceptance criteria**
 - The summary counts failures only.
@@ -69,7 +69,7 @@ Source of expected values: QA Practice `ImageHandlingLabWidget` (`extras.tsx`) a
 ## TC-IMG-005 — Bug "missing fallback": the 404 image fails without fallback; off restores it
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/broken-images/` is open; fresh browser context. Only "missing fallback" on.
+- **Preconditions:** `/ui/broken-images/` is open; fresh browser context. Only "missing fallback" on.
 
 **Acceptance criteria**
 - The switch reproduces the defect and turning it off fixes it.
@@ -84,7 +84,7 @@ Source of expected values: QA Practice `ImageHandlingLabWidget` (`extras.tsx`) a
 ## TC-IMG-006 — Bug "wrong alt": images and fallbacks expose the wrong alt text; off restores it
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/broken-images/` is open; fresh browser context. Only "wrong alt" on.
+- **Preconditions:** `/ui/broken-images/` is open; fresh browser context. Only "wrong alt" on.
 
 **Acceptance criteria**
 - The switch reproduces the defect and turning it off fixes it.
@@ -99,7 +99,7 @@ Source of expected values: QA Practice `ImageHandlingLabWidget` (`extras.tsx`) a
 ## TC-IMG-007 — Bug "infinite spinner": the slow image stays loading; off, it loads after 1400 ms
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/broken-images/` is open; fresh browser context. Fake clock installed and paused.
+- **Preconditions:** `/ui/broken-images/` is open; fresh browser context. Fake clock installed and paused.
 
 **Acceptance criteria**
 - The switch keeps the slow image loading forever; off, the delay is exactly 1.4 s.
@@ -115,7 +115,7 @@ Source of expected values: QA Practice `ImageHandlingLabWidget` (`extras.tsx`) a
 ## TC-IMG-008 — Bug "layout shift": the layout chip reports the risk; off, a stable fallback box
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/broken-images/` is open; fresh browser context. Only "layout shift" on.
+- **Preconditions:** `/ui/broken-images/` is open; fresh browser context. Only "layout shift" on.
 
 **Acceptance criteria**
 - The layout chip reflects the switch.
@@ -130,7 +130,7 @@ Source of expected values: QA Practice `ImageHandlingLabWidget` (`extras.tsx`) a
 ## TC-IMG-009 — Retrying a failing image never reports it as loaded
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/broken-images/` is open; fresh browser context. All switches off.
+- **Preconditions:** `/ui/broken-images/` is open; fresh browser context. All switches off.
 
 **Acceptance criteria**
 - Retries cannot turn a missing image into a success.

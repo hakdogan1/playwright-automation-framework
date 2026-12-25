@@ -1,6 +1,6 @@
 # Loader / Spinner — test cases
 
-Module: `/ui-elements/loader/` · Automated in `apps/qa-practice/tests/loader/loader.spec.ts`
+Module: `/ui/loader/` · Automated in `apps/qa-practice/tests/loader/loader.spec.ts`
 Source of expected values: QA Practice `LoaderWidget` (`extras.tsx`) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/async-overlays.data.ts`.
 
 > **Clock.** The 1.6 s delay is a `setTimeout`; the fake clock is installed before the page loads and paused once it is ready, so only `runFor()` moves time.
@@ -10,7 +10,7 @@ Source of expected values: QA Practice `LoaderWidget` (`extras.tsx`) at revision
 ## TC-LDR-001 — "Load metrics" shows a busy, disabled button and a status spinner
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/loader/` is open; fresh browser context. Fake clock installed and paused.
+- **Preconditions:** `/ui/loader/` is open; fresh browser context. Fake clock installed and paused.
 
 **Acceptance criteria**
 - Loading is visible and announced; the trigger cannot be pressed twice.
@@ -26,7 +26,7 @@ Source of expected values: QA Practice `LoaderWidget` (`extras.tsx`) at revision
 ## TC-LDR-002 — The metrics appear exactly after 1600 ms
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/loader/` is open; fresh browser context. Fake clock installed and paused.
+- **Preconditions:** `/ui/loader/` is open; fresh browser context. Fake clock installed and paused.
 
 **Acceptance criteria**
 - The result replaces the spinner after the delay.
@@ -41,7 +41,7 @@ Source of expected values: QA Practice `LoaderWidget` (`extras.tsx`) at revision
 ## TC-LDR-003 — Loading again replaces the metrics with the spinner until the new result
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/loader/` is open; fresh browser context. Fake clock installed and paused. Metrics loaded.
+- **Preconditions:** `/ui/loader/` is open; fresh browser context. Fake clock installed and paused. Metrics loaded.
 
 **Acceptance criteria**
 - A new load clears the old result first.
@@ -56,7 +56,7 @@ Source of expected values: QA Practice `LoaderWidget` (`extras.tsx`) at revision
 ## TC-LDR-004 — "Force error" shows the service error without metrics or spinner
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/loader/` is open; fresh browser context. Fake clock installed and paused.
+- **Preconditions:** `/ui/loader/` is open; fresh browser context. Fake clock installed and paused.
 
 **Acceptance criteria**
 - The error state is exclusive.
@@ -70,7 +70,7 @@ Source of expected values: QA Practice `LoaderWidget` (`extras.tsx`) at revision
 ## TC-LDR-005 — Loading after an error clears the error and shows the metrics
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/loader/` is open; fresh browser context. Fake clock installed and paused. Error forced.
+- **Preconditions:** `/ui/loader/` is open; fresh browser context. Fake clock installed and paused. Error forced.
 
 **Acceptance criteria**
 - Recovery from the error state.
@@ -85,7 +85,7 @@ Source of expected values: QA Practice `LoaderWidget` (`extras.tsx`) at revision
 ## TC-LDR-006 — "Force error" after loaded metrics replaces them with the error
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/loader/` is open; fresh browser context. Fake clock installed and paused. Metrics loaded.
+- **Preconditions:** `/ui/loader/` is open; fresh browser context. Fake clock installed and paused. Metrics loaded.
 
 **Acceptance criteria**
 - The error replaces a previous result.

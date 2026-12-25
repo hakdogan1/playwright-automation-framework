@@ -1,6 +1,6 @@
 # Checkout Form — test cases
 
-Module: `/ui-elements/form-checkout/` · Automated in `apps/qa-practice/tests/forms/form-checkout.spec.ts`
+Module: `/ui/form-checkout/` · Automated in `apps/qa-practice/tests/forms/form-checkout.spec.ts`
 Source of expected values: QA Practice `form-lab.tsx` (`form-checkout` config) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/form-lab.data.ts` (synthetic, `.test` mail domain).
 
 > **Scope and clock.** Client-only Form Lab form (`ConfiguredForm`): `form-lab.tsx` has no network or storage calls; the Production Guard reports confirm it. The page object (`LabFormPage`, shared by the six configured forms) installs and pauses the fake clock; `submit()` advances exactly the 360 ms validation delay.
@@ -10,7 +10,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-checkout` config) a
 ## TC-CKO-001 — A complete order with the successful test method is submitted
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-checkout/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-checkout/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - Valid order → confirmation.
@@ -24,7 +24,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-checkout` config) a
 ## TC-CKO-002 — The declined test method blocks checkout
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-checkout/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-checkout/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - A declined method is a blocking error.
@@ -38,7 +38,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-checkout` config) a
 ## TC-CKO-003 — An empty submit reports all eight issues in order
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-checkout/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-checkout/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - All issues are listed in source order.
@@ -52,7 +52,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-checkout` config) a
 ## TC-CKO-004 — Each confirmation checkbox is required (data-driven: review order, accept terms)
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-checkout/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-checkout/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - Both checkboxes block the order on their own.
@@ -66,7 +66,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-checkout` config) a
 ## TC-CKO-005 — Fixing the errors lets the next submit succeed; Reset clears the form
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/form-checkout/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-checkout/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - Errors are recomputed on each submit; Reset clears selects and checkboxes.

@@ -1,12 +1,12 @@
 # Slider Interaction Lab — test cases
 
-Module: `/ui-elements/slider/` · Automated in `apps/qa-practice/tests/slider/slider.spec.ts`
+Module: `/ui/slider/` · Automated in `apps/qa-practice/tests/slider/slider.spec.ts`
 Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-practice/data/phase2c.data.ts`).
 
 ## TC-SLD-001 — Defaults: value 25, all bug switches on, display off by one
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/slider/` is open; fresh browser context (all four bug switches ON by default).
+- **Preconditions:** `/ui/slider/` is open; fresh browser context (all four bug switches ON by default).
 
 **Acceptance criteria**
 - The seeded off-by-one bug is visible on load.
@@ -20,7 +20,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-SLD-002 — With all bug switches off the values are consistent
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/slider/` is open; fresh browser context (all four bug switches ON by default).
+- **Preconditions:** `/ui/slider/` is open; fresh browser context (all four bug switches ON by default).
 
 **Acceptance criteria**
 - Display, percentage and submitted value agree.
@@ -34,7 +34,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-SLD-003 — Direct input commits the value
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/slider/` is open; fresh browser context (all four bug switches ON by default). Bugs off.
+- **Preconditions:** `/ui/slider/` is open; fresh browser context (all four bug switches ON by default). Bugs off.
 
 **Acceptance criteria**
 - Direct input updates thumb, display, submitted value and log.
@@ -48,7 +48,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-SLD-004 — Direct input is clamped to 0–100 (data-driven: 4 rows)
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/slider/` is open; fresh browser context (all four bug switches ON by default). Bugs off.
+- **Preconditions:** `/ui/slider/` is open; fresh browser context (all four bug switches ON by default). Bugs off.
 
 **Acceptance criteria**
 - Out-of-range input is clamped; boundaries are accepted.
@@ -62,7 +62,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-SLD-005 — Arrow keys move the value when keyboard input is allowed
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/slider/` is open; fresh browser context (all four bug switches ON by default). Bugs off.
+- **Preconditions:** `/ui/slider/` is open; fresh browser context (all four bug switches ON by default). Bugs off.
 
 **Acceptance criteria**
 - Each arrow press is ±1.
@@ -76,7 +76,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-SLD-006 — The "keyboard blocked" switch stops arrow keys
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/slider/` is open; fresh browser context (all four bug switches ON by default). Only keyboardBlocked ON.
+- **Preconditions:** `/ui/slider/` is open; fresh browser context (all four bug switches ON by default). Only keyboardBlocked ON.
 
 **Acceptance criteria**
 - Blocked keys do not change the value and are logged.
@@ -90,7 +90,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-SLD-007 — A mouse drag updates the submitted value only when "drag stale" is off
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/slider/` is open; fresh browser context. Only dragStale ON first. Slider set to 50 via Direct input.
+- **Preconditions:** `/ui/slider/` is open; fresh browser context. Only dragStale ON first. Slider set to 50 via Direct input.
 
 **Acceptance criteria**
 - Pressing at the track centre may change the value only by pointer rounding: `|press − 50| ≤ floor(100 / trackWidth + 0.5)`, which is 3 for the 39 px track.
@@ -132,7 +132,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-SLD-008 — Reset lab restores the initial value and clears the event log
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/slider/` is open; fresh browser context (all four bug switches ON by default). Bugs off.
+- **Preconditions:** `/ui/slider/` is open; fresh browser context (all four bug switches ON by default). Bugs off.
 
 **Acceptance criteria**
 - Reset returns to the initial state.

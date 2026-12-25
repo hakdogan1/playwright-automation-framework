@@ -1,6 +1,6 @@
 # File Upload — test cases
 
-Module: `/ui-elements/file-upload/` · Automated in `apps/qa-practice/tests/file-upload/file-upload.spec.ts`
+Module: `/ui/file-upload/` · Automated in `apps/qa-practice/tests/file-upload/file-upload.spec.ts`
 Source of expected values: QA Practice `FileUploadWidget` (`data.tsx`) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Texts: `apps/qa-practice/data/file-upload.data.ts`.
 
 > **Scope and safety.** The widget validates and previews the file in the browser only (`URL.createObjectURL`). There is no upload request; TC-UPL-001 asserts that no request with a write method or a body is made, and the Production Guard reports confirm that nothing was written. All files are synthetic (generated pixels, fixed strings).
@@ -15,7 +15,7 @@ Source of expected values: QA Practice `FileUploadWidget` (`data.tsx`) at revisi
 ## TC-UPL-001 — A valid PNG is accepted and previewed without being sent anywhere
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
+- **Preconditions:** `/ui/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
 
 **Acceptance criteria**
 - An image/png file is accepted, previewed from a blob: URL, and never leaves the browser: no request with a write method or a body is made during the upload.
@@ -31,7 +31,7 @@ Source of expected values: QA Practice `FileUploadWidget` (`data.tsx`) at revisi
 ## TC-UPL-002 — A valid JPEG is accepted and previewed
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
+- **Preconditions:** `/ui/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
 
 **Acceptance criteria**
 - An image/jpeg file is accepted and decoded.
@@ -45,7 +45,7 @@ Source of expected values: QA Practice `FileUploadWidget` (`data.tsx`) at revisi
 ## TC-UPL-003 — An unsupported type is rejected without a preview (data-driven: TXT, PDF)
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
+- **Preconditions:** `/ui/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
 
 **Acceptance criteria**
 - Types that do not start with `image/` are rejected by the app's JavaScript (the `accept` attribute is not what is tested: setInputFiles bypasses it).
@@ -59,7 +59,7 @@ Source of expected values: QA Practice `FileUploadWidget` (`data.tsx`) at revisi
 ## TC-UPL-004 — An image of exactly 1,048,576 bytes is accepted
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
+- **Preconditions:** `/ui/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
 
 **Acceptance criteria**
 - Boundary: the app rejects only `size > 1024 * 1024`.
@@ -73,7 +73,7 @@ Source of expected values: QA Practice `FileUploadWidget` (`data.tsx`) at revisi
 ## TC-UPL-005 — An image of 1,048,577 bytes is rejected as too large
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
+- **Preconditions:** `/ui/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
 
 **Acceptance criteria**
 - One byte over the cap is rejected.
@@ -87,7 +87,7 @@ Source of expected values: QA Practice `FileUploadWidget` (`data.tsx`) at revisi
 ## TC-UPL-006 — Choosing a valid file after a rejected one clears the error and shows the preview
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
+- **Preconditions:** `/ui/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
 
 **Acceptance criteria**
 - The error belongs to the last choice only.
@@ -103,7 +103,7 @@ Source of expected values: QA Practice `FileUploadWidget` (`data.tsx`) at revisi
 ## TC-UPL-007 — Choosing another image replaces the preview
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
+- **Preconditions:** `/ui/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
 
 **Acceptance criteria**
 - The preview always shows the latest accepted image.
@@ -118,7 +118,7 @@ Source of expected values: QA Practice `FileUploadWidget` (`data.tsx`) at revisi
 ## TC-UPL-008 — The app receives the exact name, MIME type and size and reports the right result (data-driven: png, jpeg, txt, pdf, oversize)
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
+- **Preconditions:** `/ui/file-upload/` is open; fresh browser context; files are synthetic in-memory buffers (`data/synthetic-files.ts`).
 
 **Acceptance criteria**
 - What the app validates (`input.files[0]`) is exactly the synthetic file, and the visible result matches the source rules.

@@ -1,6 +1,6 @@
 # Payment Form — test cases
 
-Module: `/ui-elements/form-payment/` · Automated in `apps/qa-practice/tests/forms/form-payment.spec.ts`
+Module: `/ui/form-payment/` · Automated in `apps/qa-practice/tests/forms/form-payment.spec.ts`
 Source of expected values: QA Practice `form-lab.tsx` (`form-payment` config) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/form-lab.data.ts` (synthetic, `.test` mail domain).
 
 > **Scope and clock.** Client-only Form Lab form (`ConfiguredForm`): `form-lab.tsx` has no network or storage calls; the Production Guard reports confirm it. The page object (`LabFormPage`, shared by the six configured forms) installs and pauses the fake clock; `submit()` advances exactly the 360 ms validation delay.
@@ -14,7 +14,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-payment` config) at
 ## TC-PAY-001 — The test-card warning and every field are shown
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-payment/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-payment/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - The form is complete and warns against real cards.
@@ -28,7 +28,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-payment` config) at
 ## TC-PAY-002 — An empty submit reports all eight issues in order
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-payment/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-payment/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - All issues are listed in source order.
@@ -42,7 +42,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-payment` config) at
 ## TC-PAY-003 — A card number with letters is rejected as the only issue
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-payment/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-payment/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - The card format rule rejects non-digits.
@@ -56,7 +56,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-payment` config) at
 ## TC-PAY-004 — Expiry format (data-driven: 6 rows)
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-payment/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-payment/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - MM is 01–12, YY is 26–99, separator "/".
@@ -70,7 +70,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-payment` config) at
 ## TC-PAY-005 — CVV length (data-driven: 5 rows)
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-payment/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-payment/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - 3–4 digits.
@@ -84,7 +84,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-payment` config) at
 ## TC-PAY-006 — Reset clears every field, the checkbox and the result
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/form-payment/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-payment/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - Reset clears every field.

@@ -3,9 +3,9 @@ import { moduleHeading, openModule } from '../support/module';
 
 export type DialogAnswer = { accept: true; text?: string } | { accept: false };
 
-/** /ui-elements/javascript-alerts/ — native alert, confirm and prompt dialogs. */
+/** /ui/javascript-alerts/ — native alert, confirm and prompt dialogs. */
 export class JavaScriptAlertsPage {
-  static readonly path = '/ui-elements/javascript-alerts/';
+  static readonly path = '/ui/javascript-alerts/';
   readonly heading: Locator;
   readonly alertButton: Locator;
   readonly confirmButton: Locator;

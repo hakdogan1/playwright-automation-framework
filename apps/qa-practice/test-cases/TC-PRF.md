@@ -1,6 +1,6 @@
 # Profile Update Form — test cases
 
-Module: `/ui-elements/form-profile/` · Automated in `apps/qa-practice/tests/forms/form-profile.spec.ts`
+Module: `/ui/form-profile/` · Automated in `apps/qa-practice/tests/forms/form-profile.spec.ts`
 Source of expected values: QA Practice `form-lab.tsx` (`form-profile` config) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `apps/qa-practice/data/form-lab.data.ts` (synthetic, `.test` mail domain).
 
 > **Scope and clock.** Client-only Form Lab form (`ConfiguredForm`): `form-lab.tsx` has no network or storage calls; the Production Guard reports confirm it. The page object (`LabFormPage`, shared by the six configured forms) installs and pauses the fake clock; `submit()` advances exactly the 360 ms validation delay.
@@ -12,7 +12,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-profile` config) at
 ## TC-PRF-001 — A complete profile is updated
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-profile/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-profile/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - Valid profile → success.
@@ -26,7 +26,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-profile` config) at
 ## TC-PRF-002 — PNG and JPG avatars are accepted (data-driven: avatar.png, avatar.JPG)
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/form-profile/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-profile/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - Allowed extensions, case-insensitive.
@@ -40,7 +40,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-profile` config) at
 ## TC-PRF-003 — An avatar that is not PNG or JPG is rejected
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-profile/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-profile/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - Other file types are refused.
@@ -54,7 +54,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-profile` config) at
 ## TC-PRF-004 — Invalid email and phone are both reported
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-profile/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-profile/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - Both rules report in order.
@@ -68,7 +68,7 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-profile` config) at
 ## TC-PRF-005 — Reset clears the text fields, the result and the avatar name
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/form-profile/` is open; fresh browser context; fake clock installed and paused.
+- **Preconditions:** `/ui/form-profile/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
 - Reset returns the visible form to its initial state.

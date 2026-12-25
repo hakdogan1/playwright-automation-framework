@@ -1,12 +1,12 @@
 # Pagination — test cases
 
-Module: `/ui-elements/pagination/` · Automated in `apps/qa-practice/tests/tables/pagination.spec.ts`
+Module: `/ui/pagination/` · Automated in `apps/qa-practice/tests/tables/pagination.spec.ts`
 Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-practice/data/ui-modules.data.ts`).
 
 ## TC-PAG-001 — The first page shows records 1–5 and Previous is disabled
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/pagination/` is open; fresh browser context.
+- **Preconditions:** `/ui/pagination/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Page 1 of 3 with five records.
@@ -20,7 +20,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-PAG-002 — Next moves to page 2 and Previous returns
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/pagination/` is open; fresh browser context.
+- **Preconditions:** `/ui/pagination/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Sequential navigation.
@@ -35,7 +35,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-PAG-003 — The last page shows the final records and disables Next
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/pagination/` is open; fresh browser context.
+- **Preconditions:** `/ui/pagination/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Upper boundary.
@@ -49,7 +49,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-PAG-004 — Page buttons jump directly and mark the current page
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/pagination/` is open; fresh browser context.
+- **Preconditions:** `/ui/pagination/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Direct navigation and aria-current.
@@ -63,7 +63,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-PAG-005 — Record statuses follow the data set
 - **Type:** Edge
 - **Priority:** P3
-- **Preconditions:** `/ui-elements/pagination/` is open; fresh browser context.
+- **Preconditions:** `/ui/pagination/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Every third record (1, 4, 7 …) is Ready, others Reviewed.
@@ -77,7 +77,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-PAG-006 — Boundary controls are disabled only at the ends
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/pagination/` is open; fresh browser context.
+- **Preconditions:** `/ui/pagination/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Previous disabled only on page 1; Next only on page 3.

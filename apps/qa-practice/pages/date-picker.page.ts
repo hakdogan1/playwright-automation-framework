@@ -2,13 +2,13 @@ import type { Locator, Page } from '@playwright/test';
 import { moduleHeading, openModule } from '../support/module';
 
 /**
- * /ui-elements/date-picker/ — a time input, a toggleable calendar of the viewed month and a
+ * /ui/date-picker/ — a time input, a toggleable calendar of the viewed month and a
  * read-only "combined" field "HH:MM - DD/MM/YYYY". Picking a day closes the calendar.
  * The calendar opens on the current month: goto() fixes "today" with setFixedTime() (Date only;
  * timers and animation frames stay real), as for the Date Range Picker.
  */
 export class DatePickerPage {
-  static readonly path = '/ui-elements/date-picker/';
+  static readonly path = '/ui/date-picker/';
   readonly heading: Locator;
   readonly panel: Locator;
   readonly time: Locator;

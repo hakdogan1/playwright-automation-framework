@@ -1,9 +1,9 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { waitForHydration } from '../support/ready';
 
-/** /ui-elements/buttons/ — click, double-click, right-click, hover, disabled and loading buttons. */
+/** /ui/buttons/ — click, double-click, right-click, hover, disabled and loading buttons. */
 export class ButtonsPage {
-  static readonly path = '/ui-elements/buttons/';
+  static readonly path = '/ui/buttons/';
 
   readonly heading: Locator;
   readonly clickButton: Locator;

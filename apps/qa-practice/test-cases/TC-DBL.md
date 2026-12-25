@@ -1,12 +1,12 @@
 # Double Click — test cases
 
-Module: `/ui-elements/double-click/` · Automated in `apps/qa-practice/tests/mouse/double-click.spec.ts`
+Module: `/ui/double-click/` · Automated in `apps/qa-practice/tests/mouse/double-click.spec.ts`
 Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-practice/data/ui-modules.data.ts`).
 
 ## TC-DBL-001 — The label is shown and no editor is open
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/double-click/` is open; fresh browser context.
+- **Preconditions:** `/ui/double-click/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Read mode on load.
@@ -20,7 +20,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DBL-002 — Double-click opens the editor and Save keeps the edit
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/double-click/` is open; fresh browser context.
+- **Preconditions:** `/ui/double-click/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Double-click enters edit mode with the current value; Save writes the new value.
@@ -36,7 +36,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DBL-003 — A single click does not open the editor
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/double-click/` is open; fresh browser context.
+- **Preconditions:** `/ui/double-click/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Only a double click enters edit mode.
@@ -50,7 +50,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DBL-004 — Unicode and symbols are saved verbatim
 - **Type:** Edge
 - **Priority:** P3
-- **Preconditions:** `/ui-elements/double-click/` is open; fresh browser context.
+- **Preconditions:** `/ui/double-click/` is open; fresh browser context.
 
 **Acceptance criteria**
 - Text is stored as typed (no HTML interpretation).

@@ -9,13 +9,13 @@ export interface SelectedFile {
 }
 
 /**
- * /ui-elements/file-upload/ — avatar upload that is validated and previewed in the browser only
+ * /ui/file-upload/ — avatar upload that is validated and previewed in the browser only
  * (type `image/*`, size ≤ 1 MiB, preview via URL.createObjectURL; no network request).
  * Files are synthetic buffers (data/synthetic-files.ts); setInputFiles does not apply the input's
  * `accept` filter, so the app's own JavaScript validation is what gets tested.
  */
 export class FileUploadPage {
-  static readonly path = '/ui-elements/file-upload/';
+  static readonly path = '/ui/file-upload/';
   readonly heading: Locator;
   readonly widget: Locator;
   readonly input: Locator;

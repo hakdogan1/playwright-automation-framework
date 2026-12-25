@@ -2,9 +2,9 @@ import type { Locator, Page } from '@playwright/test';
 import { KanbanBoard } from '../components/kanban-board.component';
 import { moduleHeading, openModule } from '../support/module';
 
-/** /ui-elements/drag-drop/ — kanban board with native HTML5 drag and drop. */
+/** /ui/drag-drop/ — kanban board with native HTML5 drag and drop. */
 export class DragDropPage {
-  static readonly path = '/ui-elements/drag-drop/';
+  static readonly path = '/ui/drag-drop/';
   readonly heading: Locator;
   readonly board: KanbanBoard;
 

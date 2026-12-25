@@ -1,6 +1,6 @@
 # Form Register — test cases
 
-Module: `/ui-elements/form-register/` · Automated in `apps/qa-practice/tests/forms/form-register.spec.ts`
+Module: `/ui/form-register/` · Automated in `apps/qa-practice/tests/forms/form-register.spec.ts`
 Source of expected values: QA Practice `form-lab.tsx` at revision 3d14d23 (the production build per `/release-info.json`; identical in the local build d856264). Data: `apps/qa-practice/data/form-register.data.ts` (synthetic, `.test` mail domain).
 
 > **Scope and safety.** The register form is a client-only lab: `form-lab.tsx` contains no network or storage calls, so no account is created and nothing is written. The Production Guard reports of every run confirm this (no write, no Supabase call).
@@ -10,7 +10,7 @@ Source of expected values: QA Practice `form-lab.tsx` at revision 3d14d23 (the p
 ## TC-FRM-001 — A complete, valid registration succeeds
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly).
+- **Preconditions:** `/ui/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly).
 
 **Acceptance criteria**
 - Valid data produces the success state; nothing is sent to a server (client-only widget).
@@ -27,7 +27,7 @@ Source of expected values: QA Practice `form-lab.tsx` at revision 3d14d23 (the p
 ## TC-FRM-002 — While validating, the submit button is disabled and says "Validating..."
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
+- **Preconditions:** `/ui/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
 
 **Acceptance criteria**
 - Submit cannot be repeated during the 360 ms validation; the result is only produced at 360 ms.
@@ -44,7 +44,7 @@ Source of expected values: QA Practice `form-lab.tsx` at revision 3d14d23 (the p
 ## TC-FRM-003 — An empty form reports all ten issues in order
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly).
+- **Preconditions:** `/ui/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly).
 
 **Acceptance criteria**
 - Every rule fires on an empty form, in the app's validation order.
@@ -60,7 +60,7 @@ Source of expected values: QA Practice `form-lab.tsx` at revision 3d14d23 (the p
 ## TC-FRM-004 — An invalid email is the only issue (data-driven: 4 rows)
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
+- **Preconditions:** `/ui/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
 
 **Acceptance criteria**
 - Emails rejected by `/^[^\s@]+@[^\s@]+\.[^\s@]+$/` produce exactly one error.
@@ -75,7 +75,7 @@ Source of expected values: QA Practice `form-lab.tsx` at revision 3d14d23 (the p
 ## TC-FRM-005 — Different passwords are rejected
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
+- **Preconditions:** `/ui/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
 
 **Acceptance criteria**
 - Confirmation must equal the password.
@@ -90,7 +90,7 @@ Source of expected values: QA Practice `form-lab.tsx` at revision 3d14d23 (the p
 ## TC-FRM-006 — Registration without accepting the terms is rejected
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
+- **Preconditions:** `/ui/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
 
 **Acceptance criteria**
 - The terms checkbox is mandatory.
@@ -105,7 +105,7 @@ Source of expected values: QA Practice `form-lab.tsx` at revision 3d14d23 (the p
 ## TC-FRM-007 — Registration without a country is rejected
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
+- **Preconditions:** `/ui/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
 
 **Acceptance criteria**
 - The placeholder option ("Select country", value "") counts as empty.
@@ -120,7 +120,7 @@ Source of expected values: QA Practice `form-lab.tsx` at revision 3d14d23 (the p
 ## TC-FRM-008 — A 7-character password is rejected and 8 characters are accepted
 - **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
+- **Preconditions:** `/ui/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
 
 **Acceptance criteria**
 - Boundary: minimum length 8.
@@ -136,7 +136,7 @@ Source of expected values: QA Practice `form-lab.tsx` at revision 3d14d23 (the p
 ## TC-FRM-009 — Whitespace-only required fields count as empty
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
+- **Preconditions:** `/ui/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
 
 **Acceptance criteria**
 - Required checks use the trimmed value.
@@ -152,7 +152,7 @@ Source of expected values: QA Practice `form-lab.tsx` at revision 3d14d23 (the p
 ## TC-FRM-010 — Password rules: length uses the trimmed value, matching uses the raw value
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
+- **Preconditions:** `/ui/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
 
 **Acceptance criteria**
 - Documents the app's trimming rules for passwords.
@@ -168,7 +168,7 @@ Source of expected values: QA Practice `form-lab.tsx` at revision 3d14d23 (the p
 ## TC-FRM-011 — Fixing the errors clears them and the next submit succeeds
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly).
+- **Preconditions:** `/ui/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly).
 
 **Acceptance criteria**
 - Each submit validates the current values; old errors do not persist.
@@ -184,7 +184,7 @@ Source of expected values: QA Practice `form-lab.tsx` at revision 3d14d23 (the p
 ## TC-FRM-012 — Reset and reload return the form to a clean, reusable state
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
+- **Preconditions:** `/ui/form-register/` is open; fresh browser context; fake clock installed and paused (the 360 ms validation delay is advanced exactly). Valid synthetic data: Test / Runner / `qa_runner_01` / `qa.runner@example.test` / `Passw0rd!` twice / Germany / terms accepted.
 
 **Acceptance criteria**
 - The form is independent and re-runnable; no state survives Reset or a reload (no storage).

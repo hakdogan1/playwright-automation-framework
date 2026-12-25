@@ -1,5 +1,5 @@
 /**
- * Image Handling Lab (/ui-elements/broken-images/) — expectations read from the app source
+ * Image Handling Lab (/ui/broken-images/) — expectations read from the app source
  * (`ImageHandlingLabWidget`, `IMAGE_CASES`, `IMAGE_BUGS` in `extras.tsx`, QA Practice revision
  * 3d14d23; identical in the local build d856264). The four bug switches are intentional lab
  * defects and are ON by default.

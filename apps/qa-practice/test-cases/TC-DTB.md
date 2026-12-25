@@ -1,12 +1,12 @@
 # Dynamic Table — test cases
 
-Module: `/ui-elements/dynamic-table/` · Automated in `apps/qa-practice/tests/tables/dynamic-table.spec.ts`
+Module: `/ui/dynamic-table/` · Automated in `apps/qa-practice/tests/tables/dynamic-table.spec.ts`
 Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-practice/data/phase2c.data.ts`).
 
 ## TC-DTB-001 — Shows 8 users on two pages of 4
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
+- **Preconditions:** `/ui/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
 
 **Acceptance criteria**
 - Initial count, page and paging buttons.
@@ -20,7 +20,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DTB-002 — Search matches any column, ignoring case
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
+- **Preconditions:** `/ui/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
 
 **Acceptance criteria**
 - Case-insensitive search over name/email/role/status.
@@ -35,7 +35,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DTB-003 — Status filter and search combine
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
+- **Preconditions:** `/ui/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
 
 **Acceptance criteria**
 - Filter and search are AND-ed.
@@ -50,7 +50,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DTB-004 — A search without matches shows the empty state and disables paging
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
+- **Preconditions:** `/ui/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
 
 **Acceptance criteria**
 - Empty result is explicit.
@@ -64,7 +64,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DTB-005 — Sorting by name toggles ascending and descending
 - **Type:** Functional
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
+- **Preconditions:** `/ui/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
 
 **Acceptance criteria**
 - Header shows the direction; rows follow it.
@@ -79,7 +79,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DTB-006 — Next shows the second page and is disabled on the last page
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
+- **Preconditions:** `/ui/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
 
 **Acceptance criteria**
 - Paging boundary.
@@ -93,7 +93,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DTB-007 — Editing a row and saving updates it
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** `/ui-elements/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
+- **Preconditions:** `/ui/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
 
 **Acceptance criteria**
 - Inline edit persists in the table (client state only).
@@ -107,7 +107,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DTB-008 — Cancelling an edit keeps the original values
 - **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
+- **Preconditions:** `/ui/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
 
 **Acceptance criteria**
 - Cancel discards changes.
@@ -121,7 +121,7 @@ Source of expected values: QA Practice deployed revision 3d14d23 (`apps/qa-pract
 ## TC-DTB-009 — Deleting rows updates the count and collapses empty pages
 - **Type:** Edge
 - **Priority:** P2
-- **Preconditions:** `/ui-elements/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
+- **Preconditions:** `/ui/dynamic-table/` is open; fresh browser context (8 seeded users, 4 per page).
 
 **Acceptance criteria**
 - Page index clamps when the last page empties.

@@ -2,9 +2,9 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { EntryDialog } from '../components/entry-dialog.component';
 import { waitForHydration } from '../support/ready';
 
-/** /ui-elements/modals/ — opens a dialog that adds rows to a list. */
+/** /ui/modals/ — opens a dialog that adds rows to a list. */
 export class ModalsPage {
-  static readonly path = '/ui-elements/modals/';
+  static readonly path = '/ui/modals/';
 
   readonly heading: Locator;
   readonly openButton: Locator;

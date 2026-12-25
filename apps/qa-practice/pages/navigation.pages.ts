@@ -3,9 +3,9 @@ import { Accordion } from '../components/accordion.component';
 import { TabList } from '../components/tablist.component';
 import { moduleHeading, openModule } from '../support/module';
 
-/** /ui-elements/tabs/ — three tabs, active tab mirrored in the URL hash. */
+/** /ui/tabs/ — three tabs, active tab mirrored in the URL hash. */
 export class TabsPage {
-  static readonly path = '/ui-elements/tabs/';
+  static readonly path = '/ui/tabs/';
   readonly heading: Locator;
   readonly tabs: TabList;
 
@@ -20,9 +20,9 @@ export class TabsPage {
   }
 }
 
-/** /ui-elements/accordions/ — single-open accordion. */
+/** /ui/accordions/ — single-open accordion. */
 export class AccordionsPage {
-  static readonly path = '/ui-elements/accordions/';
+  static readonly path = '/ui/accordions/';
   readonly heading: Locator;
   readonly accordion: Accordion;
 

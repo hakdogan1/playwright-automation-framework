@@ -6,12 +6,12 @@ import { moduleHeading, openModule } from '../support/module';
 const BUTTON_LABEL: Record<DownloadKind, string> = { txt: 'Download TXT', csv: 'Download CSV', pdf: 'Download PDF' };
 
 /**
- * /ui-elements/file-download/ — three buttons that build a Blob in the browser and download it
+ * /ui/file-download/ — three buttons that build a Blob in the browser and download it
  * through a temporary <a download> (no network). The page records object URLs (type, size,
  * revocation) so tests can check the MIME type, which Playwright's Download object does not expose.
  */
 export class FileDownloadPage {
-  static readonly path = '/ui-elements/file-download/';
+  static readonly path = '/ui/file-download/';
   readonly heading: Locator;
   readonly widget: Locator;
   /** "No download yet." or "<file name> (<n> bytes)". */

@@ -2,9 +2,9 @@ import type { Locator, Page } from '@playwright/test';
 import { pauseClock } from '../support/clock';
 import { moduleHeading, openModule } from '../support/module';
 
-/** /ui-elements/alerts/ — one button that opens a native confirm; a chip shows the answer. */
+/** /ui/alerts/ — one button that opens a native confirm; a chip shows the answer. */
 export class AlertsPage {
-  static readonly path = '/ui-elements/alerts/';
+  static readonly path = '/ui/alerts/';
   readonly heading: Locator;
   readonly fire: Locator;
   readonly result: Locator;
@@ -35,9 +35,9 @@ export class AlertsPage {
 
 export type ToastKind = 'success' | 'error';
 
-/** /ui-elements/toasts/ — success toasts auto-dismiss after 5 s; error toasts stay until Close. */
+/** /ui/toasts/ — success toasts auto-dismiss after 5 s; error toasts stay until Close. */
 export class ToastsPage {
-  static readonly path = '/ui-elements/toasts/';
+  static readonly path = '/ui/toasts/';
   readonly heading: Locator;
   readonly region: Locator;
   readonly emptyState: Locator;

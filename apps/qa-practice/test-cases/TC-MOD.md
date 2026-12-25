@@ -1,6 +1,6 @@
 # Modals — test cases
 
-Module: `/ui-elements/modals/` · Automated in `apps/qa-practice/tests/modals/modals.spec.ts`
+Module: `/ui/modals/` · Automated in `apps/qa-practice/tests/modals/modals.spec.ts`
 
 ## TC-MOD-001 — Opening the modal focuses the title field
 - **Type:** Smoke
