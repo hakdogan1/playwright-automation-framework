@@ -1,5 +1,5 @@
 // Jenkins pipeline with the same checks as .github/workflows/ci.yml.
-// Needs a Linux agent with Docker, and the Pipeline, Git and Docker Pipeline plugins.
+// Needs a Linux agent with Docker, and the Pipeline, Git, Docker Pipeline and HTML Publisher plugins.
 // Not covered here: AI Guard. Its approval label lives on GitHub pull requests.
 
 pipeline {
@@ -12,6 +12,7 @@ pipeline {
 
   parameters {
     choice(name: 'SUITE', choices: ['smoke', 'regression'], description: 'QA Practice tests to run after the framework checks')
+    booleanParam(name: 'REPORTS', defaultValue: true, description: 'Keep the Playwright and Allure reports. They hold raw traces, screenshots and videos: only for a private Jenkins.')
   }
 
   options {
@@ -60,7 +61,19 @@ pipeline {
       }
       post {
         always {
-          // Raw traces, screenshots and videos stay out of Jenkins. Only the sanitized export is kept.
+          script {
+            if (params.REPORTS) {
+              // A report problem marks the build unstable, but never stops the sanitized export.
+              catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+                def run = "evidence/runs/${env.PQF_RUN_ID}"
+                // The allure2 view can turn off Google Analytics; the default (awesome) view cannot.
+                sh "HOME=\"\$WORKSPACE_TMP\" ALLURE_NO_ANALYTICS=true npx --no-install allure allure2 ${run}/allure-results --output ${run}/allure --name 'QA Practice'"
+                publishHTML(target: [reportName: 'Playwright Report', reportDir: "${run}/html", reportFiles: 'index.html', keepAll: true, alwaysLinkToLastBuild: true, allowMissing: false])
+                publishHTML(target: [reportName: 'Allure Report', reportDir: "${run}/allure", reportFiles: 'index.html', keepAll: true, alwaysLinkToLastBuild: true, allowMissing: false])
+              }
+            }
+          }
+          // Without REPORTS, only this sanitized export is kept.
           sh 'npm run evidence:export -- "$PQF_RUN_ID"'
           archiveArtifacts artifacts: "evidence-export/${env.PQF_RUN_ID}/**"
         }

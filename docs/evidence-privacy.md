@@ -6,7 +6,7 @@ Raw evidence can hold things that must not be published: what a page displayed (
 
 | Zone | What | Where | Leaves this machine? |
 |---|---|---|---|
-| Raw (untrusted) | Everything Playwright and the framework write: traces, screenshots, videos, `error-context.md`, HTML report, `results.json`, manifests, bug drafts, guard reports | `evidence/runs/<runId>/` (git-ignored) | **Never.** Retention, guard and bug reporting work on it unchanged. |
+| Raw (untrusted) | Everything Playwright and the framework write: traces, screenshots, videos, `error-context.md`, HTML report, Allure results and report, `results.json`, manifests, bug drafts, guard reports | `evidence/runs/<runId>/` (git-ignored) | **Never**, except the HTML and Allure reports on a private Jenkins (`REPORTS` in the `Jenkinsfile`). Retention, guard and bug reporting work on it unchanged. |
 | Publishable | Allow-listed metadata only, masked and rescanned | `evidence-export/<runId>/` (git-ignored) | Only by a deliberate act: the CI artifact, or attaching it to an issue by hand. |
 
 Screenshots, videos, traces, `error-context.md` and HTML reports are **never** exported. Pixels and DOM snapshots cannot be reliably scrubbed.

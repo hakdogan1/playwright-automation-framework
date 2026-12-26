@@ -12,6 +12,7 @@ evidence/                      git-ignored, local only
     artifacts/                 screenshots, traces, videos, evidence.json, guard-report.json
     html/                      HTML report (npm run report opens the latest)
     results.json               JSON report
+    allure-results/            Allure input (npm run report:allure builds allure/ from it)
     bug-drafts/                triage.md/json + BugDraft JSON/Markdown (with runId)
     diagnostics/               optional navigation diagnostics (P1-7)
   phase-1d/                    logs of the Phase 1D verification runs
