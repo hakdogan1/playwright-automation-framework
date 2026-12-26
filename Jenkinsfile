@@ -66,8 +66,8 @@ pipeline {
               // A report problem marks the build unstable, but never stops the sanitized export.
               catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
                 def run = "evidence/runs/${env.PQF_RUN_ID}"
-                // The allure2 view can turn off Google Analytics; the default (awesome) view cannot.
-                sh "HOME=\"\$WORKSPACE_TMP\" ALLURE_NO_ANALYTICS=true npx --no-install allure allure2 ${run}/allure-results --output ${run}/allure --name 'QA Practice'"
+                // The trend is kept per suite in the agent's temp folder, which outlives the workspace.
+                sh "HOME=\"\$WORKSPACE_TMP\" npm run report:jenkins -- ${run} \"\$WORKSPACE_TMP/allure-trend/${params.SUITE}\""
                 // Both reports share one origin and the "theme" key. Allure saves "auto", which leaves the Playwright report unreadable.
                 sh '''sed -i 's|<head>|<head><script>if (!["system", "light-mode", "dark-mode"].includes(localStorage.getItem("theme"))) localStorage.removeItem("theme")</script>|' "evidence/runs/$PQF_RUN_ID/html/index.html"'''
                 publishHTML(target: [reportName: 'Playwright Report', reportDir: "${run}/html", reportFiles: 'index.html', keepAll: true, alwaysLinkToLastBuild: true, allowMissing: false])

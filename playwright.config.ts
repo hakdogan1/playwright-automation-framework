@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { version as playwrightVersion } from '@playwright/test/package.json';
 import { resolveEnvironment } from './core/config/env';
 import { ensureRun } from './core/reporting/run-context';
 import { buildPolicy } from './core/guard/policy';
@@ -55,7 +56,13 @@ export default defineConfig({
     ['list'],
     ['html', { open: 'never', outputFolder: `${run.dir}/html` }],
     ['json', { outputFile: `${run.dir}/results.json` }],
-    ['allure-playwright', { resultsDir: `${run.dir}/allure-results` }],
+    [
+      'allure-playwright',
+      {
+        resultsDir: `${run.dir}/allure-results`,
+        environmentInfo: { Site: qa.baseURL, Environment: qa.env, Guard: qa.guardMode, Playwright: playwrightVersion, Node: process.version },
+      },
+    ],
     ['./core/reporting/bug-draft-reporter.ts', { outputDir: `${run.dir}/bug-drafts`, testCaseDirs: ['apps/qa-practice/test-cases'] }],
     ['./core/reporting/evidence-reporter.ts'],
   ],

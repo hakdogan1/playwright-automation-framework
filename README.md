@@ -36,7 +36,7 @@ npm run report                # open the HTML report of the latest run
 npm run report:allure         # build and open the Allure report of the latest run
 ```
 The same checks run in CI: [GitHub Actions](.github/workflows/ci.yml) or Jenkins ([Jenkinsfile](Jenkinsfile), Linux agent with Docker). AI Guard runs only on GitHub.
-Jenkins also keeps the Playwright and Allure reports of each build (`REPORTS`, on by default). They hold raw evidence, so use it only on a private Jenkins.
+Jenkins also keeps the Playwright and Allure reports of each build (`REPORTS`, on by default). They hold raw evidence, so use it only on a private Jenkins. The Allure trend compares builds of the same suite and keeps the last 20.
 Without `TEST_ENV`, tests run with the strictest (production) policy.
 Every run writes its evidence to `evidence/runs/<runId>/` (git-ignored). Evidence is preserved by default; see the retention policy.
 
