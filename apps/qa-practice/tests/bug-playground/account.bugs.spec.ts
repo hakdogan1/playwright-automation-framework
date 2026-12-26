@@ -1,37 +1,47 @@
 import { test, expect, tc, bug } from '../../fixtures';
-import { SETTLED_MS } from '../../data/bug-playground.data';
+import { CUSTOMER_NAME, SETTLED_MS } from '../../data/bug-playground.data';
 import { control, expected, reproduce } from './support';
 
 test.describe('Bug Playground — account and profile defects', () => {
-  test.describe('BUG-BP-04 logout does not clear the session', () => {
-    // The playground requires sign-in; tests use the app's offline demo session flag (no credentials).
-    // While a session exists the app tries to sync bug progress with Supabase; the guard
-    // blocks that read, so no write is ever attempted (see docs/bug-reports/BUG-BP-04.md).
-    test('reproduce: after Logout the demo session is still active', reproduce(tc('TC-BUG-004'), bug('BUG-BP-04')), async ({ bugPlaygroundPage: bp }) => {
+  test.describe('BUG-BP-04 saved display name is not shown in the storefront', () => {
+    // The shop requires sign-in; tests use the shop's own session flag (no credentials).
+    test('reproduce: after Save the shop still shows the old name', reproduce(tc('TC-BUG-004'), bug('BUG-BP-04')), async ({ bugPlaygroundPage: bp }) => {
       await bp.goto({ freezeTimers: true });
-      await expect(bp.accountTrigger).toHaveText('Account · Demo');
+      await expect(bp.customer).toContainText(CUSTOMER_NAME);
+      await bp.openProfile();
 
-      await test.step('Open the account menu and press "Logout"', async () => {
-        await bp.accountTrigger.click();
-        await bp.logout.click();
+      await test.step('Enter a new display name and press Save', async () => {
+        await bp.profile.name.fill('Alex Morgan');
+        await bp.profile.save.click();
       });
 
-      await expect(bp.toast).toHaveText('Signed out locally');
-      await expect(bp.accountTrigger).toHaveText('Account · Demo');
-      expect(await bp.demoSessionFlag(), 'demo session flag after logout').toBe('1');
+      await expect(bp.profile.dialog).toBeHidden();
+      await expect(bp.toast).toHaveText('Profile saved');
+      await expect(bp.customer).toContainText(CUSTOMER_NAME);
     });
 
-    test.fail('expected: Logout ends the session', expected(tc('TC-BUG-004'), bug('BUG-BP-04')), async ({ bugPlaygroundPage: bp }) => {
+    test('control: Logout ends the session of the shown customer', control(tc('TC-BUG-004'), bug('BUG-BP-04')), async ({ bugPlaygroundPage: bp }) => {
       await bp.goto();
+      await expect(bp.customer).toContainText(CUSTOMER_NAME);
 
-      await test.step('Open the account menu and press "Logout"', async () => {
-        await bp.accountTrigger.click();
-        await bp.logout.click();
+      await test.step('Press "Logout"', () => bp.logout.click());
+
+      // Signed out = the shop shows its sign-in form again and the session flag is gone.
+      await expect(bp.signIn).toBeVisible();
+      await expect(bp.customer).toBeHidden();
+      expect(await bp.demoSessionFlag()).toBeNull();
+    });
+
+    test.fail('expected: the shop shows the saved name', expected(tc('TC-BUG-004'), bug('BUG-BP-04')), async ({ bugPlaygroundPage: bp }) => {
+      await bp.goto();
+      await bp.openProfile();
+
+      await test.step('Enter a new display name and press Save', async () => {
+        await bp.profile.name.fill('Alex Morgan');
+        await bp.profile.save.click();
       });
 
-      // Signed out = the lab offers "Sign in to lab" again and the session flag is gone.
-      await expect(bp.signInToLab).toBeVisible({ timeout: SETTLED_MS });
-      expect(await bp.demoSessionFlag()).toBeNull();
+      await expect(bp.customer).toContainText('Alex Morgan', { timeout: SETTLED_MS });
     });
   });
 
