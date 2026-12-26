@@ -1,6 +1,6 @@
 # Bug Playground — seeded defect test cases
 
-Module: `/bug-playground/` (requires sign-in; tests use the app's offline demo session, no credentials).
+Module: `/bug-hunt/` (requires sign-in; tests use the app's offline demo session, no credentials).
 Automated in `apps/qa-practice/tests/bug-playground/`. Each TC has a **reproduction** test (passes while the defect exists)
 and an **expected-behaviour** test declared with `test.fail()` (fails while the defect exists). Bug reports: `docs/bug-reports/`.
 
@@ -15,8 +15,8 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-playground/.
-2. Double-click "Add to cart" for Latency Meter Mk II.
+1. Open /bug-hunt/.
+2. Double-click "Add to cart" for SD memory card.
 
 **Expected result**
 - One rapid double activation adds a single unit (quantity 1).
@@ -32,11 +32,11 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-playground/.
-2. Type "signal splitter" in Search catalog.
+1. Open /bug-hunt/.
+2. Type "camera backpack" in Search catalog.
 
 **Expected result**
-- Signal Splitter is listed (matching ignores letter case).
+- Camera backpack is listed (matching ignores letter case).
 
 ## TC-BUG-003 — Cart total renders floating-point noise (19.990000000000002)
 - **Type:** Defect reproduction + expected behaviour
@@ -49,17 +49,17 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-playground/.
-2. Add Latency Meter Mk II (12.34).
-3. Add Signal Splitter (7.65).
+1. Open /bug-hunt/.
+2. Add SD memory card (12.34).
+3. Add Lens cleaning cloth (7.65).
 
 **Expected result**
 - Total USD reads 19.99 (two decimals).
 
-## TC-BUG-004 — Logout in the storefront does not end the session
+## TC-BUG-004 — Saved display name is not shown in the storefront
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P1 (test priority; bug priority is a human decision)
-- **Bug:** BUG-BP-04 (`fake-logout-session`)
+- **Bug:** BUG-BP-04 (`profile-name-not-updated`)
 - **Preconditions:** Signed in (demo session).
 
 **Acceptance criteria**
@@ -67,12 +67,12 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-playground/.
+1. Open /bug-hunt/.
 2. Open the account menu ("Account · Demo").
-3. Press "Logout".
+3. Press "Edit profile", enter "Alex Morgan" as the display name and press "Save".
 
 **Expected result**
-- The session ends: the lab offers "Sign in to lab" and the session flag is cleared.
+- The top of the shop shows "Alex Morgan" instead of "Demo Customer".
 
 ## TC-BUG-005 — Product count does not update after a category change
 - **Type:** Defect reproduction + expected behaviour
@@ -85,11 +85,11 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-playground/.
-2. Select category "Kits".
+1. Open /bug-hunt/.
+2. Select category "Cameras".
 
 **Expected result**
-- "Showing 1 products" (one Kits product is visible).
+- "1 products" (one Cameras product is visible).
 
 ## TC-BUG-006 — Cart quantity can go to zero and negative
 - **Type:** Defect reproduction + expected behaviour
@@ -102,8 +102,8 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-playground/.
-2. Add Latency Meter Mk II.
+1. Open /bug-hunt/.
+2. Add SD memory card.
 3. Press "Decrease quantity" twice.
 
 **Expected result**
@@ -120,7 +120,7 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-playground/.
+1. Open /bug-hunt/.
 2. Account menu → Edit profile.
 3. Enter three spaces as Display name (required) and press Save.
 
@@ -138,7 +138,7 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-playground/.
+1. Open /bug-hunt/.
 2. Click "Shipping policy" in the footer.
 
 **Expected result**
@@ -155,7 +155,7 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-playground/.
+1. Open /bug-hunt/.
 2. Press "Apply" next to Promo without entering a code.
 
 **Expected result**
@@ -172,7 +172,7 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-playground/.
+1. Open /bug-hunt/.
 2. Account menu → Edit profile.
 
 **Expected result**
@@ -189,8 +189,8 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-playground/.
-2. Press "Compare" for Latency Meter Mk II.
+1. Open /bug-hunt/.
+2. Press "Compare" for SD memory card.
 
 **Expected result**
 - The product appears in a comparison (list, page or clear disabled state).
@@ -206,8 +206,8 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-playground/.
-2. Press the wishlist (♡) button for Latency Meter Mk II.
+1. Open /bug-hunt/.
+2. Press the wishlist (♡) button for SD memory card.
 3. Reload the page.
 
 **Expected result**
@@ -224,11 +224,11 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-playground/.
+1. Open /bug-hunt/.
 2. Select "Price · high → low" in Sort catalog.
 
 **Expected result**
-- Order: Traffic Sniffer Probe, Latency Meter Mk II, Signal Splitter.
+- Order: from Canon EOS 800D with 18-55mm lens (899.00) down to Lens cleaning cloth (7.65).
 
 ## TC-BUG-014 — "Refresh prices" claims success without fetching data
 - **Type:** Defect reproduction + expected behaviour
@@ -241,7 +241,7 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-playground/.
+1. Open /bug-hunt/.
 2. Note the prices.
 3. Press "Refresh prices".
 
@@ -259,7 +259,7 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-playground/.
+1. Open /bug-hunt/.
 2. Open "Live chat".
 
 **Expected result**

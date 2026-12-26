@@ -1,21 +1,37 @@
 /**
- * Bug Playground ("Northwind QA Supplies") — facts taken from the QA Practice
+ * Bug Hunt ("Northwind Camera", /bug-hunt/) — facts taken from the QA Practice
  * source at the deployed revision 3d14d23:
  *   src/components/bug-playground/buggy-demo-app.tsx (behaviour)
  *   src/data/bug-playground-discovery-registry.ts (15 seeded defects, severities)
  */
-export const BUG_PLAYGROUND_PATH = '/bug-playground/';
+export const BUG_PLAYGROUND_PATH = '/bug-hunt/';
 export const APP_REVISION = '3d14d23';
 
+/** All products in catalog order. */
 export const PRODUCTS = [
-  { id: 'p-latency', name: 'Latency Meter Mk II', price: 12.34, category: 'Kits' },
-  { id: 'p-split', name: 'Signal Splitter', price: 7.65, category: 'Accessories' },
-  { id: 'p-sniffer', name: 'Traffic Sniffer Probe', price: 42.5, category: 'Accessories' },
+  { id: 'p-camera', name: 'Canon EOS 800D with 18-55mm lens', price: 899, category: 'Cameras' },
+  { id: 'p-zoom-lens', name: 'Canon EF 70-300mm f/4-5.6 IS II USM lens', price: 818.62, category: 'Lenses' },
+  { id: 'p-wide-lens', name: 'Canon EF-S 10-18mm f/4.5-5.6 IS STM lens', price: 331.29, category: 'Lenses' },
+  { id: 'p-backpack', name: 'Camera backpack', price: 89.9, category: 'Bags' },
+  { id: 'p-cloth', name: 'Lens cleaning cloth', price: 7.65, category: 'Cleaning' },
+  { id: 'p-mini-tripod', name: 'Mini tripod', price: 34.9, category: 'Accessories' },
+  { id: 'p-tripod', name: 'Travel tripod', price: 59, category: 'Accessories' },
+  { id: 'p-sd-card', name: 'SD memory card', price: 12.34, category: 'Accessories' },
 ] as const;
-export type ProductName = (typeof PRODUCTS)[number]['name'];
+export type Product = (typeof PRODUCTS)[number];
+export type ProductName = Product['name'];
 
-/** localStorage flag the app uses for its offline demo session (src/lib/auth-context.tsx). */
+export function product(id: Product['id']): Product {
+  const found = PRODUCTS.find((p) => p.id === id);
+  if (!found) throw new Error(`No product ${id}`);
+  return found;
+}
+
+/** localStorage flag of a signed-in shop customer (src/data/bug-playground-constants.ts). */
 export const DEMO_SESSION_STORAGE = { key: 'vl-lab-demo-session', value: '1' } as const;
+
+/** Name of the demo customer, shown at the top of the shop. */
+export const CUSTOMER_NAME = 'Demo Customer';
 
 export interface SeededBug {
   bugId: string;
@@ -31,7 +47,7 @@ export const SEEDED_BUGS: readonly SeededBug[] = [
   { bugId: 'BUG-BP-01', tcId: 'TC-BUG-001', number: 1, key: 'dup-add-cart', title: 'Add to cart duplicates on rapid double activation', severity: 'Major' },
   { bugId: 'BUG-BP-02', tcId: 'TC-BUG-002', number: 2, key: 'search-case-sensitive', title: 'Search is case-sensitive', severity: 'Minor' },
   { bugId: 'BUG-BP-03', tcId: 'TC-BUG-003', number: 3, key: 'cart-total-float-precision', title: 'Cart total shows floating-point noise', severity: 'Major' },
-  { bugId: 'BUG-BP-04', tcId: 'TC-BUG-004', number: 4, key: 'fake-logout-session', title: 'Logout does not clear the session', severity: 'Critical' },
+  { bugId: 'BUG-BP-04', tcId: 'TC-BUG-004', number: 4, key: 'profile-name-not-updated', title: 'Saved display name is not shown in the storefront', severity: 'Major' },
   { bugId: 'BUG-BP-05', tcId: 'TC-BUG-005', number: 5, key: 'category-count-stale', title: 'Product count is stale after a category change', severity: 'Minor' },
   { bugId: 'BUG-BP-06', tcId: 'TC-BUG-006', number: 6, key: 'cart-negative-quantity', title: 'Cart accepts zero and negative quantities', severity: 'Critical' },
   { bugId: 'BUG-BP-07', tcId: 'TC-BUG-007', number: 7, key: 'profile-name-whitespace-only', title: 'Required display name accepts whitespace only', severity: 'Major' },

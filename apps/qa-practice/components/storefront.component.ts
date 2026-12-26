@@ -3,7 +3,8 @@ import type { Locator } from '@playwright/test';
 /** Catalog area of the Bug Playground mini storefront. */
 export class StorefrontCatalog {
   readonly search: Locator;
-  readonly category: Locator;
+  /** Group of category buttons. */
+  readonly categories: Locator;
   readonly sort: Locator;
   readonly count: Locator;
   readonly rows: Locator;
@@ -15,16 +16,19 @@ export class StorefrontCatalog {
 
   constructor(root: Locator) {
     this.search = root.getByLabel('Search catalog');
-    this.category = root.getByLabel('Category', { exact: true });
+    this.categories = root.getByRole('group', { name: 'Category', exact: true });
     this.sort = root.getByLabel('Sort catalog');
     this.count = root.getByTestId('bug-play-product-count');
     // `has` is evaluated relative to each row, so the inner locator starts from the page.
     this.rows = root.getByTestId('bug-play-product-list').getByRole('listitem').filter({ has: root.page().getByRole('button', { name: 'Add to cart' }) });
-    // Each row is <li><div><p>name</p><p>category · price</p></div>…buttons</li>; the name has no role or test id.
-    this.names = this.rows.locator('div > p:first-child');
-    this.emptyState = root.getByText('No rows match — try changing search case or filters.');
+    this.names = this.rows.getByRole('heading');
+    this.emptyState = root.getByText('No products found.');
     this.refresh = root.getByRole('button', { name: 'Refresh prices', exact: true });
     this.syncLabel = root.getByText(/^(Inventory snapshot|Prices refreshed) ·/);
+  }
+
+  category(name: string): Locator {
+    return this.categories.getByRole('button', { name, exact: true });
   }
 
   row(name: string): Locator {
@@ -43,9 +47,14 @@ export class StorefrontCatalog {
     return this.row(name).getByRole('button', { name: `Wishlist ${name}`, exact: true });
   }
 
-  /** "Kits · USD 12.34" style price lines, in display order. */
+  /** Category of each product, in display order. It has no role or test id: <div><p>category</p><h3>name</h3>…</div>. */
+  categoryLines(): Locator {
+    return this.rows.locator('div > p:first-child');
+  }
+
+  /** "$12.34" style price lines, in display order. */
   priceLines(): Locator {
-    return this.rows.getByText(/· USD \d+\.\d{2}$/);
+    return this.rows.getByText(/^\$\d+\.\d{2}$/);
   }
 }
 
