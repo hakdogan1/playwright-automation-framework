@@ -13,6 +13,8 @@ export class BugPlaygroundPage {
   readonly accountTrigger: Locator;
   readonly editProfile: Locator;
   readonly logout: Locator;
+  /** Button at the top with the number of products, for example "Cart (2)". */
+  readonly cartButton: Locator;
   /** Name and email of the signed-in customer, at the top of the shop. */
   readonly customer: Locator;
   readonly promoInput: Locator;
@@ -34,6 +36,7 @@ export class BugPlaygroundPage {
     this.profile = new ProfileDialog(this.app);
     this.accountTrigger = this.app.getByRole('button', { name: /^Account · / });
     this.editProfile = this.app.getByRole('button', { name: 'Edit profile', exact: true });
+    this.cartButton = this.app.getByRole('button', { name: /^Cart \(\d+\)$/ });
     this.logout = this.app.getByRole('button', { name: 'Logout', exact: true });
     // Plain text without a role; it has a stable test id.
     this.customer = this.app.getByTestId('bug-play-user');

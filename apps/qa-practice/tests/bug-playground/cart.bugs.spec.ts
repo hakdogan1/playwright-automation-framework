@@ -78,4 +78,32 @@ test.describe('Bug Playground — cart defects', () => {
       await expect(bp.cart.quantity(SD_CARD.name).filter({ hasText: /^(0|-\d+)$/ })).toHaveCount(0, { timeout: SETTLED_MS });
     });
   });
+
+  test.describe('BUG-BP-14 cart button count is stale after a quantity change', () => {
+    test('reproduce: the quantity is 2 but the button still says Cart (1)', reproduce(tc('TC-BUG-014'), bug('BUG-BP-14')), async ({ bugPlaygroundPage: bp }) => {
+      await bp.goto();
+
+      await test.step(`Add ${SD_CARD.name}, then press "increase"`, async () => {
+        await bp.catalog.addButton(SD_CARD.name).click();
+        await expect(bp.cartButton).toHaveText('Cart (1)');
+        await bp.cart.increase(SD_CARD.name).click();
+      });
+
+      await expect(bp.cart.quantity(SD_CARD.name)).toHaveText('2');
+      await expect(bp.cartButton).toHaveText('Cart (1)');
+    });
+
+    test.fail('expected: the button shows the new number of products', expected(tc('TC-BUG-014'), bug('BUG-BP-14')), async ({ bugPlaygroundPage: bp }) => {
+      await bp.goto();
+
+      await test.step(`Add ${SD_CARD.name}, then press "increase"`, async () => {
+        await bp.catalog.addButton(SD_CARD.name).click();
+        await expect(bp.cartButton).toHaveText('Cart (1)');
+        await bp.cart.increase(SD_CARD.name).click();
+      });
+
+      await expect(bp.cart.quantity(SD_CARD.name)).toHaveText('2');
+      await expect(bp.cartButton).toHaveText('Cart (2)', { timeout: SETTLED_MS });
+    });
+  });
 });

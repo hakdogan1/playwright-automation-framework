@@ -78,6 +78,10 @@ export class StorefrontCart {
     return this.line(name).getByText(/^-?\d+$/);
   }
 
+  increase(name: string): Locator {
+    return this.line(name).getByRole('button', { name: `Increase quantity of ${name}`, exact: true });
+  }
+
   decrease(name: string): Locator {
     return this.line(name).getByRole('button', { name: `Decrease quantity of ${name}`, exact: true });
   }

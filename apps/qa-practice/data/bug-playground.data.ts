@@ -57,7 +57,7 @@ export const SEEDED_BUGS: readonly SeededBug[] = [
   { bugId: 'BUG-BP-11', tcId: 'TC-BUG-011', number: 11, key: 'compare-button-noop', title: 'Compare does nothing useful', severity: 'Minor' },
   { bugId: 'BUG-BP-12', tcId: 'TC-BUG-012', number: 12, key: 'wishlist-button-noop', title: 'Wishlist reports a save that does not happen', severity: 'Minor' },
   { bugId: 'BUG-BP-13', tcId: 'TC-BUG-013', number: 13, key: 'sort-dropdown-ignored', title: 'Sort control does not reorder products', severity: 'Major' },
-  { bugId: 'BUG-BP-14', tcId: 'TC-BUG-014', number: 14, key: 'refresh-catalog-fake-success', title: 'Refresh claims new prices without changing data', severity: 'Major' },
+  { bugId: 'BUG-BP-14', tcId: 'TC-BUG-014', number: 14, key: 'cart-count-not-updated', title: 'Cart button count is stale after a quantity change', severity: 'Major' },
   { bugId: 'BUG-BP-15', tcId: 'TC-BUG-015', number: 15, key: 'chat-widget-shows-online-offline', title: 'Chat shows online while agents are offline', severity: 'Minor' },
 ];
 

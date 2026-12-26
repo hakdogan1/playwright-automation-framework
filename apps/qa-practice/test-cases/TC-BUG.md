@@ -230,10 +230,10 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 **Expected result**
 - Order: from Canon EOS 800D with 18-55mm lens (899.00) down to Lens cleaning cloth (7.65).
 
-## TC-BUG-014 — "Refresh prices" claims success without fetching data
+## TC-BUG-014 — Cart button count does not follow a quantity change
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P2 (test priority; bug priority is a human decision)
-- **Bug:** BUG-BP-14 (`refresh-catalog-fake-success`)
+- **Bug:** BUG-BP-14 (`cart-count-not-updated`)
 - **Preconditions:** Signed in (demo session).
 
 **Acceptance criteria**
@@ -242,11 +242,11 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 
 **Steps**
 1. Open /bug-hunt/.
-2. Note the prices.
-3. Press "Refresh prices".
+2. Add SD memory card to the cart.
+3. Press "+" in the cart.
 
 **Expected result**
-- Current prices are requested from the server (a catalog request is made).
+- The button at the top shows "Cart (2)".
 
 ## TC-BUG-015 — Chat shows "online" while all agents are offline
 - **Type:** Defect reproduction + expected behaviour

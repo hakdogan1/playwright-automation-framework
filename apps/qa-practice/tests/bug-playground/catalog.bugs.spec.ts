@@ -71,34 +71,6 @@ test.describe('Bug Playground — catalog defects', () => {
     });
   });
 
-  test.describe('BUG-BP-14 refresh claims new prices without fetching data', () => {
-    test('reproduce: the label says refreshed, prices are identical and no request is made', reproduce(tc('TC-BUG-014'), bug('BUG-BP-14')), async ({ bugPlaygroundPage: bp, page }) => {
-      await bp.goto();
-      const before = await bp.catalog.priceLines().allTextContents();
-      const requests: string[] = [];
-      page.on('request', (r) => {
-        if (isCatalogRequest(r, new URL(page.url()).origin)) requests.push(r.url());
-      });
-
-      await test.step('Press "Refresh prices"', () => bp.catalog.refresh.click());
-
-      await expect(bp.catalog.syncLabel).toHaveText('Prices refreshed · just now');
-      await expect(bp.catalog.priceLines()).toHaveText(before);
-      expect(requests, 'catalog requests made by Refresh').toEqual([]);
-    });
-
-    test.fail('expected: refreshing requests current prices', expected(tc('TC-BUG-014'), bug('BUG-BP-14')), async ({ bugPlaygroundPage: bp, page }) => {
-      await bp.goto();
-      const appOrigin = new URL(page.url()).origin;
-      const request = page.waitForRequest((r) => isCatalogRequest(r, appOrigin), { timeout: SETTLED_MS });
-
-      await test.step('Press "Refresh prices"', () => bp.catalog.refresh.click());
-
-      const dataRequest = await request;
-      expect(isCatalogRequest(dataRequest, appOrigin), dataRequest.url()).toBe(true);
-    });
-  });
-
   test('control: catalog prices and categories render as defined', control(tc('TC-BUG-013'), bug('BUG-BP-13')), async ({ bugPlaygroundPage: bp }) => {
     // Guards the oracles above: if the catalog data changes, these tests need review, not the bugs.
     await bp.goto();
@@ -107,5 +79,21 @@ test.describe('Bug Playground — catalog defects', () => {
     await expect(bp.catalog.priceLines()).toHaveText(PRODUCTS.map((p) => `$${p.price.toFixed(2)}`));
     // The catalog order must differ from the price order, or the sort tests prove nothing.
     expect(product('p-tripod').price).toBeGreaterThan(product('p-mini-tripod').price);
+  });
+
+  test('control: Refresh prices requests the prices and shows the full list again', control(tc('TC-BUG-013'), bug('BUG-BP-13')), async ({ bugPlaygroundPage: bp, page }) => {
+    await bp.goto();
+    const appOrigin = new URL(page.url()).origin;
+    await bp.catalog.search.fill(BACKPACK.name);
+    await expect(bp.catalog.names).toHaveText([BACKPACK.name]);
+    const request = page.waitForRequest((r) => isCatalogRequest(r, appOrigin));
+
+    await test.step('Press "Refresh prices"', () => bp.catalog.refresh.click());
+
+    await request;
+    await expect(bp.catalog.syncLabel).toHaveText('Prices refreshed · just now');
+    await expect(bp.catalog.search).toHaveValue('');
+    await expect(bp.catalog.names).toHaveText(catalogOrder);
+    await expect(bp.catalog.priceLines()).toHaveText(PRODUCTS.map((p) => `$${p.price.toFixed(2)}`));
   });
 });
