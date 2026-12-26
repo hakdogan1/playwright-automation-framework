@@ -55,6 +55,7 @@ export default defineConfig({
     ['list'],
     ['html', { open: 'never', outputFolder: `${run.dir}/html` }],
     ['json', { outputFile: `${run.dir}/results.json` }],
+    ['allure-playwright', { resultsDir: `${run.dir}/allure-results` }],
     ['./core/reporting/bug-draft-reporter.ts', { outputDir: `${run.dir}/bug-drafts`, testCaseDirs: ['apps/qa-practice/test-cases'] }],
     ['./core/reporting/evidence-reporter.ts'],
   ],
