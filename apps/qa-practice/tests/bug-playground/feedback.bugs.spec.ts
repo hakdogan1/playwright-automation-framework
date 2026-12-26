@@ -1,8 +1,8 @@
 import { test, expect, tc, bug } from '../../fixtures';
-import { BUG_PLAYGROUND_PATH, PRODUCTS, SETTLED_MS } from '../../data/bug-playground.data';
+import { BUG_PLAYGROUND_PATH, product, SETTLED_MS } from '../../data/bug-playground.data';
 import { control, expected, reproduce } from './support';
 
-const [LATENCY] = PRODUCTS;
+const SD_CARD = product('p-sd-card');
 
 // Toast messages live for 420 ms; tests that read them freeze timers with page.clock
 // (BugPlaygroundPage.goto({ freezeTimers: true }) installs and pauses it) so the check is deterministic.
@@ -71,27 +71,27 @@ test.describe('Bug Playground — misleading feedback defects', () => {
     test('reproduce: Compare reports "Compare list cleared" and shows no comparison', reproduce(tc('TC-BUG-011'), bug('BUG-BP-11')), async ({ bugPlaygroundPage: bp }) => {
       await bp.goto({ freezeTimers: true });
 
-      await test.step(`Press "Compare" for ${LATENCY.name}`, () => bp.catalog.compareButton(LATENCY.name).click());
+      await test.step(`Press "Compare" for ${SD_CARD.name}`, () => bp.catalog.compareButton(SD_CARD.name).click());
 
       await expect(bp.toast).toHaveText('Compare list cleared');
-      await expect(bp.app.getByText(/compar/i).filter({ hasText: LATENCY.name })).toHaveCount(0);
+      await expect(bp.app.getByText(/compar/i).filter({ hasText: SD_CARD.name })).toHaveCount(0);
     });
 
     test.fail('expected: the product appears in a comparison', expected(tc('TC-BUG-011'), bug('BUG-BP-11')), async ({ bugPlaygroundPage: bp }) => {
       await bp.goto({ freezeTimers: true });
 
-      await test.step(`Press "Compare" for ${LATENCY.name}`, () => bp.catalog.compareButton(LATENCY.name).click());
+      await test.step(`Press "Compare" for ${SD_CARD.name}`, () => bp.catalog.compareButton(SD_CARD.name).click());
 
-      await expect(bp.app.getByText(/compar/i).filter({ hasText: LATENCY.name })).toBeVisible({ timeout: SETTLED_MS });
+      await expect(bp.app.getByText(/compar/i).filter({ hasText: SD_CARD.name })).toBeVisible({ timeout: SETTLED_MS });
     });
   });
 
   test.describe('BUG-BP-12 wishlist reports a save that does not happen', () => {
     test('reproduce: "Saved to wishlist" but the button state never changes, also after reload', reproduce(tc('TC-BUG-012'), bug('BUG-BP-12')), async ({ bugPlaygroundPage: bp, page }) => {
       await bp.goto({ freezeTimers: true });
-      const heart = bp.catalog.wishlistButton(LATENCY.name);
+      const heart = bp.catalog.wishlistButton(SD_CARD.name);
 
-      await test.step(`Press the wishlist button for ${LATENCY.name}`, () => heart.click());
+      await test.step(`Press the wishlist button for ${SD_CARD.name}`, () => heart.click());
 
       await expect(bp.toast).toHaveText('Saved to wishlist');
       await expect(heart).not.toHaveAttribute('aria-pressed', /.*/);
@@ -99,14 +99,14 @@ test.describe('Bug Playground — misleading feedback defects', () => {
 
       await test.step('Reload the page', () => page.reload());
 
-      await expect(bp.catalog.wishlistButton(LATENCY.name)).toHaveText('♡');
+      await expect(bp.catalog.wishlistButton(SD_CARD.name)).toHaveText('♡');
     });
 
     test.fail('expected: the wishlist toggle shows it is saved', expected(tc('TC-BUG-012'), bug('BUG-BP-12')), async ({ bugPlaygroundPage: bp }) => {
       await bp.goto();
-      const heart = bp.catalog.wishlistButton(LATENCY.name);
+      const heart = bp.catalog.wishlistButton(SD_CARD.name);
 
-      await test.step(`Press the wishlist button for ${LATENCY.name}`, () => heart.click());
+      await test.step(`Press the wishlist button for ${SD_CARD.name}`, () => heart.click());
 
       await expect(heart).toHaveAttribute('aria-pressed', 'true', { timeout: SETTLED_MS });
     });
