@@ -10,7 +10,7 @@ export const APP_REVISION = '3d14d23';
 /** All products in catalog order. */
 export const PRODUCTS = [
   { id: 'p-camera', name: 'Canon EOS 800D with 18-55mm lens', price: 899, category: 'Cameras' },
-  { id: 'p-zoom-lens', name: 'Canon EF 70-300mm f/4-5.6 IS II USM lens', price: 818.62, category: 'Lenses' },
+  { id: 'p-zoom-lens', name: 'Canon EF 70-300mm f/4-5.6 IS USM lens', price: 818.62, category: 'Lenses' },
   { id: 'p-wide-lens', name: 'Canon EF-S 10-18mm f/4.5-5.6 IS STM lens', price: 331.29, category: 'Lenses' },
   { id: 'p-backpack', name: 'Camera backpack', price: 89.9, category: 'Bags' },
   { id: 'p-cloth', name: 'Lens cleaning cloth', price: 7.65, category: 'Cleaning' },
