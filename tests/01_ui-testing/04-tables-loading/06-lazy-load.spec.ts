@@ -2,58 +2,71 @@
 
 import { test, expect, tc } from '../../../fixtures';
 import { LAZY } from '../../../data/01_ui-testing/04-tables-loading/lazy-load.data';
+import { logVerified } from '../../../utils/log';
 
-// Oracles come from the app source (LazyLoadWidget, async.tsx, 3d14d23). The fake clock is
-// installed and paused by goto(), so only advance() moves the 1.2 s delay.
-// A second click while loading is not restarted (the first timer wins): docs/observations/OBS-07.
+// Open the Lazy Load page before each test. The clock is stopped, so the test controls the time
+test.beforeEach(async ({ lazyLoadPage }) => {
+  await lazyLoadPage.goto();
+});
 
-test.describe('Lazy Loaded Elements', () => {
-  test.beforeEach(async ({ lazyLoadPage }) => {
-    await lazyLoadPage.goto();
-  });
+// Positive: the page shows that it is loading
+test('the trigger switches to "Loading…" and nothing is mounted yet', { tag: '@smoke', annotation: tc('TC-LZY-001') }, async ({ lazyLoadPage }) => {
+  // Check that there is no panel yet
+  await expect(lazyLoadPage.trigger).toHaveText(LAZY.idle);
+  await expect(lazyLoadPage.panel).toHaveCount(0);
 
-  test('the trigger switches to "Loading…" and nothing is mounted yet', { tag: ['@smoke'], annotation: [tc('TC-LZY-001')] }, async ({ lazyLoadPage: z }) => {
-    await expect(z.trigger).toHaveText(LAZY.idle);
-    await expect(z.panel).toHaveCount(0);
+  // Press "Mount lazy panel"
+  await lazyLoadPage.trigger.click();
 
-    await test.step('Press "Mount lazy panel"', () => z.trigger.click());
+  // Check that the button says "Loading…" and there is still no panel
+  await expect(lazyLoadPage.trigger).toHaveText(LAZY.busy);
+  await expect(lazyLoadPage.panel).toHaveCount(0);
+  await logVerified('button', lazyLoadPage.trigger);
+});
 
-    await expect(z.trigger).toHaveText(LAZY.busy);
-    await expect(z.panel).toHaveCount(0);
-  });
+// Positive: the panel shows after 1.2 seconds
+test('the panel is mounted exactly after 1200 ms', { tag: '@functional', annotation: tc('TC-LZY-002') }, async ({ lazyLoadPage }) => {
+  // Press "Mount lazy panel"
+  await lazyLoadPage.trigger.click();
 
-  test('the panel is mounted exactly after 1200 ms', { tag: ['@functional'], annotation: [tc('TC-LZY-002')] }, async ({ lazyLoadPage: z }) => {
-    await z.trigger.click();
+  // Move the clock to just before the panel
+  await lazyLoadPage.advance(LAZY.delayMs - 1);
 
-    await test.step('Advance the clock to 1199 ms', () => z.advance(LAZY.delayMs - 1));
+  // Check that there is no panel yet
+  await expect(lazyLoadPage.panel).toHaveCount(0);
+  await expect(lazyLoadPage.trigger).toHaveText(LAZY.busy);
 
-    await expect(z.panel).toHaveCount(0);
-    await expect(z.trigger).toHaveText(LAZY.busy);
+  // Move the clock a little more
+  await lazyLoadPage.advance(1);
 
-    await test.step('Advance the last millisecond', () => z.advance(1));
+  // Check that the panel shows
+  await expect(lazyLoadPage.panel).toBeVisible();
+  await expect(lazyLoadPage.panel.getByText(LAZY.title, { exact: true })).toBeVisible();
+  await expect(lazyLoadPage.panel).toContainText('Mounted after a ~1.2s delay.');
+  await expect(lazyLoadPage.trigger).toHaveText(LAZY.idle);
+  await logVerified('panel', lazyLoadPage.panel);
+});
 
-    await expect(z.panel).toBeVisible();
-    await expect(z.panel.getByText(LAZY.title, { exact: true })).toBeVisible();
-    await expect(z.panel).toContainText('Mounted after a ~1.2s delay.');
-    await expect(z.trigger).toHaveText(LAZY.idle);
-  });
+// Edge case: a second click shows the panel only once
+test('triggering again after the panel is shown mounts it again, once', { tag: '@edge', annotation: tc('TC-LZY-003') }, async ({ lazyLoadPage }) => {
+  // Load the panel
+  await lazyLoadPage.trigger.click();
+  await lazyLoadPage.advance(LAZY.delayMs);
+  await expect(lazyLoadPage.panel).toBeVisible();
 
-  test('triggering again after the panel is shown mounts it again, once', { tag: ['@edge'], annotation: [tc('TC-LZY-003')] }, async ({ lazyLoadPage: z }) => {
-    await z.trigger.click();
-    await z.advance(LAZY.delayMs);
-    await expect(z.panel).toBeVisible();
+  // Press the trigger again
+  await lazyLoadPage.trigger.click();
 
-    await test.step('Press the trigger again', () => z.trigger.click());
+  // Check that the page is loading again
+  await expect(lazyLoadPage.trigger).toHaveText(LAZY.busy);
 
-    await expect(z.trigger).toHaveText(LAZY.busy);
+  // Move the clock forward and let the animations finish
+  await lazyLoadPage.advance(LAZY.delayMs);
+  await lazyLoadPage.resumeRealTime();
 
-    await test.step('Advance 1200 ms and let the animations finish', async () => {
-      await z.advance(LAZY.delayMs);
-      await z.resumeRealTime();
-    });
-
-    await expect(z.panel).toHaveCount(1);
-    await expect(z.panel).toBeVisible();
-    await expect(z.trigger).toHaveText(LAZY.idle);
-  });
+  // Check that there is only one panel
+  await expect(lazyLoadPage.panel).toHaveCount(1);
+  await expect(lazyLoadPage.panel).toBeVisible();
+  await expect(lazyLoadPage.trigger).toHaveText(LAZY.idle);
+  await logVerified('panel', lazyLoadPage.panel);
 });

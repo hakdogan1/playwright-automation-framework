@@ -42,7 +42,7 @@ export class LabFormPage<F extends string = string> {
    * animation would stay frozen half-way over the Reset button (measured 2026-11-24, all three
    * engines), so the clock is advanced 1 s after a file is set. No form timer is pending then.
    */
-  async fill(values: Partial<Record<F, LabFieldValue>>): Promise<void> {
+  async fillForm(values: Partial<Record<F, LabFieldValue>>): Promise<void> {
     for (const [name, value] of Object.entries(values) as [F, LabFieldValue][]) {
       const field = this.field(name);
       if (typeof value === 'boolean') await field.setChecked(value);

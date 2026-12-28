@@ -2,40 +2,47 @@
 
 import { test, expect, tc } from '../../../fixtures';
 import { DYNAMIC_PAGE_SIZE, DYNAMIC_USERS } from '../../../data/01_ui-testing/04-tables-loading/dynamic-table.data';
+import { logVerified } from '../../../utils/log';
 
-// /ui-testing/tables/ renders the same component as /ui-testing/dynamic-table/
-// (TablesWidget returns <DynamicTableWidget />, 3d14d23). Its behaviour is covered in depth by
-// TC-DTB-001…009; these tests only prove that this route renders and wires that widget.
+// This page shows the same table as the Dynamic Table page, so three short tests are enough here
 
 const names = (list: readonly { name: string }[]) => list.map((u) => u.name);
 
-test.describe('Tables', () => {
-  test.beforeEach(async ({ tablesPage }) => {
-    await tablesPage.goto();
-  });
+// Open the Tables page before each test
+test.beforeEach(async ({ tablesPage }) => {
+  await tablesPage.goto();
+});
 
-  test('the Tables route renders the dynamic users table', { tag: ['@smoke'], annotation: [tc('TC-TBS-001')] }, async ({ tablesPage: t, page }) => {
-    await expect(page).toHaveURL(/\/ui-testing\/tables\/$/);
-    await expect(t.matchCount).toHaveText(`${DYNAMIC_USERS.length} matches`);
-    await expect(t.names()).toHaveText(names(DYNAMIC_USERS.slice(0, DYNAMIC_PAGE_SIZE)));
-    await expect(t.pageIndicator).toContainText('Page 1 / 2');
-  });
+// Positive: the page shows the table with the users
+test('the Tables route renders the dynamic users table', { tag: '@smoke', annotation: tc('TC-TBS-001') }, async ({ tablesPage, page }) => {
+  // Check the address, the number of users and the first page
+  await expect(page).toHaveURL(/\/ui-testing\/tables\/$/);
+  await expect(tablesPage.matchCount).toHaveText(`${DYNAMIC_USERS.length} matches`);
+  await expect(tablesPage.names()).toHaveText(names(DYNAMIC_USERS.slice(0, DYNAMIC_PAGE_SIZE)));
+  await expect(tablesPage.pageIndicator).toContainText('Page 1 / 2');
+  await logVerified('users', tablesPage.matchCount);
+});
 
-  test('search and status filter work on this route', { tag: ['@functional'], annotation: [tc('TC-TBS-002')] }, async ({ tablesPage: t }) => {
-    await test.step('Filter by "Suspended" and search "engineer"', async () => {
-      await t.statusFilter.selectOption('Suspended');
-      await t.search.fill('engineer');
-    });
+// Positive: a user can filter and search
+test('search and status filter work on this route', { tag: '@functional', annotation: tc('TC-TBS-002') }, async ({ tablesPage }) => {
+  // Filter by "Suspended" and search "engineer"
+  await tablesPage.statusFilter.selectOption('Suspended');
+  await tablesPage.search.fill('engineer');
 
-    await expect(t.names()).toHaveText(['Ivy Chen']);
-    await expect(t.matchCount).toHaveText('1 match');
-  });
+  // Check that only one user is left
+  await expect(tablesPage.names()).toHaveText(['Ivy Chen']);
+  await expect(tablesPage.matchCount).toHaveText('1 match');
+  await logVerified('users', tablesPage.matchCount);
+});
 
-  test('a search without matches shows the empty state on this route', { tag: ['@negative'], annotation: [tc('TC-TBS-003')] }, async ({ tablesPage: t }) => {
-    await test.step('Search "zzz"', () => t.search.fill('zzz'));
+// Negative: a search with no match shows a message
+test('a search without matches shows the empty state on this route', { tag: '@negative', annotation: tc('TC-TBS-003') }, async ({ tablesPage }) => {
+  // Search "zzz"
+  await tablesPage.search.fill('zzz');
 
-    await expect(t.matchCount).toHaveText('0 matches');
-    await expect(t.emptyState).toBeVisible();
-    await expect(t.next).toBeDisabled();
-  });
+  // Check that the table is empty
+  await expect(tablesPage.matchCount).toHaveText('0 matches');
+  await expect(tablesPage.emptyState).toBeVisible();
+  await expect(tablesPage.next).toBeDisabled();
+  await logVerified('users', tablesPage.matchCount);
 });
