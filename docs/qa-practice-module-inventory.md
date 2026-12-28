@@ -69,7 +69,7 @@ without a mock/safe design.
 |---|---|---|---|
 | `/register/`, `/login/`, `/forgot-password/` | Auth | **Needs isolation** | Real Supabase auth (`signUp`, `signInWithPassword`); only with `guard.mock()` |
 | `/demo-shop/` | Demo Shop (15 seeded defects in its Bug Hunt mode) | **Automated** (2B, rewritten 2026-12-28) | TC-BUG-001…015, BUG-BP-01…15; only the account page requires sign-in (demo session); see `demo-shop-matrix.md` |
-| `/fullstack/` | Full Stack Test | **Automated** (2026-12-28) | TC-FST-001…010 with fake API answers (no order is created, safe for production); TC-FST-011 and 012 with the real API and database, on this computer only: `TEST_ENV=local BASE_URL=http://localhost:3100 npx playwright test --project=qa-practice-fullstack-local` |
+| `/fullstack/` | Full Stack Test | **Automated** (2026-12-28) | TC-FST-001…010 and 013…017 with fake API answers (no order is created, safe for production); TC-FST-011, 012 and 018 with the real API and database, on this computer only: `TEST_ENV=local BASE_URL=http://localhost:3100 npx playwright test --project=qa-practice-fullstack-local` |
 | `/dashboard/`, `/wallet/`, `/users/`, `/admin/`, `/reports/`, `/settings/`, `/checkout/` (lab) | Signed-in lab shell | Planned | demo session is local; check Supabase usage per page |
 | `/forms/`, `/practice/`, `/scenarios/`, `/edge-cases/` | Catalogues / scenarios | Planned | |
 | `/locator-lab/`, `/locator-practice-hub/`, `/iframes-shadow-dom/`, `/script-practice/`, `/code-lab/`, `/framework/` | Learning labs | Planned | content-heavy; good for smoke |

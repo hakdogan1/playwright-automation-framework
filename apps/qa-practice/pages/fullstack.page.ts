@@ -40,6 +40,12 @@ export class FullStackPage {
   readonly comparison: Locator;
   /** The boxes UI, API and DB above the table, each with its total and a short result. */
   readonly totals: Locator;
+  /** Only there after the decision, and only when the order is wrong. */
+  readonly report: Locator;
+  readonly reportText: Locator;
+  readonly copyReport: Locator;
+  readonly copyResult: Locator;
+  readonly startNewOrder: Locator;
 
   constructor(private readonly page: Page) {
     const step = (heading: string) => page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2, name: heading, exact: true }) });
@@ -62,6 +68,11 @@ export class FullStackPage {
     this.verdict = page.getByRole('status', { name: 'Comparison result', exact: true });
     this.comparison = page.getByRole('table', { name: 'The expected order and the order in UI, API and DB', exact: true });
     this.totals = page.getByRole('region', { name: 'Your decision', exact: true }).locator('dl > div');
+    this.report = page.getByRole('region', { name: 'Bug report', exact: true });
+    this.reportText = this.report.getByText('Steps to reproduce:');
+    this.copyReport = this.report.getByRole('button', { name: 'Copy bug report', exact: true });
+    this.copyResult = this.report.getByRole('status', { name: 'Copy result', exact: true });
+    this.startNewOrder = button('Start a new order');
   }
 
   async goto(): Promise<void> {

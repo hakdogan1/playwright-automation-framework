@@ -1,6 +1,6 @@
 import type { APIRequestContext } from '@playwright/test';
 import { test, expect, tc } from '../../fixtures';
-import { COURSE, CUSTOMER, HIDDEN_BUGS, LOCAL_API, QA_TOKEN, QUANTITY, TOTAL } from '../../data/fullstack.data';
+import { COURSE, CUSTOMER, HIDDEN_BUGS, LOCAL_API, QA_TOKEN, QUANTITY, TOTAL, bugReport } from '../../data/fullstack.data';
 
 const ORDER = { customer: CUSTOMER.name, product: COURSE.name, quantity: QUANTITY } as const;
 
@@ -72,4 +72,20 @@ test.describe('Full Stack Test — real API and database', () => {
       await expect(fullStackPage.cells(hidden.check)).toHaveText([...hidden.cells]);
     });
   }
+
+  test('the bug report has the number and the values of a real order', { tag: ['@destructive'], annotation: [tc('TC-FST-018')] }, async ({ fullStackPage }) => {
+    await fullStackPage.goto();
+
+    await test.step('Create the order with Bug 1, do the steps and decide', async () => {
+      await fullStackPage.fillOrder({ ...ORDER, mode: 'Bug 1' });
+      await fullStackPage.createOrder.click();
+      await expect(fullStackPage.orderId).toHaveText(/^ord-\d+$/);
+      await fullStackPage.readApiAndDatabase();
+      await fullStackPage.decide('Database');
+    });
+
+    const orderId = await fullStackPage.orderId.innerText();
+
+    await expect(fullStackPage.reportText).toHaveText(bugReport('Bug 1', orderId));
+  });
 });
