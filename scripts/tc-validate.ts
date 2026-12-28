@@ -4,7 +4,7 @@
  */
 import { validateBugTraceability, validateTraceability } from '../core/reporting/tc-validator.ts';
 
-const apps = [{ name: 'qa-practice', testCaseDirs: ['apps/qa-practice/test-cases'], specDirs: ['apps/qa-practice/tests'], bugReportDir: 'docs/bug-reports' }];
+const apps = [{ name: 'qa-practice', testCaseDirs: ['test-cases'], specDirs: ['tests'], bugReportDir: 'docs/bug-reports' }];
 
 let failed = false;
 for (const app of apps) {

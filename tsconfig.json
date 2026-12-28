@@ -17,5 +17,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["core", "apps", "framework-tests", "scripts", "diagnostics", "playwright.config.ts"]
+  "include": ["core", "app.config.ts", "tests", "pages", "data", "fixtures", "utils", "agents", "framework-tests", "scripts", "diagnostics", "playwright.config.ts"]
 }

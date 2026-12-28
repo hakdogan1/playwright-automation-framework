@@ -43,7 +43,7 @@ Every run writes its evidence to `evidence/runs/<runId>/` (git-ignored). Evidenc
 | Variable | Values | Default |
 |---|---|---|
 | `TEST_ENV` | `local`, `ci`, `staging`, `production` | `production` (safe default) |
-| `BASE_URL` | absolute URL | from `apps/<app>/app.config.ts` |
+| `BASE_URL` | absolute URL | from `app.config.ts` |
 | `GUARD_MODE` | `enforce`, `observe` (not allowed in production) | `enforce` |
 
 ## What is inside
@@ -54,7 +54,8 @@ Every run writes its evidence to `evidence/runs/<runId>/` (git-ignored). Evidenc
 | Fixtures | `core/fixtures` | Guard, evidence capture, TC-ID and `@destructive` gates, `tc()` / `bug()` |
 | Reporting | `core/reporting` | Classifier, `BugDraft` (JSON + Markdown), reporter, TC validator |
 | AI | `core/ai`, `AGENTS.md` | ai-guard diff check, prompts, agent rules |
-| App | `apps/qa-practice` | Page/component objects, data, test cases, specs |
+| Tests | `tests` | UI, API, DB, Full Stack and Demo Shop specs, in the order of the site |
+| Site code | `pages`, `data`, `fixtures`, `utils`, `test-cases` | Page objects, test data, fixtures, helpers and manual test cases |
 | Self-tests | `framework-tests` | Unit, browser and reporter sub-process tests for `core/` |
 
 Docs: [architecture](docs/architecture.md) · [production guard](docs/production-guard.md) ·

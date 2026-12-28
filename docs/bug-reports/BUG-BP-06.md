@@ -43,6 +43,6 @@ The minus button has no lower limit. The quantity goes to 0 and then to -1, and 
 - Reproduction tests pass, so no failure screenshot/trace is produced; run the reproduction test with `--trace on` to capture one.
 
 ## Automation
-- Reproduction: `apps/qa-practice/tests/demo-shop/cart.bugs.spec.ts` — `reproduce(tc('TC-BUG-006'), bug('BUG-BP-06'))`
+- Reproduction: `tests/05_demo-shop/cart.bugs.spec.ts` — `reproduce(tc('TC-BUG-006'), bug('BUG-BP-06'))`
 - Expected behaviour: same file — `test.fail(… expected(tc('TC-BUG-006'), bug('BUG-BP-06')))`
 - Run: `npx playwright test --project=qa-practice-chromium --grep "BUG-BP-06"`

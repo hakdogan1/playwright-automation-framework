@@ -4,7 +4,7 @@ import { resolveEnvironment } from './core/config/env';
 import { ensureRun } from './core/reporting/run-context';
 import { buildPolicy } from './core/guard/policy';
 import type { CoreOptions } from './core/fixtures';
-import { qaPractice, QA_PRACTICE_ANALYTICS_IDS } from './apps/qa-practice/app.config';
+import { qaPractice, QA_PRACTICE_ANALYTICS_IDS } from './app.config';
 
 const isCI = !!process.env.CI;
 // On your own computer you see the browser, and it waits half a second after each step.
@@ -72,7 +72,7 @@ export default defineConfig({
         environmentInfo: { Site: qa.baseURL, Environment: qa.env, Guard: qa.guardMode, Playwright: playwrightVersion, Node: process.version },
       },
     ],
-    ['./core/reporting/bug-draft-reporter.ts', { outputDir: `${run.dir}/bug-drafts`, testCaseDirs: ['apps/qa-practice/test-cases'] }],
+    ['./core/reporting/bug-draft-reporter.ts', { outputDir: `${run.dir}/bug-drafts`, testCaseDirs: ['test-cases'] }],
     ['./core/reporting/evidence-reporter.ts'],
   ],
   use: {
@@ -88,7 +88,7 @@ export default defineConfig({
     {
       // Keep this project first: the VS Code extension turns on only the first one, and its tests get the run button.
       name: 'qa-practice-chromium',
-      testDir: './apps/qa-practice/tests',
+      testDir: './tests',
       use: { ...devices['Desktop Chrome'], ...qaOptions, ...siteChromium },
     },
     {
@@ -99,13 +99,13 @@ export default defineConfig({
     },
     {
       name: 'qa-practice-mobile',
-      testDir: './apps/qa-practice/tests',
+      testDir: './tests',
       grep: /@smoke|@responsive/,
       use: { ...devices['Pixel 7'], ...qaOptions, ...siteChromium },
     },
     {
       name: 'qa-practice-firefox',
-      testDir: './apps/qa-practice/tests',
+      testDir: './tests',
       default: false,
       use: { ...devices['Desktop Firefox'], ...qaOptions },
     },
@@ -121,7 +121,7 @@ export default defineConfig({
     {
       // Seed for Playwright Test Agents. Guarded like every other project; no TC-ID required.
       name: 'qa-practice-agent-seed',
-      testDir: './apps/qa-practice/agents',
+      testDir: './agents',
       default: false,
       use: { ...devices['Desktop Chrome'], ...seedOptions, ...siteChromium },
     },
@@ -129,7 +129,7 @@ export default defineConfig({
       // UI → API → database with the real practice API. Needs the site, qapractice-api and PostgreSQL on this
       // computer: TEST_ENV=local BASE_URL=http://localhost:3100. The tests are @destructive, so production refuses them.
       name: 'qa-practice-fullstack-local',
-      testDir: './apps/qa-practice/tests',
+      testDir: './tests',
       testMatch: '**/*.local.spec.ts',
       testIgnore: [],
       default: false,
@@ -137,7 +137,7 @@ export default defineConfig({
     },
     {
       name: 'qa-practice-webkit',
-      testDir: './apps/qa-practice/tests',
+      testDir: './tests',
       default: false,
       use: { ...devices['Desktop Safari'], ...qaOptions },
     },

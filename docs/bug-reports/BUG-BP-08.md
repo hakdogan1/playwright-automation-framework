@@ -42,6 +42,6 @@ No page and no message opens, so the customer cannot read the policy before the 
 - Reproduction tests pass, so no failure screenshot/trace is produced; run the reproduction test with `--trace on` to capture one.
 
 ## Automation
-- Reproduction: `apps/qa-practice/tests/demo-shop/feedback.bugs.spec.ts` — `reproduce(tc('TC-BUG-008'), bug('BUG-BP-08'))`
+- Reproduction: `tests/05_demo-shop/feedback.bugs.spec.ts` — `reproduce(tc('TC-BUG-008'), bug('BUG-BP-08'))`
 - Expected behaviour: same file — `test.fail(… expected(tc('TC-BUG-008'), bug('BUG-BP-08')))`
 - Run: `npx playwright test --project=qa-practice-chromium --grep "BUG-BP-08"`

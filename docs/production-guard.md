@@ -43,7 +43,7 @@ Declare intended blocks with `guard.expectBlocked('<category>')`.
 | WebSockets | **blocked** for non-allowed hosts | Supabase realtime socket closed |
 | `navigator.sendBeacon` | **intercepted** (Chromium) | analytics beacon stubbed |
 | Service worker requests | not routable → **service workers are blocked** | `serviceWorkers: 'block'` |
-| Requests outside Playwright (Node `fetch`, `chromium.launch()` in a script, other processes) | **not covered** | ESLint forbids `chromium`/`playwright` imports in `apps/` |
+| Requests outside Playwright (Node `fetch`, `chromium.launch()` in a script, other processes) | **not covered** | ESLint forbids `chromium`/`playwright` imports in the site code |
 | Firefox/WebKit-specific routing differences | not separately verified | guard self-tests run on Chromium |
 
 Why fetch/XHR redirects are followed by the guard: browsers do not pass redirect hops to route

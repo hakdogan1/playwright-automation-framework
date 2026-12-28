@@ -42,6 +42,6 @@ The customer did not agree to get ads, but the checkbox is already selected. In 
 - Reproduction tests pass, so no failure screenshot/trace is produced; run the reproduction test with `--trace on` to capture one.
 
 ## Automation
-- Reproduction: `apps/qa-practice/tests/demo-shop/account.bugs.spec.ts` — `reproduce(tc('TC-BUG-010'), bug('BUG-BP-10'))`
+- Reproduction: `tests/05_demo-shop/account.bugs.spec.ts` — `reproduce(tc('TC-BUG-010'), bug('BUG-BP-10'))`
 - Expected behaviour: same file — `test.fail(… expected(tc('TC-BUG-010'), bug('BUG-BP-10')))`
 - Run: `npx playwright test --project=qa-practice-chromium --grep "BUG-BP-10"`

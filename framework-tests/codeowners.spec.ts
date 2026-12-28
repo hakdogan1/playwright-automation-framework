@@ -81,6 +81,6 @@ test.describe('CODEOWNERS', () => {
     const notControls = owned.filter((f) => !['guard-code', 'privacy-allowlist'].includes(classifyPath(f)));
     // core/ai/ also holds the prompt texts; owned by the same directory rule, not protected by AI Guard.
     expect(notControls.every((f) => f.startsWith('core/ai/prompts/')), notControls.join(', ')).toBe(true);
-    expect(ownersOf(rules, 'apps/qa-practice/fixtures.ts')).toEqual([]);
+    expect(ownersOf(rules, 'fixtures/index.ts')).toEqual([]);
   });
 });

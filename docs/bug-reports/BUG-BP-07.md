@@ -43,6 +43,6 @@ The display name is required, but the shop does not remove spaces before it chec
 - Reproduction tests pass, so no failure screenshot/trace is produced; run the reproduction test with `--trace on` to capture one.
 
 ## Automation
-- Reproduction: `apps/qa-practice/tests/demo-shop/account.bugs.spec.ts` — `reproduce(tc('TC-BUG-007'), bug('BUG-BP-07'))`
+- Reproduction: `tests/05_demo-shop/account.bugs.spec.ts` — `reproduce(tc('TC-BUG-007'), bug('BUG-BP-07'))`
 - Expected behaviour: same file — `test.fail(… expected(tc('TC-BUG-007'), bug('BUG-BP-07')))`
 - Run: `npx playwright test --project=qa-practice-chromium --grep "BUG-BP-07"`

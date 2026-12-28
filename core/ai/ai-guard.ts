@@ -50,7 +50,7 @@ export function classifyPath(path: string): FileKind {
   if (/-snapshots\//.test(path)) return 'baseline';
   if (/\.spec\.ts$/.test(path)) return 'spec';
   if (/(^|\/)test-cases\/.+\.md$/.test(path)) return 'test-case-doc';
-  if (/(^|\/)apps\/[^/]+\/data\/.+\.ts$/.test(path)) return 'test-data';
+  if (/^(apps\/[^/]+\/)?data\/.+\.ts$/.test(path)) return 'test-data';
   if (/(^|\/)playwright(\.[\w-]+)?\.config\.ts$/.test(path)) return 'runner-config';
   if (/(^|\/)privacy-allowlist\.json$/.test(path)) return 'privacy-allowlist';
   // The controls themselves: CI workflows, code owners and the AI Guard code. A change here could
