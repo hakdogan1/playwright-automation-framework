@@ -1,7 +1,7 @@
 # Inputs — test cases
 
-Module: `/ui/inputs/` · Automated in `apps/qa-practice/tests/inputs/inputs.spec.ts`
-Test data: `apps/qa-practice/data/inputs.data.ts` (synthetic, `@example.test` only).
+Module: `/ui/inputs/` · Automated in `apps/qa-practice/tests/inputs/inputs.spec.ts` and `inputs-login.spec.ts` (TC-INP-008 and 009)
+Test data: `apps/qa-practice/data/inputs.data.ts` (synthetic, `@example.test` only). TC-INP-008 and 009 use the public demo account of the site.
 
 ## TC-INP-001 — The form renders empty and waits for input
 - **Type:** Smoke
@@ -113,3 +113,35 @@ Test data: `apps/qa-practice/data/inputs.data.ts` (synthetic, `@example.test` on
 
 **Expected result**
 - Result state is `success` with the trimmed email `qa.user@example.test`.
+
+## TC-INP-008 — A user opens Inputs from the home page and signs in
+- **Type:** Smoke
+- **Priority:** P1
+- **Preconditions:** The home page is open.
+
+**Acceptance criteria**
+- A user can go to the page and sign in, and the message shows the right email.
+
+**Steps**
+1. Click "UI Testing", then "Inputs".
+2. Enter `demo@hakdogan.com` and `Password123!`.
+3. Press "Sign in".
+
+**Expected result**
+- The message is "Login successful — welcome, demo@hakdogan.com".
+
+## TC-INP-009 — A user cannot sign in with a weak password
+- **Type:** Negative
+- **Priority:** P1
+- **Preconditions:** The home page is open.
+
+**Acceptance criteria**
+- A password that breaks the rules does not sign the user in.
+
+**Steps**
+1. Click "UI Testing", then "Inputs".
+2. Enter `demo@hakdogan.com` and `123`.
+3. Press "Sign in".
+
+**Expected result**
+- The message is "Password does not meet all requirements yet."

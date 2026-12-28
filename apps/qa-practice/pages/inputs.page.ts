@@ -32,6 +32,16 @@ export class InputsPage {
     await waitForHydration(this.signIn);
   }
 
+  /** Opens the site and clicks "UI Testing", then "Inputs", like a user. */
+  async openFromHomePage(): Promise<void> {
+    const main = this.page.getByRole('main');
+    await this.page.goto('/');
+    await main.getByRole('link', { name: /^UI Testing/ }).click();
+    await main.getByRole('link', { name: /^Inputs/ }).click();
+    await expect(this.heading).toBeVisible();
+    await waitForHydration(this.signIn);
+  }
+
   async submit(credentials: { email: string; password: string }): Promise<void> {
     await this.email.fill(credentials.email);
     await this.password.fill(credentials.password);
