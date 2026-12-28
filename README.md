@@ -68,6 +68,7 @@ Docs: [architecture](docs/architecture.md) · [production guard](docs/production
 |---|---|
 | `npm run check` | typecheck + lint + `tc:validate` + `privacy:check` + framework self-tests |
 | `npm run test:smoke` | `@smoke` on Chromium |
+| `HEADLESS=1 npm run test:smoke` | The site tests show the browser on your computer and wait half a second after each step. `HEADLESS=1` hides it and runs at full speed |
 | `npm run test:ui:all` | Opens all 46 UI pages and checks that each one is healthy |
 | `npm run test:cross-browser` | Firefox + WebKit (needs `npx playwright install firefox webkit`) |
 | `npm run tc:validate` | Test cases ⇄ tests consistency |
