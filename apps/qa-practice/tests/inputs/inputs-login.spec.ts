@@ -2,23 +2,33 @@ import { test, expect, tc } from '../../fixtures';
 import { logVerified } from '../../support/log';
 
 test('user can sign in', { tag: '@smoke', annotation: tc('TC-INP-008') }, async ({ inputsPage }) => {
+  // Open the home page, then click "UI Testing" and "Inputs"
   await inputsPage.openFromHomePage();
 
+  // Enter a correct email and password, then click "Sign in"
   await inputsPage.email.fill('demo@hakdogan.com');
   await inputsPage.password.fill('Password123!');
   await inputsPage.signIn.click();
 
+  // Check that the success message shows the same email
   await expect(inputsPage.result).toContainText('Login successful — welcome, demo@hakdogan.com');
+
+  // Write the message from the page to the console
   await logVerified('message', inputsPage.result);
 });
 
 test('user cannot sign in with a weak password', { tag: '@negative', annotation: tc('TC-INP-009') }, async ({ inputsPage }) => {
+  // Open the home page, then click "UI Testing" and "Inputs"
   await inputsPage.openFromHomePage();
 
+  // Enter a correct email and a password that is too weak, then click "Sign in"
   await inputsPage.email.fill('demo@hakdogan.com');
   await inputsPage.password.fill('123');
   await inputsPage.signIn.click();
 
+  // Check that the page shows the password error
   await expect(inputsPage.result).toHaveText('Password does not meet all requirements yet.');
+
+  // Write the message from the page to the console
   await logVerified('message', inputsPage.result);
 });
