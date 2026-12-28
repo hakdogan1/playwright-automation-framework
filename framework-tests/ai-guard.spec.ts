@@ -89,6 +89,10 @@ test.describe('ai-guard analysis (AST, content based)', () => {
     expect(findings).toEqual(['test-data-changed', 'runner-config-changed', 'baseline-changed', 'expected-result-changed']);
   });
 
+  test('the root data folder is protected', () => {
+    expect(rulesFor([modified('data/tools.data.ts', "export const TOOL = 'Cypress';\n", "export const TOOL = 'Cypres';\n")])).toEqual(['test-data-changed']);
+  });
+
   test('a new spec with test.skip is flagged; a clean new spec is not', () => {
     const added = (after: string): ChangedFile => ({ path: SPEC, status: 'added', before: null, after });
     expect(rulesFor([added(BASE_SPEC)])).toEqual([]);

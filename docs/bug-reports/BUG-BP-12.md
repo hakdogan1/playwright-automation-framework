@@ -42,6 +42,6 @@ The shop says that the product was saved, but the heart stays empty. The custome
 - Reproduction tests pass, so no failure screenshot/trace is produced; run the reproduction test with `--trace on` to capture one.
 
 ## Automation
-- Reproduction: `apps/qa-practice/tests/demo-shop/feedback.bugs.spec.ts` — `reproduce(tc('TC-BUG-012'), bug('BUG-BP-12'))`
+- Reproduction: `tests/05_demo-shop/feedback.bugs.spec.ts` — `reproduce(tc('TC-BUG-012'), bug('BUG-BP-12'))`
 - Expected behaviour: same file — `test.fail(… expected(tc('TC-BUG-012'), bug('BUG-BP-12')))`
 - Run: `npx playwright test --project=qa-practice-chromium --grep "BUG-BP-12"`

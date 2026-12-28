@@ -44,7 +44,7 @@ The shop says “Profile saved”, but the top of the shop still shows the old n
 - Reproduction tests pass, so no failure screenshot/trace is produced; run the reproduction test with `--trace on` to capture one.
 
 ## Automation
-- Reproduction: `apps/qa-practice/tests/demo-shop/account.bugs.spec.ts` — `reproduce(tc('TC-BUG-004'), bug('BUG-BP-04'))`
+- Reproduction: `tests/05_demo-shop/account.bugs.spec.ts` — `reproduce(tc('TC-BUG-004'), bug('BUG-BP-04'))`
 - Expected behaviour: same file — `test.fail(… expected(tc('TC-BUG-004'), bug('BUG-BP-04')))`
 - Run: `npx playwright test --project=qa-practice-chromium --grep "BUG-BP-04"`
 

@@ -22,5 +22,17 @@
     "rule": "url-credentials",
     "count": 1,
     "reason": "Synthetic guard fixture: token=SECRET123 on the reserved host api.blocked.invalid; the reporter self-test proves it is redacted in evidence."
+  },
+  {
+    "path": "tests/01_ui-testing/01-inputs-selection/01-inputs-login.spec.ts",
+    "rule": "email",
+    "count": 3,
+    "reason": "Public demo account of QA Practice, shown on the site itself; not a person. The owner approved it for the sign-in tests TC-INP-008 and 009."
+  },
+  {
+    "path": "test-cases/TC-INP.md",
+    "rule": "email",
+    "count": 3,
+    "reason": "Public demo account of QA Practice, shown on the site itself; not a person. The owner approved it for the sign-in tests TC-INP-008 and 009."
   }
 ]

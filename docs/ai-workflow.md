@@ -5,7 +5,7 @@ deterministic guardrails.
 
 | Task | Tool | Output | Gate |
 |---|---|---|---|
-| Test planning | Playwright **Planner** (seed: `apps/qa-practice/agents/seed.spec.ts`) | Markdown plan in `specs/` | Human turns accepted items into `test-cases/TC-*.md` |
+| Test planning | Playwright **Planner** (seed: `agents/seed.spec.ts`) | Markdown plan in `specs/` | Human turns accepted items into `test-cases/TC-*.md` |
 | Test generation | Playwright **Generator** / Claude Code / Codex | Spec proposal | Must use app fixtures + `tc()`; `npm run check` |
 | Locator maintenance | Playwright **Healer** (restricted) | Locator/wait patch | `ai-guard`; no assertion or skip changes |
 | Failure analysis | `npx playwright trace …` + `core/ai/prompts/failure-analysis.md` | Markdown notes | Human decides |
@@ -27,7 +27,7 @@ npx playwright init-agents --loop=claude --project=qa-practice-agent-seed
 Regenerate after every Playwright upgrade (official guidance).
 
 ## Guardrails
-- ESLint blocks guard bypasses (`route`, `newContext`, `page.request`, `browser.newPage`, direct browser imports) in `apps/`.
+- ESLint blocks guard bypasses (`route`, `newContext`, `page.request`, `browser.newPage`, direct browser imports) in the site code (`tests/`, `pages/`, `fixtures/`, `utils/`).
 - AI never gets issue-write permissions.
 - `npm run ai:guard` (`core/ai/ai-guard.ts` + `scripts/ai-guard.ts`), described below.
 
@@ -47,7 +47,7 @@ an inspection error is never reported as PASS.
 | `test.skip/fixme/fail` (declaration, in body, file-level, conditional), `testInfo.*`, `test.info().*` | AST: call count |
 | New `return`/`throw` in a test body | AST: early-exit count |
 | `@known-bug`/`@quarantine` changes, removed `tc()` IDs | AST: test details |
-| `apps/*/data/**` value changed or removed | AST: top-level initialisers |
+| `data/**` value changed or removed | AST: top-level initialisers |
 | Runner config: `testDir`, `testMatch`, `testIgnore`, `grep`, `grepInvert`, `retries`, `timeout`, `expect`, `forbidOnly`, `failOnFlakyTests`, snapshot options, `shard`, `maxFailures` | AST: property values |
 | Visual baselines (`*-snapshots/`) added/changed/removed | path |
 | "Expected result" sections in `test-cases/*.md` | per TC-ID text |
@@ -68,10 +68,10 @@ assertions inside a new `if`; any change of a protected config key, even a stric
 **Known false negatives (not detected):**
 - Assertions in helpers, page objects or custom matchers outside spec files, and changes to
   locators that make an assertion pass vacuously.
-- Expected values coming from files other than `apps/*/data/**` or test-local `const`s
+- Expected values coming from files other than `data/**` or test-local `const`s
   (e.g. `let`, function parameters, imported constants from other folders).
 - `test.slow()` and timeout changes inside specs (`slow` only extends time, so it is not protected).
-- Tests generated dynamically from data (loops) when the data file is outside `apps/*/data/`.
+- Tests generated dynamically from data (loops) when the data file is outside `data/`.
 - Weakening via environment variables or CLI flags at run time (`--grep-invert`, `--retries`).
 
 ## Baseline approval (root commit)

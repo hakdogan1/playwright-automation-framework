@@ -42,6 +42,6 @@ The button shows a message about an empty list. No product is added and no compa
 - Reproduction tests pass, so no failure screenshot/trace is produced; run the reproduction test with `--trace on` to capture one.
 
 ## Automation
-- Reproduction: `apps/qa-practice/tests/demo-shop/feedback.bugs.spec.ts` — `reproduce(tc('TC-BUG-011'), bug('BUG-BP-11'))`
+- Reproduction: `tests/05_demo-shop/feedback.bugs.spec.ts` — `reproduce(tc('TC-BUG-011'), bug('BUG-BP-11'))`
 - Expected behaviour: same file — `test.fail(… expected(tc('TC-BUG-011'), bug('BUG-BP-11')))`
 - Run: `npx playwright test --project=qa-practice-chromium --grep "BUG-BP-11"`

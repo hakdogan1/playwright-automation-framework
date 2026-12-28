@@ -19,7 +19,7 @@ export interface AppEnvironment {
   baseURL: string;
 }
 
-/** Per-app description of where it runs. Lives in apps/<app>/app.config.ts. */
+/** Description of where the site runs. Lives in app.config.ts. */
 export interface AppDefinition {
   name: string;
   environments: Partial<Record<TestEnvironment, AppEnvironment>>;

@@ -42,6 +42,6 @@ The list shows the chosen option, but the products stay in the same order. “Pr
 - Reproduction tests pass, so no failure screenshot/trace is produced; run the reproduction test with `--trace on` to capture one.
 
 ## Automation
-- Reproduction: `apps/qa-practice/tests/demo-shop/catalog.bugs.spec.ts` — `reproduce(tc('TC-BUG-013'), bug('BUG-BP-13'))`
+- Reproduction: `tests/05_demo-shop/catalog.bugs.spec.ts` — `reproduce(tc('TC-BUG-013'), bug('BUG-BP-13'))`
 - Expected behaviour: same file — `test.fail(… expected(tc('TC-BUG-013'), bug('BUG-BP-13')))`
 - Run: `npx playwright test --project=qa-practice-chromium --grep "BUG-BP-13"`

@@ -20,6 +20,9 @@ const UNGUARDED_IMPORTS = [
   { name: '@playwright/test', importNames: ['chromium', 'firefox', 'webkit', 'request', '_electron', '_android'], message: 'Launching browsers or API clients directly bypasses fixtures and the guard.' },
 ];
 
+/** Everything about the site under test. core/ is the reusable part. */
+const SITE_CODE = ['tests/**/*.ts', 'pages/**/*.ts', 'data/**/*.ts', 'fixtures/**/*.ts', 'utils/**/*.ts', 'agents/**/*.ts', 'app.config.ts'];
+
 export default tseslint.config(
   { ignores: ['node_modules/**', 'reports/**', 'evidence/**', 'test-results/**', 'playwright-report/**', 'framework-tests/fixtures/reporter-project/samples.spec.ts'] },
   js.configs.recommended,
@@ -43,11 +46,11 @@ export default tseslint.config(
     // Reusable core must never depend on an application.
     files: ['core/**/*.ts'],
     rules: {
-      'no-restricted-imports': ['error', { patterns: [{ group: ['**/apps/**'], message: 'core/ must not import from apps/.' }] }],
+      'no-restricted-imports': ['error', { patterns: [{ group: ['**/app.config*', '**/tests/**', '**/pages/**', '**/data/**', '**/utils/**', '../../fixtures', '../../fixtures/**'], message: 'core/ must not import the code of the site.' }] }],
     },
   },
   {
-    files: ['apps/**/*.ts', 'framework-tests/**/*.spec.ts'],
+    files: [...SITE_CODE, 'framework-tests/**/*.spec.ts'],
     ...playwright.configs['flat/recommended'],
     rules: {
       ...playwright.configs['flat/recommended'].rules,
@@ -62,7 +65,7 @@ export default tseslint.config(
   {
     // Application code may not bypass the guard. This is a code-review aid, not network security:
     // the runtime guard (core/guard) is what actually blocks requests.
-    files: ['apps/**/*.ts'],
+    files: SITE_CODE,
     rules: {
       'no-restricted-properties': ['error', ...NETWORK_BYPASS.map((r) => ({ object: undefined, ...r }))],
       'no-restricted-syntax': ['error', ...UNGUARDED_SYNTAX],
@@ -71,8 +74,8 @@ export default tseslint.config(
   },
   {
     // Page and component objects expose locators and actions; assertions live in specs.
-    // Readiness waits (support/ready.ts, goto()) are the documented exception.
-    files: ['apps/**/components/**/*.ts'],
+    // Readiness waits (utils/ready.ts, goto()) are the documented exception.
+    files: ['pages/components/**/*.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

@@ -8,7 +8,7 @@ by `npm run ai:guard` and by code review, not only by this text.
 - Add `test.skip`, `test.fixme`, `test.fail` or `test.slow`, or tags `@known-bug` / `@quarantine`.
 - Update visual baselines (`*-snapshots/`).
 - Weaken or bypass the production guard (`core/guard`), call `page.route`, `context.route`,
-  `routeFromHAR`, `unrouteAll` or `newContext` in `apps/`.
+  `routeFromHAR`, `unrouteAll` or `newContext` in the site code (`tests/`, `pages/`, `fixtures/`, `utils/`).
 - Open, close, label or comment on issues. AI output is a **draft** only.
 - Use real accounts, real email addresses or production write APIs. Test data uses `@example.test`.
 

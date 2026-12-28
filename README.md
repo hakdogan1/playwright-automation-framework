@@ -43,7 +43,7 @@ Every run writes its evidence to `evidence/runs/<runId>/` (git-ignored). Evidenc
 | Variable | Values | Default |
 |---|---|---|
 | `TEST_ENV` | `local`, `ci`, `staging`, `production` | `production` (safe default) |
-| `BASE_URL` | absolute URL | from `apps/<app>/app.config.ts` |
+| `BASE_URL` | absolute URL | from `app.config.ts` |
 | `GUARD_MODE` | `enforce`, `observe` (not allowed in production) | `enforce` |
 
 ## What is inside
@@ -54,7 +54,8 @@ Every run writes its evidence to `evidence/runs/<runId>/` (git-ignored). Evidenc
 | Fixtures | `core/fixtures` | Guard, evidence capture, TC-ID and `@destructive` gates, `tc()` / `bug()` |
 | Reporting | `core/reporting` | Classifier, `BugDraft` (JSON + Markdown), reporter, TC validator |
 | AI | `core/ai`, `AGENTS.md` | ai-guard diff check, prompts, agent rules |
-| App | `apps/qa-practice` | Page/component objects, data, test cases, specs |
+| Tests | `tests` | UI, API, DB, Full Stack and Demo Shop specs, in the order of the site |
+| Site code | `pages`, `data`, `fixtures`, `utils`, `test-cases` | Page objects, test data, fixtures, helpers and manual test cases |
 | Self-tests | `framework-tests` | Unit, browser and reporter sub-process tests for `core/` |
 
 Docs: [architecture](docs/architecture.md) · [production guard](docs/production-guard.md) ·
@@ -68,6 +69,8 @@ Docs: [architecture](docs/architecture.md) · [production guard](docs/production
 |---|---|
 | `npm run check` | typecheck + lint + `tc:validate` + `privacy:check` + framework self-tests |
 | `npm run test:smoke` | `@smoke` on Chromium |
+| `HEADLESS=1 npm run test:smoke` | The site tests show the browser on your computer and wait half a second after each step. `HEADLESS=1` hides it and runs at full speed |
+| `npm run test:ui:all` | Opens all 46 UI pages and checks that each one is healthy |
 | `npm run test:cross-browser` | Firefox + WebKit (needs `npx playwright install firefox webkit`) |
 | `npm run tc:validate` | Test cases ⇄ tests consistency |
 | `npm run ai:guard` | Fails if a change touches test oracles without approval (exit 2 = could not inspect) |

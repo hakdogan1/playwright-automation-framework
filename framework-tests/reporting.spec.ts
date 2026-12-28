@@ -92,7 +92,7 @@ test.describe('TC validator', () => {
   });
 
   test('the QA Practice suite is fully traceable', () => {
-    const report = validateTraceability({ testCaseDirs: ['apps/qa-practice/test-cases'], specDirs: ['apps/qa-practice/tests'] });
+    const report = validateTraceability({ testCaseDirs: ['test-cases'], specDirs: ['tests'] });
     expect(report.errors).toEqual([]);
     expect(report.testCases.length).toBeGreaterThan(0);
   });

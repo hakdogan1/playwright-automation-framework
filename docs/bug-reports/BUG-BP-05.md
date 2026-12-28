@@ -43,6 +43,6 @@ The list changes with the category, but the number above the list does not. The 
 - Reproduction tests pass, so no failure screenshot/trace is produced; run the reproduction test with `--trace on` to capture one.
 
 ## Automation
-- Reproduction: `apps/qa-practice/tests/demo-shop/catalog.bugs.spec.ts` — `reproduce(tc('TC-BUG-005'), bug('BUG-BP-05'))`
+- Reproduction: `tests/05_demo-shop/catalog.bugs.spec.ts` — `reproduce(tc('TC-BUG-005'), bug('BUG-BP-05'))`
 - Expected behaviour: same file — `test.fail(… expected(tc('TC-BUG-005'), bug('BUG-BP-05')))`
 - Run: `npx playwright test --project=qa-practice-chromium --grep "BUG-BP-05"`

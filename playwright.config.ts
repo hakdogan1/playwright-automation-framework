@@ -4,9 +4,13 @@ import { resolveEnvironment } from './core/config/env';
 import { ensureRun } from './core/reporting/run-context';
 import { buildPolicy } from './core/guard/policy';
 import type { CoreOptions } from './core/fixtures';
-import { qaPractice, QA_PRACTICE_ANALYTICS_IDS } from './apps/qa-practice/app.config';
+import { qaPractice, QA_PRACTICE_ANALYTICS_IDS } from './app.config';
 
 const isCI = !!process.env.CI;
+// On your own computer you see the browser, and it waits half a second after each step.
+// CI has no screen. HEADLESS=1 hides the browser and runs at full speed.
+const showBrowser = !isCI && !process.env.HEADLESS;
+const slowMo = showBrowser ? 500 : 0;
 // One evidence folder per run: evidence/runs/<runId>/ (git-ignored, retention in core/reporting/retention.ts).
 const run = ensureRun();
 
@@ -24,7 +28,9 @@ const qaHost = new URL(qa.baseURL).host;
 // pending until the load timeout (4/23 contexts; 0/23 with QUIC disabled). Root cause UNKNOWN.
 // Chromium-based projects therefore run over HTTP/2. Residual risk: HTTP/3 is not exercised.
 const chromiumLaunch = { launchOptions: { args: ['--disable-quic'] } };
-const qaOptions: Partial<CoreOptions> & { baseURL: string } = {
+const qaOptions: Partial<CoreOptions> & { baseURL: string; headless: boolean; launchOptions: { slowMo: number } } = {
+  headless: !showBrowser,
+  launchOptions: { slowMo },
   baseURL: qa.baseURL,
   testEnv: qa.env,
   guardMode: qa.guardMode,
@@ -32,6 +38,7 @@ const qaOptions: Partial<CoreOptions> & { baseURL: string } = {
   analyticsIds: QA_PRACTICE_ANALYTICS_IDS,
   requireTcId: true,
 };
+const siteChromium = { launchOptions: { ...chromiumLaunch.launchOptions, slowMo } };
 const seedOptions: typeof qaOptions = { ...qaOptions, requireTcId: false };
 
 export default defineConfig({
@@ -51,7 +58,7 @@ export default defineConfig({
   // Be gentle with production (shared hosting): 2 workers. The earlier "host stalls under
   // parallel load" hypothesis was not supported by P1-7 diagnostics (docs/navigation-timeout.md).
   workers: qa.env === 'production' ? 2 : isCI ? 2 : 4,
-  timeout: 30_000,
+  timeout: showBrowser ? 120_000 : 30_000,
   expect: { timeout: 7_000 },
   outputDir: `${run.dir}/artifacts`,
   reporter: [
@@ -65,7 +72,7 @@ export default defineConfig({
         environmentInfo: { Site: qa.baseURL, Environment: qa.env, Guard: qa.guardMode, Playwright: playwrightVersion, Node: process.version },
       },
     ],
-    ['./core/reporting/bug-draft-reporter.ts', { outputDir: `${run.dir}/bug-drafts`, testCaseDirs: ['apps/qa-practice/test-cases'] }],
+    ['./core/reporting/bug-draft-reporter.ts', { outputDir: `${run.dir}/bug-drafts`, testCaseDirs: ['test-cases'] }],
     ['./core/reporting/evidence-reporter.ts'],
   ],
   use: {
@@ -79,25 +86,26 @@ export default defineConfig({
   ...(isCI ? { captureGitInfo: { commit: true } } : {}),
   projects: [
     {
+      // Keep this project first: the VS Code extension turns on only the first one, and its tests get the run button.
+      name: 'qa-practice-chromium',
+      testDir: './tests',
+      use: { ...devices['Desktop Chrome'], ...qaOptions, ...siteChromium },
+    },
+    {
       name: 'framework',
       testDir: './framework-tests',
       testIgnore: '**/fixtures/**',
       use: { ...devices['Desktop Chrome'], ...chromiumLaunch },
     },
     {
-      name: 'qa-practice-chromium',
-      testDir: './apps/qa-practice/tests',
-      use: { ...devices['Desktop Chrome'], ...chromiumLaunch, ...qaOptions },
-    },
-    {
       name: 'qa-practice-mobile',
-      testDir: './apps/qa-practice/tests',
+      testDir: './tests',
       grep: /@smoke|@responsive/,
-      use: { ...devices['Pixel 7'], ...chromiumLaunch, ...qaOptions },
+      use: { ...devices['Pixel 7'], ...qaOptions, ...siteChromium },
     },
     {
       name: 'qa-practice-firefox',
-      testDir: './apps/qa-practice/tests',
+      testDir: './tests',
       default: false,
       use: { ...devices['Desktop Firefox'], ...qaOptions },
     },
@@ -113,23 +121,23 @@ export default defineConfig({
     {
       // Seed for Playwright Test Agents. Guarded like every other project; no TC-ID required.
       name: 'qa-practice-agent-seed',
-      testDir: './apps/qa-practice/agents',
+      testDir: './agents',
       default: false,
-      use: { ...devices['Desktop Chrome'], ...chromiumLaunch, ...seedOptions },
+      use: { ...devices['Desktop Chrome'], ...seedOptions, ...siteChromium },
     },
     {
       // UI → API → database with the real practice API. Needs the site, qapractice-api and PostgreSQL on this
       // computer: TEST_ENV=local BASE_URL=http://localhost:3100. The tests are @destructive, so production refuses them.
       name: 'qa-practice-fullstack-local',
-      testDir: './apps/qa-practice/tests',
+      testDir: './tests',
       testMatch: '**/*.local.spec.ts',
       testIgnore: [],
       default: false,
-      use: { ...devices['Desktop Chrome'], ...chromiumLaunch, ...qaOptions },
+      use: { ...devices['Desktop Chrome'], ...qaOptions, ...siteChromium },
     },
     {
       name: 'qa-practice-webkit',
-      testDir: './apps/qa-practice/tests',
+      testDir: './tests',
       default: false,
       use: { ...devices['Desktop Safari'], ...qaOptions },
     },

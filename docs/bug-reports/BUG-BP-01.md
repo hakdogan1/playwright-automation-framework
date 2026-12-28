@@ -43,6 +43,6 @@ A double click on “Add to cart” puts the product in the cart two times. A cu
 - Reproduction tests pass, so no failure screenshot/trace is produced; run the reproduction test with `--trace on` to capture one.
 
 ## Automation
-- Reproduction: `apps/qa-practice/tests/demo-shop/cart.bugs.spec.ts` — `reproduce(tc('TC-BUG-001'), bug('BUG-BP-01'))`
+- Reproduction: `tests/05_demo-shop/cart.bugs.spec.ts` — `reproduce(tc('TC-BUG-001'), bug('BUG-BP-01'))`
 - Expected behaviour: same file — `test.fail(… expected(tc('TC-BUG-001'), bug('BUG-BP-01')))`
 - Run: `npx playwright test --project=qa-practice-chromium --grep "BUG-BP-01"`
