@@ -1,4 +1,5 @@
 import { test as core } from '../../core/fixtures';
+import { AnyUiPage } from './pages/any-ui.page';
 import { ButtonsPage } from './pages/buttons.page';
 import { InputsPage } from './pages/inputs.page';
 import { NativeSelectPage, SearchableSelectPage } from './pages/dropdowns.page';
@@ -31,6 +32,7 @@ import { GenerateTextFilePage, OtpLoginPage, PdfDownloadPage } from './pages/otp
 
 /** QA Practice fixtures: core guard/evidence/gates plus page objects (created lazily per test). */
 interface QaPracticePages {
+  anyUiPage: AnyUiPage;
   buttonsPage: ButtonsPage;
   inputsPage: InputsPage;
   nativeSelectPage: NativeSelectPage;
@@ -82,6 +84,7 @@ interface QaPracticePages {
 }
 
 export const test = core.extend<QaPracticePages>({
+  anyUiPage: async ({ page }, use) => use(new AnyUiPage(page)),
   buttonsPage: async ({ page }, use) => use(new ButtonsPage(page)),
   inputsPage: async ({ page }, use) => use(new InputsPage(page)),
   nativeSelectPage: async ({ page }, use) => use(new NativeSelectPage(page)),
