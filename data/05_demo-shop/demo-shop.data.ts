@@ -52,6 +52,12 @@ export const DEMO_SESSION_STORAGE = { key: 'vl-lab-demo-session', value: '1' } a
 /** Name of the demo customer, shown at the top of the shop. */
 export const CUSTOMER_NAME = 'Demo Customer';
 
+/** Address for the checkout. */
+export const ADDRESS = { name: 'Test Customer', street: 'Test Street 1', postcode: '12345', city: 'Testville' } as const;
+
+/** The customer has the orders WF-1001 to WF-1012, so this is the next one. */
+export const NEW_ORDER = 'WF-1013';
+
 export interface SeededBug {
   bugId: string;
   tcId: string;

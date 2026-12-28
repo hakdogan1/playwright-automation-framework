@@ -14,3 +14,8 @@ export async function waitForHydration(locator: Locator): Promise<void> {
     })
     .toBe(true);
 }
+
+/** The Demo Shop is ready when React has read the mode, the cart and the session from the browser storage. */
+export async function waitForShop(shop: Locator): Promise<void> {
+  await expect(shop).toHaveAttribute('data-shop-ready', 'true');
+}

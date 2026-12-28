@@ -3,13 +3,17 @@
 ```
 The site (QA Practice)
 tests/                specs; every test carries tc('TC-…'); the numbers keep the order
+  00_home/            the home page
   01_ui-testing/      same groups and order as the cards on /ui-testing/
   02_api-testing/     planned
   03_db-testing/      planned
   04_fullstack/       one order on the screen, in the API and in the database
   05_demo-shop/       the shop and its planted bugs
-pages/                page objects (locators + actions, no assertions); one file per page,
-                      in the same folders as the tests. `lab-form.page.ts` serves six forms
+pages/                page objects (locators + actions, no assertions); one file for each page of the site
+  home.page.ts        the home page
+  ui-testing/         every page of /ui-testing/, named like its address
+  full-stack-testing/ Full Stack Testing and Users
+  demo-shop/          every page of the shop. Header, footer and messages are in components/demo-shop.component.ts
   components/         parts that more than one page uses
 data/                 expected values and synthetic test data (@example.test), same folders as the tests
 fixtures/             test, expect, tc() and one fixture per page object
@@ -31,6 +35,7 @@ scripts/              CLIs: tc-validate, ai-guard
 
 ## Decisions
 - **Composition over inheritance.** No BasePage. Page objects are small classes; fixtures compose.
+  Exception: pages that the site builds with the same widget. Six forms extend `LabFormPage` and `TablesPage` extends `DynamicTablePage`.
 - **Locators in constructors.** Required by Playwright 1.65 + `useDefineForClassFields`.
 - **Assertions in specs.** Page/component objects expose locators and state. Exceptions:
   readiness waits in `goto()` and `utils/ready.ts`.
