@@ -1,73 +1,116 @@
 import type { Locator } from '@playwright/test';
 
-/** Catalog area of the Bug Playground mini storefront. */
+/** Product list of the Demo Shop: search, category, sort, cards and pages. */
 export class StorefrontCatalog {
   readonly search: Locator;
-  /** Group of category buttons. */
+  readonly searchButton: Locator;
+  /** Links to the categories, below the header. */
   readonly categories: Locator;
   readonly sort: Locator;
+  /** "24 products" above the list. */
   readonly count: Locator;
   readonly rows: Locator;
   /** Product names in display order. */
   readonly names: Locator;
+  /** Links to the pages of the list. */
+  readonly pages: Locator;
   readonly emptyState: Locator;
-  readonly refresh: Locator;
-  readonly syncLabel: Locator;
 
   constructor(root: Locator) {
-    this.search = root.getByLabel('Search catalog');
-    this.categories = root.getByRole('group', { name: 'Category', exact: true });
-    this.sort = root.getByLabel('Sort catalog');
-    this.count = root.getByTestId('bug-play-product-count');
-    // `has` is evaluated relative to each row, so the inner locator starts from the page.
-    this.rows = root.getByTestId('bug-play-product-list').getByRole('listitem').filter({ has: root.page().getByRole('button', { name: 'Add to cart' }) });
+    this.search = root.getByRole('searchbox', { name: 'Search products' });
+    this.searchButton = root.getByRole('button', { name: 'Search', exact: true });
+    this.categories = root.getByRole('navigation', { name: 'Categories' });
+    this.sort = root.getByLabel('Sort by');
+    this.count = root.getByTestId('product-count');
+    this.rows = root.getByRole('list', { name: 'Products', exact: true }).getByRole('listitem');
     this.names = this.rows.getByRole('heading');
-    this.emptyState = root.getByText('No products found.');
-    this.refresh = root.getByRole('button', { name: 'Refresh prices', exact: true });
-    this.syncLabel = root.getByText(/^(Inventory snapshot|Prices refreshed) ·/);
+    this.pages = root.getByRole('navigation', { name: 'Pages' });
+    this.emptyState = root.getByRole('heading', { name: 'No products found' });
   }
 
   category(name: string): Locator {
-    return this.categories.getByRole('button', { name, exact: true });
+    return this.categories.getByRole('link', { name, exact: true });
   }
 
+  /** Card of one product; the exact name, because "Hammock" could be part of another text. */
   row(name: string): Locator {
-    return this.rows.filter({ hasText: name });
+    return this.rows.filter({ has: this.rows.page().getByRole('heading', { name, exact: true }) });
   }
 
   addButton(name: string): Locator {
     return this.row(name).getByRole('button', { name: 'Add to cart', exact: true });
   }
 
-  compareButton(name: string): Locator {
-    return this.row(name).getByRole('button', { name: 'Compare', exact: true });
+  /** A product with sizes asks for the size on its card, after "Add to cart". */
+  sizeButton(name: string, size: string): Locator {
+    return this.row(name).getByRole('group', { name: `Size of ${name}` }).getByRole('button', { name: size, exact: true });
   }
 
   wishlistButton(name: string): Locator {
     return this.row(name).getByRole('button', { name: `Wishlist ${name}`, exact: true });
   }
 
-  /** Category of each product, in display order. It has no role or test id: <div><p>category</p><h3>name</h3>…</div>. */
-  categoryLines(): Locator {
-    return this.rows.locator('div > p:first-child');
+  /** Price that the customer pays, in display order; a card can also show the old price. */
+  priceLines(): Locator {
+    return this.rows.getByRole('paragraph').filter({ hasText: /^\$\d/ });
   }
 
-  /** "$12.34" style price lines, in display order. */
-  priceLines(): Locator {
-    return this.rows.getByText(/^\$\d+\.\d{2}$/);
+  async searchFor(text: string): Promise<void> {
+    await this.search.fill(text);
+    await this.searchButton.click();
   }
 }
 
-/** Cart panel: lines with quantity steppers, total and checkout. */
-export class StorefrontCart {
-  readonly lines: Locator;
-  readonly total: Locator;
-  readonly checkout: Locator;
+/** Product page. */
+export class ProductDetails {
+  readonly addButton: Locator;
+  readonly compare: Locator;
+  /** Link to the comparison; it exists only when a product is in it. */
+  readonly openComparison: Locator;
 
   constructor(root: Locator) {
-    this.lines = root.getByTestId('bug-play-cart-lines').getByRole('listitem');
-    this.total = root.getByTestId('bug-play-cart-total');
-    this.checkout = root.getByRole('button', { name: 'Checkout', exact: true });
+    // The products under "You may also like" have an "Add to cart" button too; the product's own one has an id.
+    this.addButton = root.locator('#add-to-cart');
+    this.compare = root.getByRole('button', { name: 'Compare', exact: true });
+    this.openComparison = root.getByRole('link', { name: /^Open the comparison/ });
+  }
+}
+
+/** Panel that opens after "Add to cart". */
+export class AddedPanel {
+  readonly dialog: Locator;
+  readonly goToCart: Locator;
+  readonly continueShopping: Locator;
+
+  constructor(root: Locator) {
+    this.dialog = root.getByRole('dialog', { name: 'Added to cart' });
+    this.goToCart = this.dialog.getByRole('link', { name: 'Go to cart' });
+    this.continueShopping = this.dialog.getByRole('button', { name: 'Continue shopping' });
+  }
+}
+
+/** Cart page: lines with plus and minus buttons, promo code and totals. */
+export class StorefrontCart {
+  readonly lines: Locator;
+  readonly subtotal: Locator;
+  readonly total: Locator;
+  readonly promoInput: Locator;
+  readonly promoApply: Locator;
+  /** Order summary with the promo code and its message. */
+  readonly summary: Locator;
+
+  constructor(root: Locator) {
+    this.lines = root.getByRole('list', { name: 'Products in the cart' }).getByRole('listitem');
+    this.subtotal = root.getByTestId('cart-subtotal');
+    this.total = root.getByTestId('cart-total');
+    this.summary = root.getByRole('region', { name: 'Order summary' });
+    this.promoInput = this.summary.getByLabel('Promo code', { exact: true });
+    this.promoApply = this.summary.getByRole('button', { name: 'Apply', exact: true });
+  }
+
+  /** Message below the promo code. */
+  get promoMessage(): Locator {
+    return this.summary.getByRole('status');
   }
 
   line(name: string): Locator {
@@ -75,7 +118,7 @@ export class StorefrontCart {
   }
 
   quantity(name: string): Locator {
-    return this.line(name).getByText(/^-?\d+$/);
+    return this.line(name).getByRole('status');
   }
 
   increase(name: string): Locator {
@@ -87,19 +130,18 @@ export class StorefrontCart {
   }
 }
 
-/** Profile dialog opened from the account menu. */
-export class ProfileDialog {
-  readonly dialog: Locator;
+/** Profile form on the account page. */
+export class ProfileForm {
   readonly name: Locator;
-  readonly email: Locator;
   readonly newsletter: Locator;
   readonly save: Locator;
+  /** Message of the form after "Save"; it has no name of its own, only the id that the field points to. */
+  readonly message: Locator;
 
-  constructor(page: Locator) {
-    this.dialog = page.getByRole('dialog', { name: 'Profile' });
-    this.name = this.dialog.getByLabel('Display name (required)');
-    this.email = this.dialog.getByLabel('Email (optional)');
-    this.newsletter = this.dialog.getByLabel(/Send me QA tips/);
-    this.save = this.dialog.getByRole('button', { name: 'Save', exact: true });
+  constructor(root: Locator) {
+    this.name = root.getByLabel('Display name');
+    this.newsletter = root.getByLabel('Send me news and offers');
+    this.save = root.getByRole('button', { name: 'Save', exact: true });
+    this.message = root.locator('#profile-result');
   }
 }

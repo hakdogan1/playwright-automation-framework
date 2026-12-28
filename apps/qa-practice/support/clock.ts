@@ -5,7 +5,7 @@ import type { Page } from '@playwright/test';
  *
  * page.clock.install() alone does NOT freeze time: the fake clock keeps following real time
  * (measured 2026-11-23: +508…511 ms per 500 real ms in Chromium, Firefox and WebKit). With an
- * injected 500 ms delay, install-only made the Keyboard Keys spinner, the Bug Playground 420 ms
+ * injected 500 ms delay, install-only made the Keyboard Keys spinner, the Bug Playground (now Demo Shop) 420 ms
  * toast and the Notifications dismiss boundary behave differently than the tests assumed.
  *
  * Call page.clock.install() before navigating and this after the page is ready. The clock keeps

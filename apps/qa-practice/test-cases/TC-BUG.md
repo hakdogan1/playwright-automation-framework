@@ -1,62 +1,67 @@
-# Bug Playground — seeded defect test cases
+# Demo Shop — seeded defect test cases
 
-Module: `/bug-hunt/` (requires sign-in; tests use the app's offline demo session, no credentials).
-Automated in `apps/qa-practice/tests/bug-playground/`. Each TC has a **reproduction** test (passes while the defect exists)
+Module: `/demo-shop/?mode=bug-hunt` (15 seeded defects; the Standard mode of the shop has none). The account tests (004, 007, 010) set the
+shop's own demo session flag, so no credentials are used.
+Automated in `apps/qa-practice/tests/demo-shop/`. Each TC has a **reproduction** test (passes while the defect exists)
 and an **expected-behaviour** test declared with `test.fail()` (fails while the defect exists). Bug reports: `docs/bug-reports/`.
 
-## TC-BUG-001 — Add to cart adds two units on a double-click
+## TC-BUG-001 — A double click adds the product two times
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P2 (test priority; bug priority is a human decision)
 - **Bug:** BUG-BP-01 (`dup-add-cart`)
-- **Preconditions:** Signed in (demo session); cart empty.
+- **Preconditions:** Bug Hunt mode; the cart is empty.
 
 **Acceptance criteria**
 - The reproduction test observes exactly the defective behaviour described in BUG-BP-01.
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-hunt/.
-2. Double-click "Add to cart" for SD memory card.
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Open the product “Steel mug”.
+3. Double-click “Add to cart”.
+4. Look at the quantity in the cart.
 
 **Expected result**
-- One rapid double activation adds a single unit (quantity 1).
+- The quantity is 1.
 
-## TC-BUG-002 — Catalog search is case-sensitive
+## TC-BUG-002 — The search finds nothing when the name is written in small letters
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P3 (test priority; bug priority is a human decision)
 - **Bug:** BUG-BP-02 (`search-case-sensitive`)
-- **Preconditions:** Signed in (demo session).
+- **Preconditions:** Bug Hunt mode; the cart is empty.
 
 **Acceptance criteria**
 - The reproduction test observes exactly the defective behaviour described in BUG-BP-02.
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-hunt/.
-2. Type "camera backpack" in Search catalog.
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Enter “water bottle” in the search.
+3. Press Enter.
 
 **Expected result**
-- Camera backpack is listed (matching ignores letter case).
+- The Water bottle is shown.
 
-## TC-BUG-003 — Cart total renders floating-point noise (19.990000000000002)
+## TC-BUG-003 — The total of the cart is not rounded to two decimals
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P2 (test priority; bug priority is a human decision)
 - **Bug:** BUG-BP-03 (`cart-total-float-precision`)
-- **Preconditions:** Signed in (demo session); cart empty.
+- **Preconditions:** Bug Hunt mode; the cart is empty.
 
 **Acceptance criteria**
 - The reproduction test observes exactly the defective behaviour described in BUG-BP-03.
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-hunt/.
-2. Add SD memory card (12.34).
-3. Add Lens cleaning cloth (7.65).
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Add the Water bottle ($12.34) to the cart.
+3. Add the Wool socks ($7.65, size M) to the cart.
+4. Open the cart and look at the subtotal.
 
 **Expected result**
-- Total USD reads 19.99 (two decimals).
+- The subtotal is $19.99.
 
-## TC-BUG-004 — Saved display name is not shown in the storefront
+## TC-BUG-004 — The new profile name is not shown at the top of the shop
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P1 (test priority; bug priority is a human decision)
 - **Bug:** BUG-BP-04 (`profile-name-not-updated`)
@@ -65,51 +70,57 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 **Acceptance criteria**
 - The reproduction test observes exactly the defective behaviour described in BUG-BP-04.
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
+- Control: “Log out” ends the session.
 
 **Steps**
-1. Open /bug-hunt/.
-2. Open the account menu ("Account · Demo").
-3. Press "Edit profile", enter "Alex Morgan" as the display name and press "Save".
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Open “Account”.
+3. Enter “Alex Morgan” as the display name.
+4. Click “Save”.
+5. Look at the name at the top of the shop.
 
 **Expected result**
-- The top of the shop shows "Alex Morgan" instead of "Demo Customer".
+- The top of the shop shows Alex Morgan.
 
-## TC-BUG-005 — Product count does not update after a category change
+## TC-BUG-005 — The number of products is wrong after a category change
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P3 (test priority; bug priority is a human decision)
 - **Bug:** BUG-BP-05 (`category-count-stale`)
-- **Preconditions:** Signed in (demo session).
+- **Preconditions:** Bug Hunt mode; the cart is empty.
 
 **Acceptance criteria**
 - The reproduction test observes exactly the defective behaviour described in BUG-BP-05.
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-hunt/.
-2. Select category "Cameras".
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Click the category “Cooking”.
+3. Count the products in the list.
+4. Compare them with the number above the list.
 
 **Expected result**
-- "1 products" (one Cameras product is visible).
+- The page says 4 products.
 
-## TC-BUG-006 — Cart quantity can go to zero and negative
+## TC-BUG-006 — The quantity in the cart can go below 1
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P1 (test priority; bug priority is a human decision)
 - **Bug:** BUG-BP-06 (`cart-negative-quantity`)
-- **Preconditions:** Signed in (demo session); cart empty.
+- **Preconditions:** Bug Hunt mode; the cart is empty.
 
 **Acceptance criteria**
 - The reproduction test observes exactly the defective behaviour described in BUG-BP-06.
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-hunt/.
-2. Add SD memory card.
-3. Press "Decrease quantity" twice.
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Add the Steel mug to the cart.
+3. Open the cart.
+4. Click the minus button two times.
 
 **Expected result**
-- Quantity never goes below 1, or the line is removed.
+- The quantity never goes below 1, or the product leaves the cart.
 
-## TC-BUG-007 — Required display name accepts whitespace only
+## TC-BUG-007 — The profile accepts a name made of spaces
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P2 (test priority; bug priority is a human decision)
 - **Bug:** BUG-BP-07 (`profile-name-whitespace-only`)
@@ -118,50 +129,56 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 **Acceptance criteria**
 - The reproduction test observes exactly the defective behaviour described in BUG-BP-07.
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
+- Control: an empty name is rejected.
 
 **Steps**
-1. Open /bug-hunt/.
-2. Account menu → Edit profile.
-3. Enter three spaces as Display name (required) and press Save.
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Open “Account”.
+3. Delete the display name and enter three spaces.
+4. Click “Save”.
 
 **Expected result**
-- Save is rejected with a validation message; the dialog stays open.
+- The message is “Enter your name.” and nothing is saved.
 
-## TC-BUG-008 — Shipping policy link does nothing
+## TC-BUG-008 — The shipping policy link does nothing
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P3 (test priority; bug priority is a human decision)
 - **Bug:** BUG-BP-08 (`shipping-policy-dead-link`)
-- **Preconditions:** Signed in (demo session).
+- **Preconditions:** Bug Hunt mode; the cart is empty.
 
 **Acceptance criteria**
 - The reproduction test observes exactly the defective behaviour described in BUG-BP-08.
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-hunt/.
-2. Click "Shipping policy" in the footer.
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Go to the end of the page.
+3. Click “Shipping policy”.
 
 **Expected result**
-- The shipping policy opens (navigation, new tab or dialog).
+- The shipping policy opens.
 
-## TC-BUG-009 — Empty promo code reports "Promo code applied ✓"
+## TC-BUG-009 — An empty promo code is accepted
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P2 (test priority; bug priority is a human decision)
 - **Bug:** BUG-BP-09 (`promo-empty-still-applies`)
-- **Preconditions:** Signed in (demo session); promo field empty.
+- **Preconditions:** Bug Hunt mode; the cart is empty.
 
 **Acceptance criteria**
 - The reproduction test observes exactly the defective behaviour described in BUG-BP-09.
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
+- Control: an unknown code is rejected.
 
 **Steps**
-1. Open /bug-hunt/.
-2. Press "Apply" next to Promo without entering a code.
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Add a product to the cart and open the cart.
+3. Leave the promo code empty.
+4. Click “Apply”.
 
 **Expected result**
-- A validation message (or no action); no success message.
+- The message is “Enter a promo code.”
 
-## TC-BUG-010 — Newsletter consent is pre-checked
+## TC-BUG-010 — The newsletter is already selected
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P2 (test priority; bug priority is a human decision)
 - **Bug:** BUG-BP-10 (`newsletter-prechecked-dark-pattern`)
@@ -172,95 +189,102 @@ and an **expected-behaviour** test declared with `test.fail()` (fails while the 
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-hunt/.
-2. Account menu → Edit profile.
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Open “Account” for the first time.
+3. Look at the checkbox “Send me news and offers”.
 
 **Expected result**
-- "Send me QA tips & product updates" starts unchecked.
+- The checkbox is empty until the customer selects it.
 
-## TC-BUG-011 — Compare clears instead of comparing
+## TC-BUG-011 — Compare does not compare products
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P3 (test priority; bug priority is a human decision)
 - **Bug:** BUG-BP-11 (`compare-button-noop`)
-- **Preconditions:** Signed in (demo session).
+- **Preconditions:** Bug Hunt mode; the cart is empty.
 
 **Acceptance criteria**
 - The reproduction test observes exactly the defective behaviour described in BUG-BP-11.
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-hunt/.
-2. Press "Compare" for SD memory card.
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Open the product “Hiking backpack”.
+3. Click “Compare”.
 
 **Expected result**
-- The product appears in a comparison (list, page or clear disabled state).
+- The product is added to a comparison.
 
-## TC-BUG-012 — Wishlist reports "Saved" but nothing is saved
+## TC-BUG-012 — The wishlist does not save the product
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P3 (test priority; bug priority is a human decision)
 - **Bug:** BUG-BP-12 (`wishlist-button-noop`)
-- **Preconditions:** Signed in (demo session).
+- **Preconditions:** Bug Hunt mode; the cart is empty.
 
 **Acceptance criteria**
 - The reproduction test observes exactly the defective behaviour described in BUG-BP-12.
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-hunt/.
-2. Press the wishlist (♡) button for SD memory card.
-3. Reload the page.
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Click the heart on the Hammock.
+3. Look at the heart again.
 
 **Expected result**
-- The toggle shows the item is saved (aria-pressed="true") and stays saved after reload.
+- The heart is filled and the product is saved.
 
-## TC-BUG-013 — Sort control does not reorder products
+## TC-BUG-013 — Sort does not change the order of the products
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P2 (test priority; bug priority is a human decision)
 - **Bug:** BUG-BP-13 (`sort-dropdown-ignored`)
-- **Preconditions:** Signed in (demo session).
+- **Preconditions:** Bug Hunt mode; the cart is empty.
 
 **Acceptance criteria**
 - The reproduction test observes exactly the defective behaviour described in BUG-BP-13.
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
+- Control: Standard mode sorts by price; the names, prices and categories of all 24 products are as defined.
 
 **Steps**
-1. Open /bug-hunt/.
-2. Select "Price · high → low" in Sort catalog.
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Choose “Price: high to low” in the sort list.
+3. Compare the order of the products with their prices.
 
 **Expected result**
-- Order: from Canon EOS 800D with 18-55mm lens (899.00) down to Lens cleaning cloth (7.65).
+- The products go from the highest price to the lowest; the Mountain bike ($649.00) is first.
 
-## TC-BUG-014 — Cart button count does not follow a quantity change
+## TC-BUG-014 — The number on the Cart button is wrong after a quantity change
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P2 (test priority; bug priority is a human decision)
 - **Bug:** BUG-BP-14 (`cart-count-not-updated`)
-- **Preconditions:** Signed in (demo session).
+- **Preconditions:** Bug Hunt mode; the cart is empty.
 
 **Acceptance criteria**
 - The reproduction test observes exactly the defective behaviour described in BUG-BP-14.
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-hunt/.
-2. Add SD memory card to the cart.
-3. Press "+" in the cart.
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Add the Steel mug to the cart.
+3. Open the cart.
+4. Click the plus button.
+5. Look at the Cart button at the top.
 
 **Expected result**
-- The button at the top shows "Cart (2)".
+- The Cart button shows 2.
 
-## TC-BUG-015 — Chat shows "online" while all agents are offline
+## TC-BUG-015 — The chat looks online, but nobody is there
 - **Type:** Defect reproduction + expected behaviour
 - **Priority:** P3 (test priority; bug priority is a human decision)
 - **Bug:** BUG-BP-15 (`chat-widget-shows-online-offline`)
-- **Preconditions:** Signed in (demo session).
+- **Preconditions:** Bug Hunt mode; the cart is empty.
 
 **Acceptance criteria**
 - The reproduction test observes exactly the defective behaviour described in BUG-BP-15.
 - The expected-behaviour test asserts the correct behaviour and is marked `test.fail()` until the defect is fixed.
 
 **Steps**
-1. Open /bug-hunt/.
-2. Open "Live chat".
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Look at the dot on “Live chat”.
+3. Click “Live chat”.
 
 **Expected result**
-- The presence indicator shows offline when the panel says all agents are offline.
+- The dot is grey when nobody is there.
