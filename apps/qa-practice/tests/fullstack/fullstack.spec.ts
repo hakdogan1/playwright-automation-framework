@@ -1,5 +1,6 @@
 import { test, expect, tc } from '../../fixtures';
-import { BOOK, COURSE, CUSTOMER, HIDDEN_BUGS, INVALID_QUANTITIES, QUANTITY, QUANTITY_ERROR, TOTAL } from '../../data/fullstack.data';
+import { BOOK, COURSE, CUSTOMER, HIDDEN_BUGS, INVALID_QUANTITIES, QUANTITY, QUANTITY_ERROR, TOTAL, bugReport } from '../../data/fullstack.data';
+import { copiedTexts, fakeClipboard } from '../../support/clipboard';
 import { fakeOrderApi, ORDER_ID } from '../../support/fake-order-api';
 
 const ORDER = { customer: CUSTOMER.name, product: COURSE.name, quantity: QUANTITY } as const;
@@ -184,5 +185,97 @@ test.describe('Full Stack Test', () => {
     await expect(fullStackPage.api.result).toBeEmpty();
     await expect(fullStackPage.db.result).toBeEmpty();
     await expect(fullStackPage.decision).toBeHidden();
+  });
+
+  for (const hidden of HIDDEN_BUGS) {
+    test(`the bug report for ${hidden.mode} has the values of the order`, { tag: ['@functional'], annotation: [tc('TC-FST-013')] }, async ({ fullStackPage, guard }) => {
+      fakeOrderApi(guard, { query: hidden.query, dbTotal: Number(hidden.db), rows: hidden.rows });
+      await fullStackPage.goto();
+
+      await test.step(`Create the order with ${hidden.mode} and do the steps`, async () => {
+        await fullStackPage.fillOrder({ ...ORDER, mode: hidden.mode });
+        await fullStackPage.createOrder.click();
+        await fullStackPage.readApiAndDatabase();
+      });
+
+      await expect(fullStackPage.decision).toBeVisible();
+      await expect(fullStackPage.report).toBeHidden();
+
+      await test.step(`Decide "${hidden.place}"`, () => fullStackPage.decide(hidden.place));
+
+      await expect(fullStackPage.reportText).toHaveText(bugReport(hidden.mode, ORDER_ID));
+    });
+  }
+
+  test('a correct order has no bug report', { tag: ['@negative'], annotation: [tc('TC-FST-014')] }, async ({ fullStackPage, guard }) => {
+    fakeOrderApi(guard);
+    await fullStackPage.goto();
+
+    await test.step('Decide "Database" for a correct order', async () => {
+      await fullStackPage.fillOrder(ORDER);
+      await fullStackPage.createOrder.click();
+      await fullStackPage.readApiAndDatabase();
+      await fullStackPage.decide('Database');
+    });
+
+    await expect(fullStackPage.verdict).toContainText('Not quite.');
+    await expect(fullStackPage.comparison).toBeVisible();
+    await expect(fullStackPage.report).toBeHidden();
+  });
+
+  test('the bug report is copied, and a new order removes it', { tag: ['@functional'], annotation: [tc('TC-FST-015')] }, async ({ fullStackPage, page, guard }) => {
+    fakeOrderApi(guard, { query: '?practiceBug=total-zero', dbTotal: 0 });
+    await fakeClipboard(page);
+    await fullStackPage.goto();
+    await fullStackPage.fillOrder({ ...ORDER, mode: 'Bug 1' });
+    await fullStackPage.createOrder.click();
+    await fullStackPage.readApiAndDatabase();
+    await fullStackPage.decide('Database');
+    await expect(fullStackPage.copyResult).toBeEmpty();
+
+    await test.step('Copy the bug report', () => fullStackPage.copyReport.click());
+
+    await expect(fullStackPage.copyResult).toHaveText('Bug report copied.');
+    expect(await copiedTexts(page)).toEqual([bugReport('Bug 1', ORDER_ID)]);
+
+    await test.step('Start a new order', () => fullStackPage.startNewOrder.click());
+
+    await expect(fullStackPage.report).toBeHidden();
+    await expect(fullStackPage.customer).toBeFocused();
+  });
+
+  test('the page says when the browser does not allow copying', { tag: ['@negative'], annotation: [tc('TC-FST-016')] }, async ({ fullStackPage, page, guard }) => {
+    fakeOrderApi(guard, { query: '?practiceBug=total-zero', dbTotal: 0 });
+    await fakeClipboard(page, { refuse: true });
+    await fullStackPage.goto();
+    await fullStackPage.fillOrder({ ...ORDER, mode: 'Bug 1' });
+    await fullStackPage.createOrder.click();
+    await fullStackPage.readApiAndDatabase();
+    await fullStackPage.decide('Database');
+
+    await test.step('Copy the bug report; the browser refuses', () => fullStackPage.copyReport.click());
+
+    await expect(fullStackPage.copyResult).toHaveText('The browser does not allow copying.');
+    await expect(fullStackPage.reportText).toBeVisible();
+  });
+
+  test('with "Surprise me" the bug report names the bug that was used', { tag: ['@functional'], annotation: [tc('TC-FST-017')] }, async ({ fullStackPage, page, guard }) => {
+    fakeOrderApi(guard, { query: '?practiceBug=total-zero', dbTotal: 0 });
+    // The page picks one of four: No bug, Bug 1, Bug 2, Bug 3. 0.3 always gives the second one.
+    await page.addInitScript(() => {
+      Math.random = () => 0.3;
+    });
+    await fullStackPage.goto();
+
+    await test.step('Create an order with "Surprise me" and do the steps', async () => {
+      await fullStackPage.fillOrder({ ...ORDER, mode: 'Surprise me' });
+      await fullStackPage.createOrder.click();
+      await fullStackPage.readApiAndDatabase();
+      await fullStackPage.decide('Database');
+    });
+
+    await expect(fullStackPage.verdict).toContainText('Correct.');
+    await expect(fullStackPage.mode('Surprise me')).toBeChecked();
+    await expect(fullStackPage.reportText).toHaveText(bugReport('Bug 1', ORDER_ID));
   });
 });

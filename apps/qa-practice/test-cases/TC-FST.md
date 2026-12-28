@@ -1,10 +1,10 @@
 # Full Stack Test — test cases
 
 Module: `/fullstack/` · Automated in `apps/qa-practice/tests/fullstack/`
-Source of expected values: QA Practice deployed revision b6420cf (`apps/qa-practice/data/fullstack.data.ts`).
+Source of expected values: QA Practice deployed revision 93c099d (`apps/qa-practice/data/fullstack.data.ts`).
 
-- `fullstack.spec.ts` (TC-FST-001 to 010) uses the real page and fake API answers. It creates no order, so it also runs against production.
-- `fullstack.local.spec.ts` (TC-FST-011 and 012) creates real orders. It runs only on this computer, with the project
+- `fullstack.spec.ts` (TC-FST-001 to 010 and 013 to 017) uses the real page and fake API answers. It creates no order, so it also runs against production.
+- `fullstack.local.spec.ts` (TC-FST-011, 012 and 018) creates real orders. It runs only on this computer, with the project
   `qa-practice-fullstack-local`; the production guard refuses it online.
 
 ## TC-FST-001 — The page starts without an order and shows the expected total
@@ -192,3 +192,95 @@ Source of expected values: QA Practice deployed revision b6420cf (`apps/qa-pract
 
 **Expected result**
 - Bug 1: one row with total 0. Bug 2: two rows with 298. Bug 3: one row with 298 while the screen shows $447.00. The page says "Correct."
+
+## TC-FST-013 — The bug report has the values of the order
+- **Type:** Functional
+- **Priority:** P1
+- **Preconditions:** `/fullstack/` is open; fresh browser context; the API answers are fake.
+
+**Acceptance criteria**
+- The report describes this order, and it does not give the answer away before the decision.
+
+**Steps**
+1. Create an order for two courses with Bug 1, Bug 2 or Bug 3.
+2. Do step 2 and 3.
+3. Choose the place with the wrong value.
+
+**Expected result**
+- Before the decision there is no report. After it, the whole text is right: title, severity, page, order ID, four steps with the chosen bug, expected result and actual result.
+
+## TC-FST-014 — A correct order has no bug report
+- **Type:** Negative
+- **Priority:** P2
+- **Preconditions:** `/fullstack/` is open; fresh browser context; the API answers are fake.
+
+**Acceptance criteria**
+- A report is only there for a real bug.
+
+**Steps**
+1. Create a correct order and do the steps.
+2. Decide "Database".
+
+**Expected result**
+- "Not quite." and the table are there; there is no bug report.
+
+## TC-FST-015 — The bug report is copied, and a new order removes it
+- **Type:** Functional
+- **Priority:** P1
+- **Preconditions:** `/fullstack/` is open; fresh browser context; the API answers are fake; the clipboard is fake, because parallel tests share the real one.
+
+**Acceptance criteria**
+- The copied text is the text on the page.
+
+**Steps**
+1. Create an order with Bug 1, do the steps and decide "Database".
+2. Click "Copy bug report".
+3. Click "Start a new order".
+
+**Expected result**
+- Message "Bug report copied."; the whole report is copied once. After step 3 the report is gone and the customer field has the focus.
+
+## TC-FST-016 — The page says when the browser does not allow copying
+- **Type:** Negative
+- **Priority:** P2
+- **Preconditions:** `/fullstack/` is open; fresh browser context; the API answers are fake; the fake clipboard refuses.
+
+**Acceptance criteria**
+- The user is not told that the text was copied when it was not.
+
+**Steps**
+1. Create an order with Bug 1, do the steps and decide "Database".
+2. Click "Copy bug report".
+
+**Expected result**
+- Message "The browser does not allow copying."; the report stays on the page.
+
+## TC-FST-017 — With "Surprise me" the bug report names the bug that was used
+- **Type:** Functional
+- **Priority:** P1
+- **Preconditions:** `/fullstack/` is open; fresh browser context; the API answers are fake; the random choice is fixed to Bug 1.
+
+**Acceptance criteria**
+- Another tester can repeat the bug with the steps of the report.
+
+**Steps**
+1. Create an order with "Surprise me" and do the steps.
+2. Decide "Database".
+
+**Expected result**
+- "Correct."; step 2 of the report says "Bug 1", not "Surprise me".
+
+## TC-FST-018 — The bug report has the number and the values of a real order (real data)
+- **Type:** End to end · local only
+- **Priority:** P2
+- **Preconditions:** The site, the practice API and PostgreSQL run on this computer.
+
+**Acceptance criteria**
+- The report describes the order that is really in the database.
+
+**Steps**
+1. Create an order for two courses with Bug 1 on the page.
+2. Do the steps and decide "Database".
+
+**Expected result**
+- The report has the real order ID and says UI $298.00, API $298.00, DB $0.00.
