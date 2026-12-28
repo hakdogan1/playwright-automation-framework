@@ -79,15 +79,16 @@ export default defineConfig({
   ...(isCI ? { captureGitInfo: { commit: true } } : {}),
   projects: [
     {
+      // Keep this project first: the VS Code extension turns on only the first one, and its tests get the run button.
+      name: 'qa-practice-chromium',
+      testDir: './apps/qa-practice/tests',
+      use: { ...devices['Desktop Chrome'], ...chromiumLaunch, ...qaOptions },
+    },
+    {
       name: 'framework',
       testDir: './framework-tests',
       testIgnore: '**/fixtures/**',
       use: { ...devices['Desktop Chrome'], ...chromiumLaunch },
-    },
-    {
-      name: 'qa-practice-chromium',
-      testDir: './apps/qa-practice/tests',
-      use: { ...devices['Desktop Chrome'], ...chromiumLaunch, ...qaOptions },
     },
     {
       name: 'qa-practice-mobile',
