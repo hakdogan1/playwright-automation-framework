@@ -36,6 +36,8 @@ const seedOptions: typeof qaOptions = { ...qaOptions, requireTcId: false };
 
 export default defineConfig({
   fullyParallel: true,
+  // These tests create real orders. Only the project qa-practice-fullstack-local runs them.
+  testIgnore: '**/*.local.spec.ts',
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
   // A test that only passes on retry is reported as flaky AND fails the CI run, so a retry can never
@@ -114,6 +116,16 @@ export default defineConfig({
       testDir: './apps/qa-practice/agents',
       default: false,
       use: { ...devices['Desktop Chrome'], ...chromiumLaunch, ...seedOptions },
+    },
+    {
+      // UI → API → database with the real practice API. Needs the site, qapractice-api and PostgreSQL on this
+      // computer: TEST_ENV=local BASE_URL=http://localhost:3100. The tests are @destructive, so production refuses them.
+      name: 'qa-practice-fullstack-local',
+      testDir: './apps/qa-practice/tests',
+      testMatch: '**/*.local.spec.ts',
+      testIgnore: [],
+      default: false,
+      use: { ...devices['Desktop Chrome'], ...chromiumLaunch, ...qaOptions },
     },
     {
       name: 'qa-practice-webkit',

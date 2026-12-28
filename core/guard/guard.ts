@@ -36,6 +36,8 @@ export interface GuardMock {
   body?: string;
   contentType?: string;
   headers?: Record<string, string>;
+  /** Hold the answer until this settles, to test what the app does with a late response. */
+  after?: Promise<void>;
 }
 
 /** Categories that observe mode may relax. Real backends are never relaxed. */
@@ -186,6 +188,7 @@ export class NetworkGuard {
     const mock = this.mocks.find((m) => m.url.test(url) && (!m.method || m.method.toUpperCase() === method));
     if (mock) {
       this.record({ channel: 'browser', method, url, resourceType: request.resourceType(), outcome: 'mocked', rule: 'guard.mock', reason: 'Canned response.', category: 'mocked' });
+      await mock.after;
       await route.fulfill({
         status: mock.status ?? 200,
         ...(mock.headers ? { headers: mock.headers } : {}),
