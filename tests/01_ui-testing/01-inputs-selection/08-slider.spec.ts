@@ -2,135 +2,158 @@
 
 import { test, expect, tc } from '../../../fixtures';
 import { SLIDER_BUGS, SliderPage } from '../../../pages/01_ui-testing/01-inputs-selection/slider.page';
+import { logVerified } from '../../../utils/log';
 
 const ALL_BUGS_OFF = { dragStale: false, clickOffset: false, keyboardBlocked: false, displayOffByOne: false };
 
-test.describe('Slider Interaction Lab', () => {
-  test.beforeEach(async ({ sliderPage }) => {
-    await sliderPage.goto();
+// Open the Slider page before each test
+test.beforeEach(async ({ sliderPage }) => {
+  await sliderPage.goto();
+});
+
+// Positive: a new page shows the start value, and every planted bug is on
+test('defaults: value 25, all bug switches on, display off by one', { tag: '@smoke', annotation: tc('TC-SLD-001') }, async ({ sliderPage }) => {
+  // Check the value, the switches and the wrong number on the screen
+  await expect(sliderPage.slider).toHaveValue('25');
+  await expect(sliderPage.slider).toHaveAttribute('aria-valuetext', '25 of 100');
+  for (const bug of SLIDER_BUGS) await expect(sliderPage.bugSwitch(bug)).toBeChecked();
+  await expect(sliderPage.currentValue).toHaveText('26 / 100');
+  await expect(sliderPage.feedback).toHaveAttribute('data-state', 'error');
+  await logVerified('current value', sliderPage.currentValue);
+});
+
+// Positive: without the planted bugs every number is the same
+test('with all bug switches off the values are consistent', { tag: '@functional', annotation: tc('TC-SLD-002') }, async ({ sliderPage }) => {
+  // Turn every bug switch off
+  await sliderPage.setBugs(ALL_BUGS_OFF);
+
+  // Check that every number is 25
+  await expect(sliderPage.currentValue).toHaveText('25 / 100');
+  await expect(sliderPage.percentage).toHaveText('25%');
+  await expect(sliderPage.submittedValue).toHaveText('25');
+  await expect(sliderPage.feedback).toHaveAttribute('data-state', 'success');
+  await logVerified('current value', sliderPage.currentValue);
+});
+
+// Positive: a user can type the value
+test('direct input commits the value', { tag: '@functional', annotation: tc('TC-SLD-003') }, async ({ sliderPage }) => {
+  // Turn every planted bug off
+  await sliderPage.setBugs(ALL_BUGS_OFF);
+
+  // Enter 60 in "Direct input"
+  await sliderPage.directInput.fill('60');
+
+  // Check that the slider, the numbers and the event log show 60
+  await expect(sliderPage.slider).toHaveValue('60');
+  await expect(sliderPage.currentValue).toHaveText('60 / 100');
+  await expect(sliderPage.submittedValue).toHaveText('60');
+  await expect(sliderPage.lastInteraction).toHaveText('direct input');
+  await expect(sliderPage.eventLog.getByTestId('slider-event-change').first()).toContainText('value 60 · direct input');
+  await logVerified('current value', sliderPage.currentValue);
+});
+
+for (const { typed, expected } of [
+  { typed: '150', expected: '100' },
+  { typed: '-5', expected: '0' },
+  { typed: '100', expected: '100' },
+  { typed: '0', expected: '0' },
+]) {
+  // Edge case: a typed value stays between 0 and 100
+  test(`direct input ${typed} is clamped to ${expected}`, { tag: '@edge', annotation: tc('TC-SLD-004') }, async ({ sliderPage }) => {
+    // Turn every planted bug off
+    await sliderPage.setBugs(ALL_BUGS_OFF);
+
+    // Type the value
+    await sliderPage.directInput.fill(typed);
+
+    // Check the value
+    await expect(sliderPage.slider).toHaveValue(expected);
+    await expect(sliderPage.submittedValue).toHaveText(expected);
+    await logVerified('submitted value', sliderPage.submittedValue);
   });
+}
 
-  test('defaults: value 25, all bug switches on, display off by one', { tag: ['@smoke'], annotation: [tc('TC-SLD-001')] }, async ({ sliderPage: s }) => {
-    await expect(s.slider).toHaveValue('25');
-    await expect(s.slider).toHaveAttribute('aria-valuetext', '25 of 100');
-    for (const bug of SLIDER_BUGS) await expect(s.bugSwitch(bug)).toBeChecked();
-    await expect(s.currentValue).toHaveText('26 / 100');
-    await expect(s.feedback).toHaveAttribute('data-state', 'error');
-  });
+// Positive: a user can move the slider with the arrow keys
+test('arrow keys move the value when keyboard input is allowed', { tag: '@functional', annotation: tc('TC-SLD-005') }, async ({ sliderPage }) => {
+  // Turn every planted bug off
+  await sliderPage.setBugs(ALL_BUGS_OFF);
 
-  test('with all bug switches off the values are consistent', { tag: ['@functional'], annotation: [tc('TC-SLD-002')] }, async ({ sliderPage: s }) => {
-    await test.step('Turn every bug switch off', () => s.setBugs(ALL_BUGS_OFF));
+  // Focus the slider, press ArrowRight 3 times and ArrowLeft once
+  await sliderPage.slider.focus();
+  for (const key of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft']) await sliderPage.slider.press(key);
 
-    await expect(s.currentValue).toHaveText('25 / 100');
-    await expect(s.percentage).toHaveText('25%');
-    await expect(s.submittedValue).toHaveText('25');
-    await expect(s.feedback).toHaveAttribute('data-state', 'success');
-  });
+  // Check that the value went from 25 to 27
+  await expect(sliderPage.slider).toHaveValue('27');
+  await expect(sliderPage.submittedValue).toHaveText('27');
+  await expect(sliderPage.lastInteraction).toHaveText('keyboard');
+  await logVerified('submitted value', sliderPage.submittedValue);
+});
 
-  test('direct input commits the value', { tag: ['@functional'], annotation: [tc('TC-SLD-003')] }, async ({ sliderPage: s }) => {
-    await s.setBugs(ALL_BUGS_OFF);
+// Negative: with the bug "keyboard blocked" the arrow keys do nothing
+test('the "keyboard blocked" switch stops arrow keys', { tag: '@negative', annotation: tc('TC-SLD-006') }, async ({ sliderPage }) => {
+  // Turn only this bug on
+  await sliderPage.setBugs({ ...ALL_BUGS_OFF, keyboardBlocked: true });
 
-    await test.step('Enter 60 in "Direct input"', () => s.directInput.fill('60'));
+  // Focus the slider and press ArrowRight
+  await sliderPage.slider.focus();
+  await sliderPage.slider.press('ArrowRight');
 
-    await expect(s.slider).toHaveValue('60');
-    await expect(s.currentValue).toHaveText('60 / 100');
-    await expect(s.submittedValue).toHaveText('60');
-    await expect(s.lastInteraction).toHaveText('direct input');
-    await expect(s.eventLog.getByTestId('slider-event-change').first()).toContainText('value 60 · direct input');
-  });
+  // Check that the value did not change
+  await expect(sliderPage.slider).toHaveValue('25');
+  await expect(sliderPage.eventLog.getByTestId('slider-event-input').first()).toContainText('keyboard blocked');
+  await logVerified('submitted value', sliderPage.submittedValue);
+});
 
-  for (const { typed, expected } of [
-    { typed: '150', expected: '100' },
-    { typed: '-5', expected: '0' },
-    { typed: '100', expected: '100' },
-    { typed: '0', expected: '0' },
-  ]) {
-    test(`direct input ${typed} is clamped to ${expected}`, { tag: ['@edge'], annotation: [tc('TC-SLD-004')] }, async ({ sliderPage: s }) => {
-      await s.setBugs(ALL_BUGS_OFF);
+// Edge case: with the bug "drag stale" a mouse drag does not change the submitted value
+test('a mouse drag updates the submitted value only when "drag stale" is off', { tag: '@edge', annotation: tc('TC-SLD-007') }, async ({ sliderPage }, testInfo) => {
+  // Drag stale ON: set 50, then drag the thumb from the centre to the right end
+  await sliderPage.setBugs({ ...ALL_BUGS_OFF, dragStale: true });
+  await sliderPage.directInput.fill('50');
+  await expect(sliderPage.submittedValue).toHaveText('50');
+  let { pressValue, trackWidth } = await sliderPage.dragFromCenter(1);
 
-      await test.step(`Enter ${typed} in "Direct input"`, () => s.directInput.fill(typed));
+  // Check that the press alone did not move the slider (Firefox may move it a little, see TC-SLD.md)
+  expect(Math.abs(pressValue - 50), `press at the centre moved 50 → ${pressValue} on a ${trackWidth} px track`).toBeLessThanOrEqual(SliderPage.centrePressTolerance(trackWidth));
 
-      await expect(s.slider).toHaveValue(expected);
-      await expect(s.submittedValue).toHaveText(expected);
-    });
-  }
+  // Write the value after the press to the report, because browsers differ here
+  testInfo.annotations.push({ type: 'drag-press-value', description: `value after mousedown: ${pressValue} (started at 50, track ${trackWidth} px, tolerance ${SliderPage.centrePressTolerance(trackWidth)})` });
 
-  test('arrow keys move the value when keyboard input is allowed', { tag: ['@functional'], annotation: [tc('TC-SLD-005')] }, async ({ sliderPage: s }) => {
-    await s.setBugs(ALL_BUGS_OFF);
+  // Check that the slider moved, but the submitted value stayed the same
+  expect(Number(await sliderPage.slider.inputValue()), 'the thumb moved right of the press point').toBeGreaterThan(pressValue);
+  await expect(sliderPage.lastInteraction).toHaveText('drag');
+  await expect(sliderPage.eventLog.getByTestId('slider-event-mousemove').first()).toContainText('dragging');
+  await expect(sliderPage.submittedValue).toHaveText(String(pressValue));
+  await expect(sliderPage.feedback).toHaveAttribute('data-state', 'error');
 
-    await test.step('Focus the slider, press ArrowRight 3 times and ArrowLeft once', async () => {
-      await s.slider.focus();
-      for (const key of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft']) await s.slider.press(key);
-    });
+  // Reset, turn drag stale OFF, set 50 and drag again
+  await sliderPage.reset.click();
+  await sliderPage.setBugs({ dragStale: false });
+  await sliderPage.directInput.fill('50');
+  ({ pressValue, trackWidth } = await sliderPage.dragFromCenter(1));
 
-    await expect(s.slider).toHaveValue('27');
-    await expect(s.submittedValue).toHaveText('27');
-    await expect(s.lastInteraction).toHaveText('keyboard');
-  });
+  // Check that the press alone did not move the slider, and that the drag changed the submitted value
+  expect(Math.abs(pressValue - 50), `press at the centre moved 50 → ${pressValue} on a ${trackWidth} px track`).toBeLessThanOrEqual(SliderPage.centrePressTolerance(trackWidth));
+  expect(Number(await sliderPage.slider.inputValue()), 'the thumb moved right of the press point').toBeGreaterThan(pressValue);
+  await expect(sliderPage.lastInteraction).toHaveText('drag');
+  await expect(sliderPage.submittedValue).toHaveText(await sliderPage.slider.inputValue());
+  await expect(sliderPage.feedback).toHaveAttribute('data-state', 'success');
+  await logVerified('submitted value', sliderPage.submittedValue);
+});
 
-  test('the "keyboard blocked" switch stops arrow keys', { tag: ['@negative'], annotation: [tc('TC-SLD-006')] }, async ({ sliderPage: s }) => {
-    await s.setBugs({ ...ALL_BUGS_OFF, keyboardBlocked: true });
+// Positive: "Reset lab" brings the start values back
+test('Reset lab restores the initial value and clears the event log', { tag: '@functional', annotation: tc('TC-SLD-008') }, async ({ sliderPage }) => {
+  // Turn every planted bug off and set the value to 80
+  await sliderPage.setBugs(ALL_BUGS_OFF);
+  await sliderPage.directInput.fill('80');
+  await expect(sliderPage.submittedValue).toHaveText('80');
 
-    await test.step('Focus the slider and press ArrowRight', async () => {
-      await s.slider.focus();
-      await s.slider.press('ArrowRight');
-    });
+  // Press "Reset lab"
+  await sliderPage.reset.click();
 
-    await expect(s.slider).toHaveValue('25');
-    await expect(s.eventLog.getByTestId('slider-event-input').first()).toContainText('keyboard blocked');
-  });
-
-  // Oracle: with "drag stale" ON, pointer MOVEMENT never commits, so the submitted value stays
-  // at the value the slider had when the mouse was pressed. The press itself may move the value
-  // only by pointer rounding (centrePressTolerance): Chromium/WebKit stay at 50, Firefox moves it
-  // to the pointer and the app commits that as a click (see TC-SLD.md). A larger press change
-  // (e.g. a click offset) fails the test instead of becoming the new expected value.
-  test('a mouse drag updates the submitted value only when "drag stale" is off', { tag: ['@edge'], annotation: [tc('TC-SLD-007')] }, async ({ sliderPage: s }, testInfo) => {
-    let pressValue = 0;
-    let trackWidth = 0;
-
-    await test.step('Drag stale ON: set 50, then drag the thumb from the centre to the right end', async () => {
-      await s.setBugs({ ...ALL_BUGS_OFF, dragStale: true });
-      await s.directInput.fill('50');
-      await expect(s.submittedValue).toHaveText('50');
-      ({ pressValue, trackWidth } = await s.dragFromCenter(1));
-    });
-
-    expect(Math.abs(pressValue - 50), `press at the centre moved 50 → ${pressValue} on a ${trackWidth} px track`).toBeLessThanOrEqual(SliderPage.centrePressTolerance(trackWidth));
-
-    // Recorded on every run so engine differences stay visible in the report (Firefox: ≠ 50).
-    testInfo.annotations.push({ type: 'drag-press-value', description: `value after mousedown: ${pressValue} (started at 50, track ${trackWidth} px, tolerance ${SliderPage.centrePressTolerance(trackWidth)})` });
-
-    expect(Number(await s.slider.inputValue()), 'the thumb moved right of the press point').toBeGreaterThan(pressValue);
-    await expect(s.lastInteraction).toHaveText('drag');
-    await expect(s.eventLog.getByTestId('slider-event-mousemove').first()).toContainText('dragging');
-    await expect(s.submittedValue).toHaveText(String(pressValue));
-    await expect(s.feedback).toHaveAttribute('data-state', 'error');
-
-    await test.step('Reset, turn drag stale OFF, set 50 and drag again', async () => {
-      await s.reset.click();
-      await s.setBugs({ dragStale: false });
-      await s.directInput.fill('50');
-      ({ pressValue, trackWidth } = await s.dragFromCenter(1));
-    });
-
-    expect(Math.abs(pressValue - 50), `press at the centre moved 50 → ${pressValue} on a ${trackWidth} px track`).toBeLessThanOrEqual(SliderPage.centrePressTolerance(trackWidth));
-    expect(Number(await s.slider.inputValue()), 'the thumb moved right of the press point').toBeGreaterThan(pressValue);
-    await expect(s.lastInteraction).toHaveText('drag');
-    await expect(s.submittedValue).toHaveText(await s.slider.inputValue());
-    await expect(s.feedback).toHaveAttribute('data-state', 'success');
-  });
-
-  test('Reset lab restores the initial value and clears the event log', { tag: ['@functional'], annotation: [tc('TC-SLD-008')] }, async ({ sliderPage: s }) => {
-    await s.setBugs(ALL_BUGS_OFF);
-    await s.directInput.fill('80');
-    await expect(s.submittedValue).toHaveText('80');
-
-    await test.step('Press "Reset lab"', () => s.reset.click());
-
-    await expect(s.slider).toHaveValue('25');
-    await expect(s.submittedValue).toHaveText('25');
-    await expect(s.lastInteraction).toHaveText('none');
-    await expect(s.eventLog).toContainText('No slider events yet.');
-  });
+  // Check that the start values are back and the event log is empty
+  await expect(sliderPage.slider).toHaveValue('25');
+  await expect(sliderPage.submittedValue).toHaveText('25');
+  await expect(sliderPage.lastInteraction).toHaveText('none');
+  await expect(sliderPage.eventLog).toContainText('No slider events yet.');
+  await logVerified('submitted value', sliderPage.submittedValue);
 });

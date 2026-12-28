@@ -2,142 +2,182 @@
 
 import { test, expect, tc } from '../../../fixtures';
 import { ALL_IMAGE_BUGS_OFF, COUNTS, IMAGES, LAYOUT, SLOW_DELAY_MS, WRONG_ALT } from '../../../data/01_ui-testing/06-files-images/broken-images.data';
-
-// Oracles come from the app source (ImageHandlingLabWidget, extras.tsx, 3d14d23). The four bug
-// switches are intentional lab defects (ON by default); tests check that each one reproduces when
-// ON and that the intended behaviour holds when OFF, like the Slider lab (TC-SLD).
-// Statuses are read after "Retry load", which remounts the image after hydration: the initial
-// statuses depend on whether an image settled before React hydrated (OBS-08), and "Reset images"
-// leaves cards in "loading" (OBS-08). Neither is asserted here.
+import { logVerified } from '../../../utils/log';
 
 const FAILING = [IMAGES.broken, IMAGES.unauthorized, IMAGES.corrupted] as const;
 
-test.describe('Image Handling Lab', () => {
-  test('five image cases, four bug switches on by default', { tag: ['@smoke'], annotation: [tc('TC-IMG-001')] }, async ({ brokenImagesPage: b }) => {
-    await b.goto();
+// Positive: a new page shows five pictures, and every planted bug is on
+test('five image cases, four bug switches on by default', { tag: '@smoke', annotation: tc('TC-IMG-001') }, async ({ brokenImagesPage }) => {
+  // Open the page
+  await brokenImagesPage.goto();
 
-    for (const image of Object.values(IMAGES)) await expect(b.card(image.id).getByRole('heading', { level: 4 })).toHaveText(image.title);
-    for (const key of Object.keys(ALL_IMAGE_BUGS_OFF) as (keyof typeof ALL_IMAGE_BUGS_OFF)[]) await expect(b.bugSwitch(key), key).toBeChecked();
-    await expect(b.layoutStatus).toHaveText(LAYOUT.risk);
-    await expect(b.reset).toBeEnabled();
+  // Check the pictures and the switches
+  for (const image of Object.values(IMAGES)) await expect(brokenImagesPage.card(image.id).getByRole('heading', { level: 4 })).toHaveText(image.title);
+  for (const key of Object.keys(ALL_IMAGE_BUGS_OFF) as (keyof typeof ALL_IMAGE_BUGS_OFF)[]) await expect(brokenImagesPage.bugSwitch(key), key).toBeChecked();
+  await expect(brokenImagesPage.layoutStatus).toHaveText(LAYOUT.risk);
+  await expect(brokenImagesPage.reset).toBeEnabled();
+  await logVerified('layout', brokenImagesPage.layoutStatus);
+});
+
+// Positive: the good picture loads
+test('with the bugs off, the working image loads with its alt text and cannot be retried', { tag: '@functional', annotation: tc('TC-IMG-002') }, async ({ brokenImagesPage }) => {
+  // Open the page and turn every planted bug off
+  await brokenImagesPage.goto();
+  await brokenImagesPage.setBugs(ALL_IMAGE_BUGS_OFF);
+
+  // Load the good picture again
+  await brokenImagesPage.retryLoad(IMAGES.working.id);
+
+  // Check that the picture shows with its text
+  await expect(brokenImagesPage.status(IMAGES.working.id)).toHaveText('loaded');
+  await expect(brokenImagesPage.image(IMAGES.working.id)).toBeVisible();
+  await expect(brokenImagesPage.image(IMAGES.working.id)).toHaveAttribute('alt', IMAGES.working.alt);
+  expect(await brokenImagesPage.image(IMAGES.working.id).evaluate((img: HTMLImageElement) => img.naturalWidth > 0), 'the image decoded').toBe(true);
+  await expect(brokenImagesPage.retry(IMAGES.working.id)).toBeDisabled();
+  await logVerified('status', brokenImagesPage.status(IMAGES.working.id));
+});
+
+for (const image of FAILING) {
+  // Positive: a broken picture shows a text instead
+  test(`with the bugs off, "${image.title}" fails with its fallback and real alt text`, { tag: '@functional', annotation: tc('TC-IMG-003') }, async ({ brokenImagesPage }) => {
+    // Open the page and turn every planted bug off
+    await brokenImagesPage.goto();
+    await brokenImagesPage.setBugs(ALL_IMAGE_BUGS_OFF);
+
+    // Load the picture again
+    await brokenImagesPage.retryLoad(image.id);
+
+    // Check the error and the text
+    await expect(brokenImagesPage.status(image.id)).toHaveText('error');
+    await expect(brokenImagesPage.fallback(image.id)).toContainText(image.fallback);
+    await expect(brokenImagesPage.altText(image.id)).toHaveText(`Alt text: ${image.alt}`);
+    await expect(brokenImagesPage.image(image.id)).toBeHidden();
+    await expect(brokenImagesPage.retry(image.id), 'a failed image can be retried').toBeEnabled();
+    await logVerified('status', brokenImagesPage.status(image.id));
   });
+}
 
-  test('with the bugs off, the working image loads with its alt text and cannot be retried', { tag: ['@functional'], annotation: [tc('TC-IMG-002')] }, async ({ brokenImagesPage: b }) => {
-    await b.goto();
-    await b.setBugs(ALL_IMAGE_BUGS_OFF);
-
-    await test.step('Retry the working image', () => b.retryLoad(IMAGES.working.id));
-
-    await expect(b.status(IMAGES.working.id)).toHaveText('loaded');
-    await expect(b.image(IMAGES.working.id)).toBeVisible();
-    await expect(b.image(IMAGES.working.id)).toHaveAttribute('alt', IMAGES.working.alt);
-    expect(await b.image(IMAGES.working.id).evaluate((img: HTMLImageElement) => img.naturalWidth > 0), 'the image decoded').toBe(true);
-    await expect(b.retry(IMAGES.working.id)).toBeDisabled();
-  });
+// Positive: the page counts the broken pictures
+test('the failed counter counts every failed card', { tag: '@functional', annotation: tc('TC-IMG-004') }, async ({ brokenImagesPage }) => {
+  // Open the page and turn every planted bug off
+  await brokenImagesPage.goto();
+  await brokenImagesPage.setBugs(ALL_IMAGE_BUGS_OFF);
 
   for (const image of FAILING) {
-    test(`with the bugs off, "${image.title}" fails with its fallback and real alt text`, { tag: ['@functional'], annotation: [tc('TC-IMG-003')] }, async ({ brokenImagesPage: b }) => {
-      await b.goto();
-      await b.setBugs(ALL_IMAGE_BUGS_OFF);
+    // Load every broken picture again
+    await brokenImagesPage.retryLoad(image.id);
 
-      await test.step(`Retry "${image.title}"`, () => b.retryLoad(image.id));
-
-      await expect(b.status(image.id)).toHaveText('error');
-      await expect(b.fallback(image.id)).toContainText(image.fallback);
-      await expect(b.altText(image.id)).toHaveText(`Alt text: ${image.alt}`);
-      await expect(b.image(image.id)).toBeHidden();
-      await expect(b.retry(image.id), 'a failed image can be retried').toBeEnabled();
-    });
+    await expect(brokenImagesPage.status(image.id)).toHaveText('error');
   }
 
-  test('the failed counter counts every failed card', { tag: ['@functional'], annotation: [tc('TC-IMG-004')] }, async ({ brokenImagesPage: b }) => {
-    await b.goto();
-    await b.setBugs(ALL_IMAGE_BUGS_OFF);
+  // Load the good picture: the counter does not count it
+  await brokenImagesPage.retryLoad(IMAGES.working.id);
 
-    for (const image of FAILING) {
-      await test.step(`Retry "${image.title}"`, () => b.retryLoad(image.id));
+  await expect(brokenImagesPage.status(IMAGES.working.id)).toHaveText('loaded');
+  await expect(brokenImagesPage.failedCount).toHaveText(COUNTS.failed(FAILING.length));
+  await logVerified('counter', brokenImagesPage.failedCount);
+});
 
-      await expect(b.status(image.id)).toHaveText('error');
-    }
+// Positive: the bug "missing fallback" hides the text for a broken picture
+test('bug "missing fallback": the 404 image fails without fallback, off restores it', { tag: '@functional', annotation: tc('TC-IMG-005') }, async ({ brokenImagesPage }) => {
+  // Turn only this bug on and load the broken picture
+  await brokenImagesPage.goto();
+  await brokenImagesPage.setBugs({ ...ALL_IMAGE_BUGS_OFF, missingFallback: true });
+  await brokenImagesPage.retryLoad(IMAGES.broken.id);
 
-    await test.step('Retry the working image', () => b.retryLoad(IMAGES.working.id));
+  // Check that there is an error, but no text
+  await expect(brokenImagesPage.status(IMAGES.broken.id)).toHaveText('error');
+  await expect(brokenImagesPage.fallback(IMAGES.broken.id)).toHaveCount(0);
+  await expect(brokenImagesPage.image(IMAGES.broken.id), 'the broken native image stays').toBeVisible();
 
-    await expect(b.status(IMAGES.working.id)).toHaveText('loaded');
-    await expect(b.failedCount).toHaveText(COUNTS.failed(FAILING.length));
-  });
+  // Turn the bug off
+  await brokenImagesPage.setBugs({ missingFallback: false });
 
-  test('bug "missing fallback": the 404 image fails without fallback, off restores it', { tag: ['@functional'], annotation: [tc('TC-IMG-005')] }, async ({ brokenImagesPage: b }) => {
-    await b.goto();
-    await b.setBugs({ ...ALL_IMAGE_BUGS_OFF, missingFallback: true });
-    await b.retryLoad(IMAGES.broken.id);
+  // Check that the text shows
+  await expect(brokenImagesPage.fallback(IMAGES.broken.id)).toContainText(IMAGES.broken.fallback);
+  await expect(brokenImagesPage.image(IMAGES.broken.id)).toBeHidden();
+  await logVerified('text', brokenImagesPage.fallback(IMAGES.broken.id));
+});
 
-    await expect(b.status(IMAGES.broken.id)).toHaveText('error');
-    await expect(b.fallback(IMAGES.broken.id)).toHaveCount(0);
-    await expect(b.image(IMAGES.broken.id), 'the broken native image stays').toBeVisible();
+// Positive: the bug "wrong alt" gives the pictures a wrong text
+test('bug "wrong alt": images and fallbacks expose the wrong alt text, off restores it', { tag: '@functional', annotation: tc('TC-IMG-006') }, async ({ brokenImagesPage }) => {
+  // Turn only this bug on and load a broken picture
+  await brokenImagesPage.goto();
+  await brokenImagesPage.setBugs({ ...ALL_IMAGE_BUGS_OFF, wrongAlt: true });
+  await brokenImagesPage.retryLoad(IMAGES.unauthorized.id);
 
-    await test.step('Turn the switch off', () => b.setBugs({ missingFallback: false }));
+  // Check that the text is wrong
+  await expect(brokenImagesPage.altText(IMAGES.unauthorized.id)).toHaveText(`Alt text: ${WRONG_ALT}`);
+  await expect(brokenImagesPage.image(IMAGES.working.id)).toHaveAttribute('alt', WRONG_ALT);
 
-    await expect(b.fallback(IMAGES.broken.id)).toContainText(IMAGES.broken.fallback);
-    await expect(b.image(IMAGES.broken.id)).toBeHidden();
-  });
+  // Turn the bug off
+  await brokenImagesPage.setBugs({ wrongAlt: false });
 
-  test('bug "wrong alt": images and fallbacks expose the wrong alt text, off restores it', { tag: ['@functional'], annotation: [tc('TC-IMG-006')] }, async ({ brokenImagesPage: b }) => {
-    await b.goto();
-    await b.setBugs({ ...ALL_IMAGE_BUGS_OFF, wrongAlt: true });
-    await b.retryLoad(IMAGES.unauthorized.id);
+  // Check that the text is right
+  await expect(brokenImagesPage.altText(IMAGES.unauthorized.id)).toHaveText(`Alt text: ${IMAGES.unauthorized.alt}`);
+  await expect(brokenImagesPage.image(IMAGES.working.id)).toHaveAttribute('alt', IMAGES.working.alt);
+  await logVerified('text', brokenImagesPage.altText(IMAGES.unauthorized.id));
+});
 
-    await expect(b.altText(IMAGES.unauthorized.id)).toHaveText(`Alt text: ${WRONG_ALT}`);
-    await expect(b.image(IMAGES.working.id)).toHaveAttribute('alt', WRONG_ALT);
+// Edge case: with the bug "infinite spinner" the slow picture never loads
+test('bug "infinite spinner": the slow image stays loading; off, it loads after 1400 ms', { tag: '@edge', annotation: tc('TC-IMG-007') }, async ({ brokenImagesPage }) => {
+  // Open the page with a stopped clock
+  await brokenImagesPage.goto({ freezeTimers: true });
 
-    await test.step('Turn the switch off', () => b.setBugs({ wrongAlt: false }));
+  // Move the clock 10 seconds forward with the bug on
+  await brokenImagesPage.advance(10_000);
 
-    await expect(b.altText(IMAGES.unauthorized.id)).toHaveText(`Alt text: ${IMAGES.unauthorized.alt}`);
-    await expect(b.image(IMAGES.working.id)).toHaveAttribute('alt', IMAGES.working.alt);
-  });
+  // Check that the picture is still loading
+  await expect(brokenImagesPage.status(IMAGES.slow.id)).toHaveText('loading');
+  await expect(brokenImagesPage.image(IMAGES.slow.id)).toHaveCount(0);
 
-  test('bug "infinite spinner": the slow image stays loading; off, it loads after 1400 ms', { tag: ['@edge'], annotation: [tc('TC-IMG-007')] }, async ({ brokenImagesPage: b }) => {
-    await b.goto({ freezeTimers: true });
+  // Turn the bug off and move the clock to just before the end
+  await brokenImagesPage.setBugs({ infiniteSpinner: false });
+  await brokenImagesPage.advance(SLOW_DELAY_MS - 1);
 
-    await test.step('Advance the clock by 10 s with the switch on', () => b.advance(10_000));
+  // Check that the picture is still loading
+  await expect(brokenImagesPage.status(IMAGES.slow.id)).toHaveText('loading');
 
-    await expect(b.status(IMAGES.slow.id)).toHaveText('loading');
-    await expect(b.image(IMAGES.slow.id)).toHaveCount(0);
+  // Move the clock a little more
+  await brokenImagesPage.advance(1);
 
-    await test.step('Turn the switch off and advance to 1399 ms', async () => {
-      await b.setBugs({ infiniteSpinner: false });
-      await b.advance(SLOW_DELAY_MS - 1);
-    });
+  // Check that the picture shows
+  await expect(brokenImagesPage.status(IMAGES.slow.id)).toHaveText('loaded');
+  await expect(brokenImagesPage.image(IMAGES.slow.id)).toBeVisible();
+  await logVerified('status', brokenImagesPage.status(IMAGES.slow.id));
+});
 
-    await expect(b.status(IMAGES.slow.id)).toHaveText('loading');
+// Positive: the bug "layout shift" shows a warning
+test('bug "layout shift": the layout chip reports the risk; off, a stable fallback box', { tag: '@functional', annotation: tc('TC-IMG-008') }, async ({ brokenImagesPage }) => {
+  // Turn only this bug on
+  await brokenImagesPage.goto();
+  await brokenImagesPage.setBugs({ ...ALL_IMAGE_BUGS_OFF, layoutShift: true });
 
-    await test.step('Advance the last millisecond', () => b.advance(1));
+  // Check the warning
+  await expect(brokenImagesPage.layoutStatus).toHaveText(LAYOUT.risk);
+  await expect(brokenImagesPage.layoutStatus).toHaveAttribute('data-state', 'error');
 
-    await expect(b.status(IMAGES.slow.id)).toHaveText('loaded');
-    await expect(b.image(IMAGES.slow.id)).toBeVisible();
-  });
+  // Turn the bug off
+  await brokenImagesPage.setBugs({ layoutShift: false });
 
-  test('bug "layout shift": the layout chip reports the risk; off, a stable fallback box', { tag: ['@functional'], annotation: [tc('TC-IMG-008')] }, async ({ brokenImagesPage: b }) => {
-    await b.goto();
-    await b.setBugs({ ...ALL_IMAGE_BUGS_OFF, layoutShift: true });
+  // Check that the warning is gone
+  await expect(brokenImagesPage.layoutStatus).toHaveText(LAYOUT.stable);
+  await expect(brokenImagesPage.layoutStatus).toHaveAttribute('data-state', 'stable');
+  await logVerified('layout', brokenImagesPage.layoutStatus);
+});
 
-    await expect(b.layoutStatus).toHaveText(LAYOUT.risk);
-    await expect(b.layoutStatus).toHaveAttribute('data-state', 'error');
+// Negative: a broken picture stays broken
+test('retrying a failing image never reports it as loaded', { tag: '@negative', annotation: tc('TC-IMG-009') }, async ({ brokenImagesPage }) => {
+  // Open the page and turn every planted bug off
+  await brokenImagesPage.goto();
+  await brokenImagesPage.setBugs(ALL_IMAGE_BUGS_OFF);
 
-    await test.step('Turn the switch off', () => b.setBugs({ layoutShift: false }));
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    // Load the broken picture three times: the error stays
+    await brokenImagesPage.retryLoad(IMAGES.broken.id);
 
-    await expect(b.layoutStatus).toHaveText(LAYOUT.stable);
-    await expect(b.layoutStatus).toHaveAttribute('data-state', 'stable');
-  });
-
-  test('retrying a failing image never reports it as loaded', { tag: ['@negative'], annotation: [tc('TC-IMG-009')] }, async ({ brokenImagesPage: b }) => {
-    await b.goto();
-    await b.setBugs(ALL_IMAGE_BUGS_OFF);
-
-    for (const attempt of [1, 2, 3]) {
-      await test.step(`Retry the 404 image (attempt ${attempt})`, () => b.retryLoad(IMAGES.broken.id));
-
-      await expect(b.status(IMAGES.broken.id)).toHaveText('error');
-      await expect(b.fallback(IMAGES.broken.id)).toBeVisible();
-    }
-  });
+    await expect(brokenImagesPage.status(IMAGES.broken.id)).toHaveText('error');
+    await expect(brokenImagesPage.fallback(IMAGES.broken.id)).toBeVisible();
+  }
+  await logVerified('status', brokenImagesPage.status(IMAGES.broken.id));
 });

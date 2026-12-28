@@ -36,7 +36,7 @@ export class FormRegisterPage {
   }
 
   /** Sets only the given fields; text values are used exactly as given (spaces included). */
-  async fill(values: Partial<Registration>): Promise<void> {
+  async fillForm(values: Partial<Registration>): Promise<void> {
     for (const [name, value] of Object.entries(values) as [keyof Registration, string | boolean][]) {
       const field = this.field(name);
       if (name === 'terms') await field.setChecked(value as boolean);

@@ -11,235 +11,246 @@ import {
   issuesMessage,
   successMessage,
 } from '../../../data/01_ui-testing/02-forms/form-register.data';
+import { logVerified } from '../../../utils/log';
 
-// Every test runs on a fake, paused clock (FormRegisterPage.goto): submit() advances exactly
-// the app's 360 ms validation delay, so no assertion can pass on a stale result.
-// Oracles come from the app source (form-lab.tsx, 3d14d23): exact messages, exact error order.
+// Open the Register Form page before each test. The clock is stopped, so the test controls the time
+test.beforeEach(async ({ formRegisterPage }) => {
+  await formRegisterPage.goto();
+});
 
-test.describe('Form Register', () => {
-  test.beforeEach(async ({ formRegisterPage }) => {
-    await formRegisterPage.goto();
+// Positive: a user can register with correct data
+test('a complete, valid registration succeeds', { tag: '@smoke', annotation: tc('TC-FRM-001') }, async ({ formRegisterPage }) => {
+  // Check that nothing is sent yet
+  await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'idle');
+  await expect(formRegisterPage.form.message).toHaveText(REGISTER_LABELS.idleMessage);
+
+  // Fill every field with valid synthetic data and submit
+  await formRegisterPage.fillForm(VALID_REGISTRATION);
+  await formRegisterPage.submit();
+
+  // Check the success message
+  await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'success');
+  await expect(formRegisterPage.form.result).toHaveAttribute('role', 'status');
+  await expect(formRegisterPage.form.message).toHaveText(successMessage(VALID_REGISTRATION.username));
+  await expect(formRegisterPage.form.errors).toHaveCount(0);
+  await logVerified('message', formRegisterPage.form.message);
+});
+
+// Positive: the button is off while the page checks the data
+test('while validating, the submit button is disabled and says "Validating..."', { tag: '@functional', annotation: tc('TC-FRM-002') }, async ({ formRegisterPage }) => {
+  // Fill the form with correct data
+  await formRegisterPage.fillForm(VALID_REGISTRATION);
+
+  // Click "Create account" without advancing the clock
+  await formRegisterPage.form.submit.click();
+
+  // Check that the button is off and there is no result yet
+  await expect(formRegisterPage.form.submit).toBeDisabled();
+  await expect(formRegisterPage.form.submit).toHaveText(REGISTER_LABELS.loading);
+  await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'idle');
+
+  // Move the clock to just before the result
+  await formRegisterPage.advance(REGISTER_SUBMIT_DELAY_MS - 1);
+
+  // Check that the page is still working
+  await expect(formRegisterPage.form.submit).toBeDisabled();
+  await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'idle');
+
+  // Move the clock a little more
+  await formRegisterPage.advance(1);
+
+  // Check that the button is on again and the form was sent
+  await expect(formRegisterPage.form.submit).toBeEnabled();
+  await expect(formRegisterPage.form.submit).toHaveText(REGISTER_LABELS.submit);
+  await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'success');
+  await logVerified('message', formRegisterPage.form.message);
+});
+
+// Negative: an empty form shows every error
+test('an empty form reports all ten issues in order', { tag: '@negative', annotation: tc('TC-FRM-003') }, async ({ formRegisterPage }) => {
+  // Submit the untouched form
+  await formRegisterPage.submit();
+
+  // Check the ten errors and their order
+  await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'error');
+  await expect(formRegisterPage.form.message).toHaveText(issuesMessage(EMPTY_FORM_ERRORS.length));
+  await expect(formRegisterPage.form.errors).toHaveText([...EMPTY_FORM_ERRORS]);
+  await logVerified('message', formRegisterPage.form.message);
+});
+
+// The row number keeps every title different
+for (const [row, email] of INVALID_EMAILS.entries()) {
+  // Negative: a user cannot register with a wrong email
+  test(`invalid email #${row + 1} "${email}" is the only issue`, { tag: '@negative', annotation: tc('TC-FRM-004') }, async ({ formRegisterPage }) => {
+    // Fill the form with a wrong email and submit
+    await formRegisterPage.fillForm({ ...VALID_REGISTRATION, email });
+    await formRegisterPage.submit();
+
+    // Check that the email is the only error
+    await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'error');
+    await expect(formRegisterPage.form.message).toHaveText(issuesMessage(1));
+    await expect(formRegisterPage.form.errors).toHaveText([REGISTER_ERRORS.emailFormat]);
+    await logVerified('message', formRegisterPage.form.message);
   });
+}
 
-  test('a complete, valid registration succeeds', { tag: ['@smoke'], annotation: [tc('TC-FRM-001')] }, async ({ formRegisterPage: reg }) => {
-    const { form } = reg;
+// Negative: a user cannot register with two different passwords
+test('different passwords are rejected with "Passwords must match."', { tag: '@negative', annotation: tc('TC-FRM-005') }, async ({ formRegisterPage }) => {
+  // Valid data, confirmation differs by one character
+  await formRegisterPage.fillForm({ ...VALID_REGISTRATION, confirmPassword: 'Passw0rd?' });
+  await formRegisterPage.submit();
 
-    await expect(form.result).toHaveAttribute('data-state', 'idle');
-    await expect(form.message).toHaveText(REGISTER_LABELS.idleMessage);
+  // Check the error
+  await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'error');
+  await expect(formRegisterPage.form.errors).toHaveText([REGISTER_ERRORS.passwordMatch]);
+  await logVerified('error', formRegisterPage.form.errors);
+});
 
-    await test.step('Fill every field with valid synthetic data and submit', async () => {
-      await reg.fill(VALID_REGISTRATION);
-      await reg.submit();
-    });
+// Negative: a user cannot register without accepting the terms
+test('registration without accepting the terms is rejected', { tag: '@negative', annotation: tc('TC-FRM-006') }, async ({ formRegisterPage }) => {
+  // Valid data, terms not accepted
+  await formRegisterPage.fillForm({ ...VALID_REGISTRATION, terms: false });
+  await formRegisterPage.submit();
 
-    await expect(form.result).toHaveAttribute('data-state', 'success');
-    await expect(form.result).toHaveAttribute('role', 'status');
-    await expect(form.message).toHaveText(successMessage(VALID_REGISTRATION.username));
-    await expect(form.errors).toHaveCount(0);
-  });
+  // Check the error
+  await expect(formRegisterPage.field('terms')).not.toBeChecked();
+  await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'error');
+  await expect(formRegisterPage.form.errors).toHaveText([REGISTER_ERRORS.terms]);
+  await logVerified('error', formRegisterPage.form.errors);
+});
 
-  test('while validating, the submit button is disabled and says "Validating..."', { tag: ['@functional'], annotation: [tc('TC-FRM-002')] }, async ({ formRegisterPage: reg }) => {
-    const { form } = reg;
-    await reg.fill(VALID_REGISTRATION);
+// Negative: a user cannot register without a country
+test('registration without a country is rejected', { tag: '@negative', annotation: tc('TC-FRM-007') }, async ({ formRegisterPage }) => {
+  // Valid data, country left at "Select country"
+  await formRegisterPage.fillForm({ ...VALID_REGISTRATION, country: '' });
+  await formRegisterPage.submit();
 
-    await test.step('Click "Create account" without advancing the clock', () => form.submit.click());
+  // Check the error
+  await expect(formRegisterPage.field('country')).toHaveValue('');
+  await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'error');
+  await expect(formRegisterPage.form.errors).toHaveText([REGISTER_ERRORS.country]);
+  await logVerified('error', formRegisterPage.form.errors);
+});
 
-    await expect(form.submit).toBeDisabled();
-    await expect(form.submit).toHaveText(REGISTER_LABELS.loading);
-    await expect(form.result).toHaveAttribute('data-state', 'idle');
+// Edge case: a password needs at least 8 characters
+test('a 7-character password is rejected and 8 characters are accepted', { tag: '@edge', annotation: tc('TC-FRM-008') }, async ({ formRegisterPage }) => {
+  // Password and confirmation of 7 characters
+  await formRegisterPage.fillForm({ ...VALID_REGISTRATION, password: 'Passw0r', confirmPassword: 'Passw0r' });
+  await formRegisterPage.submit();
 
-    await test.step(`Advance ${REGISTER_SUBMIT_DELAY_MS - 1} ms: still validating`, () => reg.advance(REGISTER_SUBMIT_DELAY_MS - 1));
+  // Check the error
+  await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'error');
+  await expect(formRegisterPage.form.errors).toHaveText([REGISTER_ERRORS.passwordLength]);
 
-    await expect(form.submit).toBeDisabled();
-    await expect(form.result).toHaveAttribute('data-state', 'idle');
+  // Password and confirmation of exactly 8 characters
+  await formRegisterPage.fillForm({ password: 'Passw0rd', confirmPassword: 'Passw0rd' });
+  await formRegisterPage.submit();
 
-    await test.step('Advance the last millisecond', () => reg.advance(1));
+  // Check that the form was sent
+  await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'success');
+  await expect(formRegisterPage.form.errors).toHaveCount(0);
+  await logVerified('message', formRegisterPage.form.message);
+});
 
-    await expect(form.submit).toBeEnabled();
-    await expect(form.submit).toHaveText(REGISTER_LABELS.submit);
-    await expect(form.result).toHaveAttribute('data-state', 'success');
-  });
+// Edge case: spaces do not count as text
+test('whitespace-only required fields count as empty', { tag: '@edge', annotation: tc('TC-FRM-009') }, async ({ formRegisterPage }) => {
+  // Names and username contain only spaces
+  await formRegisterPage.fillForm({ ...VALID_REGISTRATION, firstName: '   ', lastName: ' ', username: '\t ' });
+  await formRegisterPage.submit();
 
-  test('an empty form reports all ten issues in order', { tag: ['@negative'], annotation: [tc('TC-FRM-003')] }, async ({ formRegisterPage: reg }) => {
-    const { form } = reg;
+  // Check the three errors
+  await expect(formRegisterPage.form.errors).toHaveText([REGISTER_ERRORS.firstName, REGISTER_ERRORS.lastName, REGISTER_ERRORS.username]);
 
-    await test.step('Submit the untouched form', () => reg.submit());
+  // Restore the names; the email contains only spaces
+  await formRegisterPage.fillForm({ firstName: VALID_REGISTRATION.firstName, lastName: VALID_REGISTRATION.lastName, username: VALID_REGISTRATION.username, email: '   ' });
+  await formRegisterPage.submit();
 
-    await expect(form.result).toHaveAttribute('data-state', 'error');
-    await expect(form.message).toHaveText(issuesMessage(EMPTY_FORM_ERRORS.length));
-    await expect(form.errors).toHaveText([...EMPTY_FORM_ERRORS]);
-  });
+  // Check the two email errors
+  await expect(formRegisterPage.form.errors).toHaveText([REGISTER_ERRORS.email, REGISTER_ERRORS.emailFormat]);
+  await logVerified('first error', formRegisterPage.form.errors.first());
+});
 
-  // The row number keeps every title unique after Playwright sanitizes it for the artifact folder:
-  // "qa runner@example.test" and "qa.runner@@example.test" both became "qa-runner-example-test",
-  // so one test's evidence overwrote the other's (run 20261123T080136Z-251ec9).
-  for (const [row, email] of INVALID_EMAILS.entries()) {
-    test(`invalid email #${row + 1} "${email}" is the only issue`, { tag: ['@negative'], annotation: [tc('TC-FRM-004')] }, async ({ formRegisterPage: reg }) => {
-      const { form } = reg;
+// Edge case: spaces in the password
+test('password rules: length uses the trimmed value, matching uses the raw value', { tag: '@edge', annotation: tc('TC-FRM-010') }, async ({ formRegisterPage }) => {
+  // Confirmation has one extra trailing space
+  await formRegisterPage.fillForm({ ...VALID_REGISTRATION, confirmPassword: `${VALID_REGISTRATION.password} ` });
+  await formRegisterPage.submit();
 
-      await test.step(`Valid data with email "${email}"`, async () => {
-        await reg.fill({ ...VALID_REGISTRATION, email });
-        await reg.submit();
-      });
+  // Check that the two passwords are different
+  await expect(formRegisterPage.form.errors).toHaveText([REGISTER_ERRORS.passwordMatch]);
 
-      await expect(form.result).toHaveAttribute('data-state', 'error');
-      await expect(form.message).toHaveText(issuesMessage(1));
-      await expect(form.errors).toHaveText([REGISTER_ERRORS.emailFormat]);
-    });
+  // 8 raw characters but only 1 without spaces, typed identically twice
+  await formRegisterPage.fillForm({ password: '       x', confirmPassword: '       x' });
+  await formRegisterPage.submit();
+
+  // Check that the password is too short, because spaces do not count
+  await expect(formRegisterPage.form.errors).toHaveText([REGISTER_ERRORS.passwordLength]);
+  await logVerified('error', formRegisterPage.form.errors);
+});
+
+// Positive: a user can fix the errors and send the form again
+test('fixing the errors clears them and the next submit succeeds', { tag: '@functional', annotation: tc('TC-FRM-011') }, async ({ formRegisterPage }) => {
+  // Submit the empty form
+  await formRegisterPage.submit();
+
+  // Check that there are ten errors
+  await expect(formRegisterPage.form.errors).toHaveCount(EMPTY_FORM_ERRORS.length);
+
+  // Fix everything except the email format
+  await formRegisterPage.fillForm({ ...VALID_REGISTRATION, email: 'qa.runner@example' });
+  await formRegisterPage.submit();
+
+  // Check that only the email error is left
+  await expect(formRegisterPage.form.message).toHaveText(issuesMessage(1));
+  await expect(formRegisterPage.form.errors).toHaveText([REGISTER_ERRORS.emailFormat]);
+
+  // Fix the email
+  await formRegisterPage.fillForm({ email: VALID_REGISTRATION.email });
+  await formRegisterPage.submit();
+
+  // Check the success message
+  await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'success');
+  await expect(formRegisterPage.form.message).toHaveText(successMessage(VALID_REGISTRATION.username));
+  await expect(formRegisterPage.form.errors).toHaveCount(0);
+  await logVerified('message', formRegisterPage.form.message);
+});
+
+// Positive: Reset and a page reload clear the form
+test('Reset and reload return the form to a clean, reusable state', { tag: '@functional', annotation: tc('TC-FRM-012') }, async ({ formRegisterPage }) => {
+  const second = { ...VALID_REGISTRATION, username: 'qa_runner_02' };
+
+  // Register once
+  await formRegisterPage.fillForm(VALID_REGISTRATION);
+  await formRegisterPage.submit();
+
+  // Check that the form was sent
+  await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'success');
+
+  // Press "Reset"
+  await formRegisterPage.form.reset.click();
+
+  // Check that every field is empty and the result is gone
+  for (const name of ['firstName', 'lastName', 'username', 'email', 'password', 'confirmPassword', 'country'] as const) {
+    await expect(formRegisterPage.field(name), `${name} is empty after Reset`).toHaveValue('');
   }
 
-  test('different passwords are rejected with "Passwords must match."', { tag: ['@negative'], annotation: [tc('TC-FRM-005')] }, async ({ formRegisterPage: reg }) => {
-    const { form } = reg;
+  await expect(formRegisterPage.field('terms')).not.toBeChecked();
+  await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'idle');
+  await expect(formRegisterPage.form.message).toHaveText(REGISTER_LABELS.idleMessage);
+  await expect(formRegisterPage.form.errors).toHaveCount(0);
 
-    await test.step('Valid data, confirmation differs by one character', async () => {
-      await reg.fill({ ...VALID_REGISTRATION, confirmPassword: 'Passw0rd?' });
-      await reg.submit();
-    });
+  // Register again with another username
+  await formRegisterPage.fillForm(second);
+  await formRegisterPage.submit();
 
-    await expect(form.result).toHaveAttribute('data-state', 'error');
-    await expect(form.errors).toHaveText([REGISTER_ERRORS.passwordMatch]);
-  });
+  // Check the success message with the new username
+  await expect(formRegisterPage.form.message).toHaveText(successMessage(second.username));
 
-  test('registration without accepting the terms is rejected', { tag: ['@negative'], annotation: [tc('TC-FRM-006')] }, async ({ formRegisterPage: reg }) => {
-    const { form } = reg;
+  // Reload the page
+  await formRegisterPage.reload();
 
-    await test.step('Valid data, terms not accepted', async () => {
-      await reg.fill({ ...VALID_REGISTRATION, terms: false });
-      await reg.submit();
-    });
-
-    await expect(reg.field('terms')).not.toBeChecked();
-    await expect(form.result).toHaveAttribute('data-state', 'error');
-    await expect(form.errors).toHaveText([REGISTER_ERRORS.terms]);
-  });
-
-  test('registration without a country is rejected', { tag: ['@negative'], annotation: [tc('TC-FRM-007')] }, async ({ formRegisterPage: reg }) => {
-    const { form } = reg;
-
-    await test.step('Valid data, country left at "Select country"', async () => {
-      await reg.fill({ ...VALID_REGISTRATION, country: '' });
-      await reg.submit();
-    });
-
-    await expect(reg.field('country')).toHaveValue('');
-    await expect(form.result).toHaveAttribute('data-state', 'error');
-    await expect(form.errors).toHaveText([REGISTER_ERRORS.country]);
-  });
-
-  test('a 7-character password is rejected and 8 characters are accepted', { tag: ['@edge'], annotation: [tc('TC-FRM-008')] }, async ({ formRegisterPage: reg }) => {
-    const { form } = reg;
-
-    await test.step('Password and confirmation of 7 characters', async () => {
-      await reg.fill({ ...VALID_REGISTRATION, password: 'Passw0r', confirmPassword: 'Passw0r' });
-      await reg.submit();
-    });
-
-    await expect(form.result).toHaveAttribute('data-state', 'error');
-    await expect(form.errors).toHaveText([REGISTER_ERRORS.passwordLength]);
-
-    await test.step('Password and confirmation of exactly 8 characters', async () => {
-      await reg.fill({ password: 'Passw0rd', confirmPassword: 'Passw0rd' });
-      await reg.submit();
-    });
-
-    await expect(form.result).toHaveAttribute('data-state', 'success');
-    await expect(form.errors).toHaveCount(0);
-  });
-
-  test('whitespace-only required fields count as empty', { tag: ['@edge'], annotation: [tc('TC-FRM-009')] }, async ({ formRegisterPage: reg }) => {
-    const { form } = reg;
-
-    await test.step('Names and username contain only spaces', async () => {
-      await reg.fill({ ...VALID_REGISTRATION, firstName: '   ', lastName: ' ', username: '\t ' });
-      await reg.submit();
-    });
-
-    await expect(form.errors).toHaveText([REGISTER_ERRORS.firstName, REGISTER_ERRORS.lastName, REGISTER_ERRORS.username]);
-
-    await test.step('Restore the names; the email contains only spaces', async () => {
-      await reg.fill({ firstName: VALID_REGISTRATION.firstName, lastName: VALID_REGISTRATION.lastName, username: VALID_REGISTRATION.username, email: '   ' });
-      await reg.submit();
-    });
-
-    // The format rule runs on the trimmed (empty) value as well.
-    await expect(form.errors).toHaveText([REGISTER_ERRORS.email, REGISTER_ERRORS.emailFormat]);
-  });
-
-  test('password rules: length uses the trimmed value, matching uses the raw value', { tag: ['@edge'], annotation: [tc('TC-FRM-010')] }, async ({ formRegisterPage: reg }) => {
-    const { form } = reg;
-
-    await test.step('Confirmation has one extra trailing space', async () => {
-      await reg.fill({ ...VALID_REGISTRATION, confirmPassword: `${VALID_REGISTRATION.password} ` });
-      await reg.submit();
-    });
-
-    await expect(form.errors).toHaveText([REGISTER_ERRORS.passwordMatch]);
-
-    await test.step('8 raw characters but only 1 without spaces, typed identically twice', async () => {
-      await reg.fill({ password: '       x', confirmPassword: '       x' });
-      await reg.submit();
-    });
-
-    await expect(form.errors).toHaveText([REGISTER_ERRORS.passwordLength]);
-  });
-
-  test('fixing the errors clears them and the next submit succeeds', { tag: ['@functional'], annotation: [tc('TC-FRM-011')] }, async ({ formRegisterPage: reg }) => {
-    const { form } = reg;
-
-    await test.step('Submit the empty form', () => reg.submit());
-
-    await expect(form.errors).toHaveCount(EMPTY_FORM_ERRORS.length);
-
-    await test.step('Fix everything except the email format', async () => {
-      await reg.fill({ ...VALID_REGISTRATION, email: 'qa.runner@example' });
-      await reg.submit();
-    });
-
-    await expect(form.message).toHaveText(issuesMessage(1));
-    await expect(form.errors).toHaveText([REGISTER_ERRORS.emailFormat]);
-
-    await test.step('Fix the email', async () => {
-      await reg.fill({ email: VALID_REGISTRATION.email });
-      await reg.submit();
-    });
-
-    await expect(form.result).toHaveAttribute('data-state', 'success');
-    await expect(form.message).toHaveText(successMessage(VALID_REGISTRATION.username));
-    await expect(form.errors).toHaveCount(0);
-  });
-
-  test('Reset and reload return the form to a clean, reusable state', { tag: ['@functional'], annotation: [tc('TC-FRM-012')] }, async ({ formRegisterPage: reg }) => {
-    const { form } = reg;
-    const second = { ...VALID_REGISTRATION, username: 'qa_runner_02' };
-
-    await test.step('Register once', async () => {
-      await reg.fill(VALID_REGISTRATION);
-      await reg.submit();
-    });
-
-    await expect(form.result).toHaveAttribute('data-state', 'success');
-
-    await test.step('Press "Reset"', () => form.reset.click());
-
-    for (const name of ['firstName', 'lastName', 'username', 'email', 'password', 'confirmPassword', 'country'] as const) {
-      await expect(reg.field(name), `${name} is empty after Reset`).toHaveValue('');
-    }
-
-    await expect(reg.field('terms')).not.toBeChecked();
-    await expect(form.result).toHaveAttribute('data-state', 'idle');
-    await expect(form.message).toHaveText(REGISTER_LABELS.idleMessage);
-    await expect(form.errors).toHaveCount(0);
-
-    await test.step('Register again with another username', async () => {
-      await reg.fill(second);
-      await reg.submit();
-    });
-
-    await expect(form.message).toHaveText(successMessage(second.username));
-
-    await test.step('Reload the page', () => reg.reload());
-
-    await expect(reg.field('username')).toHaveValue('');
-    await expect(form.result).toHaveAttribute('data-state', 'idle');
-  });
+  // Check that the form is empty again
+  await expect(formRegisterPage.field('username')).toHaveValue('');
+  await expect(formRegisterPage.form.result).toHaveAttribute('data-state', 'idle');
+  await logVerified('message', formRegisterPage.form.message);
 });

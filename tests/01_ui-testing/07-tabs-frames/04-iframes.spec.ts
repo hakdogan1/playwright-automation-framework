@@ -3,112 +3,142 @@
 import type { Request } from '@playwright/test';
 import { test, expect, tc } from '../../../fixtures';
 import { FRAMES, FRAME_COUNTER, MESSAGES, SITE_CONTENT, SUPPORT_FORM } from '../../../data/01_ui-testing/07-tabs-frames/iframes.data';
+import { logVerified } from '../../../utils/log';
 
-// Oracles come from the app source (IframesWidget, data.tsx, 3d14d23). Both frames are inline
-// srcdoc documents. The parent accepts any window's submit message and the "nested" frame is a
-// sibling of the site frame; both are recorded in docs/observations/OBS-05, not asserted here.
+// Open the Iframes page before each test
+test.beforeEach(async ({ iframesPage }) => {
+  await iframesPage.goto();
+});
 
-test.describe('Iframes', () => {
-  test.beforeEach(async ({ iframesPage }) => {
-    await iframesPage.goto();
-  });
+// Positive: both frames show their content
+test('both frames render their documents and the parent counter starts at 0', { tag: '@smoke', annotation: tc('TC-IFR-001') }, async ({ iframesPage }) => {
+  // Check the two frames, and that the counter is 0
+  await expect(iframesPage.siteFrameElement).toHaveAttribute('title', FRAMES.site.title);
+  await expect(iframesPage.supportFrameElement).toHaveAttribute('title', FRAMES.support.title);
+  await expect(iframesPage.site.getByRole('heading', { level: 1, name: SITE_CONTENT.heading, exact: true })).toBeVisible();
+  await expect(iframesPage.support.getByText(SUPPORT_FORM.intro, { exact: true })).toBeVisible();
+  await expect(iframesPage.messageInput).toBeEditable();
+  await expect(iframesPage.sendButton).toBeEnabled();
+  await expect(iframesPage.counter).toHaveText(FRAME_COUNTER(0));
+  await logVerified('counter', iframesPage.counter);
+});
 
-  test('both frames render their documents and the parent counter starts at 0', { tag: ['@smoke'], annotation: [tc('TC-IFR-001')] }, async ({ iframesPage: f }) => {
-    await expect(f.siteFrameElement).toHaveAttribute('title', FRAMES.site.title);
-    await expect(f.supportFrameElement).toHaveAttribute('title', FRAMES.support.title);
-    await expect(f.site.getByRole('heading', { level: 1, name: SITE_CONTENT.heading, exact: true })).toBeVisible();
-    await expect(f.support.getByText(SUPPORT_FORM.intro, { exact: true })).toBeVisible();
-    await expect(f.messageInput).toBeEditable();
-    await expect(f.sendButton).toBeEnabled();
-    await expect(f.counter).toHaveText(FRAME_COUNTER(0));
-  });
+// Positive: a test finds the content of a frame only inside this frame
+test('frame content is reachable only through its frame, not from the parent document', { tag: '@functional', annotation: tc('TC-IFR-002') }, async ({ iframesPage, page }) => {
+  // Check that the content is in its frame
+  await expect(iframesPage.site.getByText(SITE_CONTENT.heading, { exact: true })).toHaveCount(1);
+  await expect(iframesPage.support.getByTestId('frame-input')).toHaveCount(1);
 
-  test('frame content is reachable only through its frame, not from the parent document', { tag: ['@functional'], annotation: [tc('TC-IFR-002')] }, async ({ iframesPage: f, page }) => {
-    await expect(f.site.getByText(SITE_CONTENT.heading, { exact: true })).toHaveCount(1);
-    await expect(f.support.getByTestId('frame-input')).toHaveCount(1);
+  // Check that the page and the other frame do not have it
+  await expect(page.getByText(SITE_CONTENT.heading, { exact: true }), 'site heading from the parent').toHaveCount(0);
+  await expect(page.getByTestId('frame-input'), 'support input from the parent').toHaveCount(0);
+  await expect(page.getByRole('button', { name: SUPPORT_FORM.send }), 'send button from the parent').toHaveCount(0);
+  await expect(iframesPage.support.getByTestId('frame-counter'), 'parent counter from inside the frame').toHaveCount(0);
+  await expect(iframesPage.site.getByTestId('frame-input'), 'support input from the site frame').toHaveCount(0);
+  await logVerified('heading in the frame', iframesPage.site.getByText(SITE_CONTENT.heading, { exact: true }));
+});
 
-    await expect(page.getByText(SITE_CONTENT.heading, { exact: true }), 'site heading from the parent').toHaveCount(0);
-    await expect(page.getByTestId('frame-input'), 'support input from the parent').toHaveCount(0);
-    await expect(page.getByRole('button', { name: SUPPORT_FORM.send }), 'send button from the parent').toHaveCount(0);
-    await expect(f.support.getByTestId('frame-counter'), 'parent counter from inside the frame').toHaveCount(0);
-    await expect(f.site.getByTestId('frame-input'), 'support input from the site frame').toHaveCount(0);
-  });
+// Positive: the first frame shows a small web site
+test('the embedded site shows its navigation, practice areas and call to action', { tag: '@functional', annotation: tc('TC-IFR-003') }, async ({ iframesPage }) => {
+  // Check the menu, the cards and the button
+  for (const item of SITE_CONTENT.nav) await expect(iframesPage.site.locator('nav').getByText(item, { exact: true })).toBeVisible();
+  await expect(iframesPage.site.getByRole('heading', { level: 2, name: SITE_CONTENT.sectionHeading, exact: true })).toBeVisible();
+  await expect(iframesPage.site.locator('.card b')).toHaveText([...SITE_CONTENT.cards]);
+  await expect(iframesPage.site.getByText(SITE_CONTENT.cta, { exact: true })).toBeVisible();
+  await logVerified('heading in the frame', iframesPage.site.getByRole('heading', { level: 2, name: SITE_CONTENT.sectionHeading, exact: true }));
+});
 
-  test('the embedded site shows its navigation, practice areas and call to action', { tag: ['@functional'], annotation: [tc('TC-IFR-003')] }, async ({ iframesPage: f }) => {
-    for (const item of SITE_CONTENT.nav) await expect(f.site.locator('nav').getByText(item, { exact: true })).toBeVisible();
-    await expect(f.site.getByRole('heading', { level: 2, name: SITE_CONTENT.sectionHeading, exact: true })).toBeVisible();
-    await expect(f.site.locator('.card b')).toHaveText([...SITE_CONTENT.cards]);
-    await expect(f.site.getByText(SITE_CONTENT.cta, { exact: true })).toBeVisible();
-  });
+// Positive: a message from the frame reaches the page
+test('sending a message from the support frame increments the parent counter', { tag: '@smoke', annotation: tc('TC-IFR-004') }, async ({ iframesPage }) => {
+  // Check the empty field, then listen for messages
+  await expect(iframesPage.messageInput).toHaveAttribute('placeholder', SUPPORT_FORM.placeholder);
+  await iframesPage.recordMessages();
 
-  test('sending a message from the support frame increments the parent counter', { tag: ['@smoke'], annotation: [tc('TC-IFR-004')] }, async ({ iframesPage: f }) => {
-    await expect(f.messageInput).toHaveAttribute('placeholder', SUPPORT_FORM.placeholder);
-    await f.recordMessages();
+  // Type a message and press "Send message"
+  await iframesPage.send(MESSAGES.plain);
 
-    await test.step('Type a message and press "Send message"', () => f.send(MESSAGES.plain));
+  // Check the counter and the message
+  await expect(iframesPage.counter).toHaveText(FRAME_COUNTER(1));
+  await expect(iframesPage.messageInput, 'the frame keeps the typed text').toHaveValue(MESSAGES.plain);
+  expect(await iframesPage.messages(), 'one message carrying the typed text').toEqual([MESSAGES.plain]);
+  await logVerified('counter', iframesPage.counter);
+});
 
-    await expect(f.counter).toHaveText(FRAME_COUNTER(1));
-    await expect(f.messageInput, 'the frame keeps the typed text').toHaveValue(MESSAGES.plain);
-    expect(await f.messages(), 'one message carrying the typed text').toEqual([MESSAGES.plain]);
-  });
+// Positive: the page counts every message once
+test('each submission is counted once', { tag: '@functional', annotation: tc('TC-IFR-005') }, async ({ iframesPage }) => {
+  // Listen for messages
+  await iframesPage.recordMessages();
 
-  test('each submission is counted once', { tag: ['@functional'], annotation: [tc('TC-IFR-005')] }, async ({ iframesPage: f }) => {
-    await f.recordMessages();
+  for (const n of [1, 2, 3]) {
+    // Send three messages: the counter goes up each time
+    await iframesPage.send(`${MESSAGES.plain} #${n}`);
 
-    for (const n of [1, 2, 3]) {
-      await test.step(`Send message ${n}`, () => f.send(`${MESSAGES.plain} #${n}`));
+    await expect(iframesPage.counter).toHaveText(FRAME_COUNTER(n));
+  }
 
-      await expect(f.counter).toHaveText(FRAME_COUNTER(n));
-    }
-    expect(await f.messages()).toEqual([1, 2, 3].map((n) => `${MESSAGES.plain} #${n}`));
-  });
+  // Check that every message arrived
+  expect(await iframesPage.messages()).toEqual([1, 2, 3].map((n) => `${MESSAGES.plain} #${n}`));
+  await logVerified('counter', iframesPage.counter);
+});
 
-  test('typing or pressing Enter does not send; only the button does', { tag: ['@negative'], annotation: [tc('TC-IFR-006')] }, async ({ iframesPage: f }) => {
-    await f.recordMessages();
+// Negative: Enter does not send the message
+test('typing or pressing Enter does not send; only the button does', { tag: '@negative', annotation: tc('TC-IFR-006') }, async ({ iframesPage }) => {
+  // Listen for messages
+  await iframesPage.recordMessages();
 
-    await test.step('Type a message and press Enter', async () => {
-      await f.messageInput.fill('typed only');
-      await f.messageInput.press('Enter');
-    });
+  // Type a message and press Enter
+  await iframesPage.messageInput.fill('typed only');
+  await iframesPage.messageInput.press('Enter');
 
-    await test.step('Change the text and press "Send message"', () => f.send('sent'));
+  // Change the text and press "Send message"
+  await iframesPage.send('sent');
 
-    // Messages from one frame arrive in order: once "sent" is seen, an Enter message would be too.
-    await expect.poll(() => f.messages()).toContain('sent');
-    expect(await f.messages(), 'only the button press was sent').toEqual(['sent']);
-    await expect(f.counter).toHaveText(FRAME_COUNTER(1));
-  });
+  // Check that only the second text was sent
+  await expect.poll(() => iframesPage.messages()).toContain('sent');
+  expect(await iframesPage.messages(), 'only the button press was sent').toEqual(['sent']);
+  await expect(iframesPage.counter).toHaveText(FRAME_COUNTER(1));
+  await logVerified('counter', iframesPage.counter);
+});
 
-  test('both frames are inline documents and load nothing over the network', { tag: ['@edge'], annotation: [tc('TC-IFR-007')] }, async ({ iframesPage: f, page }) => {
-    const requests: Request[] = [];
-    const onRequest = (r: Request) => requests.push(r);
-    page.on('request', onRequest);
+// Edge case: the frames do not load anything from a server
+test('both frames are inline documents and load nothing over the network', { tag: '@edge', annotation: tc('TC-IFR-007') }, async ({ iframesPage, page }) => {
+  // Collect every request of the page
+  const requests: Request[] = [];
+  const onRequest = (r: Request) => requests.push(r);
+  page.on('request', onRequest);
 
-    await test.step('Reload the page and send a message', async () => {
-      await f.goto();
-      await f.send(MESSAGES.plain);
-      await expect(f.counter).toHaveText(FRAME_COUNTER(1));
-    });
+  // Reload the page and send a message
+  await iframesPage.goto();
+  await iframesPage.send(MESSAGES.plain);
+  await expect(iframesPage.counter).toHaveText(FRAME_COUNTER(1));
 
-    for (const element of [f.siteFrameElement, f.supportFrameElement]) {
-      await expect(element).not.toHaveAttribute('src', /./);
-      await expect(element).toHaveAttribute('srcdoc', /^<!doctype html>/);
-      expect((await f.frameOf(element)).url()).toBe('about:srcdoc');
-    }
-    expect(page.frames(), 'the main frame and two child frames').toHaveLength(3);
-    const frameRequests = requests.filter((r) => r.frame() !== page.mainFrame()).map((r) => r.url());
-    expect(frameRequests, 'requests made by the frames').toEqual([]);
-    page.off('request', onRequest);
-  });
+  // Check that both frames are part of the page
+  for (const element of [iframesPage.siteFrameElement, iframesPage.supportFrameElement]) {
+    await expect(element).not.toHaveAttribute('src', /./);
+    await expect(element).toHaveAttribute('srcdoc', /^<!doctype html>/);
+    expect((await iframesPage.frameOf(element)).url()).toBe('about:srcdoc');
+  }
+  expect(page.frames(), 'the main frame and two child frames').toHaveLength(3);
 
-  test('markup and special characters are sent as plain text', { tag: ['@edge'], annotation: [tc('TC-IFR-008')] }, async ({ iframesPage: f, page }) => {
-    await f.recordMessages();
+  // Check that the frames made no request
+  const frameRequests = requests.filter((r) => r.frame() !== page.mainFrame()).map((r) => r.url());
+  expect(frameRequests, 'requests made by the frames').toEqual([]);
+  page.off('request', onRequest);
+  await logVerified('counter', iframesPage.counter);
+});
 
-    await test.step('Send a message containing markup, quotes and non-ASCII characters', () => f.send(MESSAGES.markup));
+// Edge case: the page reads HTML in a message as normal text
+test('markup and special characters are sent as plain text', { tag: '@edge', annotation: tc('TC-IFR-008') }, async ({ iframesPage, page }) => {
+  // Listen for messages
+  await iframesPage.recordMessages();
 
-    await expect(f.counter).toHaveText(FRAME_COUNTER(1));
-    expect(await f.messages(), 'the parent receives the exact text').toEqual([MESSAGES.markup]);
-    await expect(f.messageInput).toHaveValue(MESSAGES.markup);
-    for (const scope of [page, f.site, f.support]) await expect(scope.locator('#injected')).toHaveCount(0);
-  });
+  // Send a message containing markup, quotes and non-ASCII characters
+  await iframesPage.send(MESSAGES.markup);
+
+  // Check that the text is the same and no HTML was added
+  await expect(iframesPage.counter).toHaveText(FRAME_COUNTER(1));
+  expect(await iframesPage.messages(), 'the parent receives the exact text').toEqual([MESSAGES.markup]);
+  await expect(iframesPage.messageInput).toHaveValue(MESSAGES.markup);
+  for (const scope of [page, iframesPage.site, iframesPage.support]) await expect(scope.locator('#injected')).toHaveCount(0);
+  await logVerified('message', iframesPage.messageInput);
 });
