@@ -159,5 +159,5 @@ If step 7 fails, nothing is approved. Find the cause locally. A corrected root c
 
 ## Measuring value (next phase)
 Time to first green test, share of generated lines humans changed, locator lint findings,
-seeded-bug detection rate (QA Practice Bug Playground), healer suggestions accepted vs
+seeded-bug detection rate (QA Practice Demo Shop), healer suggestions accepted vs
 rejected, tokens and cost per task.

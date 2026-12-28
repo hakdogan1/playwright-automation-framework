@@ -8,7 +8,7 @@ import { AccordionsPage, TabsPage } from './pages/navigation.pages';
 import { DoubleClickPage, RightClickPage } from './pages/mouse.pages';
 import { PaginationPage, StaticTablePage } from './pages/data.pages';
 import { JavaScriptAlertsPage } from './pages/javascript-alerts.page';
-import { BugPlaygroundPage } from './pages/bug-playground.page';
+import { DemoShopPage } from './pages/demo-shop.page';
 import { KeyboardKeysPage } from './pages/keyboard-keys.page';
 import { SliderPage } from './pages/slider.page';
 import { DragDropPage } from './pages/drag-drop.page';
@@ -45,7 +45,7 @@ interface QaPracticePages {
   staticTablePage: StaticTablePage;
   paginationPage: PaginationPage;
   javaScriptAlertsPage: JavaScriptAlertsPage;
-  bugPlaygroundPage: BugPlaygroundPage;
+  demoShopPage: DemoShopPage;
   keyboardKeysPage: KeyboardKeysPage;
   sliderPage: SliderPage;
   dragDropPage: DragDropPage;
@@ -95,7 +95,7 @@ export const test = core.extend<QaPracticePages>({
   staticTablePage: async ({ page }, use) => use(new StaticTablePage(page)),
   paginationPage: async ({ page }, use) => use(new PaginationPage(page)),
   javaScriptAlertsPage: async ({ page }, use) => use(new JavaScriptAlertsPage(page)),
-  bugPlaygroundPage: async ({ page }, use) => use(new BugPlaygroundPage(page)),
+  demoShopPage: async ({ page }, use) => use(new DemoShopPage(page)),
   keyboardKeysPage: async ({ page }, use) => use(new KeyboardKeysPage(page)),
   sliderPage: async ({ page }, use) => use(new SliderPage(page)),
   dragDropPage: async ({ page }, use) => use(new DragDropPage(page)),

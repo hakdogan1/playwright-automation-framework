@@ -7,7 +7,7 @@ bug drafts** that a human reviews before anything is filed.
 
 Reference application: [QA Practice](https://qapractice.hakdogan.com) (read-only, production).
 
-> Status: Phase 2C.6 (local). 46 of 46 QA Practice UI modules automated. The 15 Bug Playground defects are covered separately and are not part of that count. In total: 293 TC-IDs and 15 Bug-IDs, verified on Chromium, mobile Chromium (smoke), Firefox and WebKit. CI workflow is prepared but not yet verified on GitHub Actions. Coverage details: [module inventory](docs/qa-practice-module-inventory.md#coverage-summary-updated-2026-11-24-faz-2c6).
+> Status: Phase 2C.6 (local). 46 of 46 QA Practice UI modules automated. The 15 defects of the Demo Shop (Bug Hunt mode) are covered separately and are not part of that count. In total: 293 TC-IDs and 15 Bug-IDs, verified on Chromium, mobile Chromium (smoke), Firefox and WebKit. CI workflow is prepared but not yet verified on GitHub Actions. Coverage details: [module inventory](docs/qa-practice-module-inventory.md#coverage-summary-updated-2026-11-24-faz-2c6).
 
 ## v1.0 final regression (local, 2026-11-24)
 
@@ -60,7 +60,7 @@ Every run writes its evidence to `evidence/runs/<runId>/` (git-ignored). Evidenc
 Docs: [architecture](docs/architecture.md) · [production guard](docs/production-guard.md) ·
 [bug workflow](docs/bug-workflow.md) · [AI workflow](docs/ai-workflow.md) ·
 [evidence & retention](docs/evidence-retention.md) ·
-[QA Practice module inventory](docs/qa-practice-module-inventory.md) · [Bug Playground matrix](docs/bug-playground-matrix.md) · [P1-7 timeout](docs/navigation-timeout.md) ·
+[QA Practice module inventory](docs/qa-practice-module-inventory.md) · [Demo Shop matrix](docs/demo-shop-matrix.md) · [P1-7 timeout](docs/navigation-timeout.md) ·
 [example bug draft](docs/examples/bug-draft.example.md)
 
 ## Scripts

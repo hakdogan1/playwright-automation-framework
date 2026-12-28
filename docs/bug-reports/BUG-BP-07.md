@@ -1,55 +1,48 @@
-# [BUG-BP-07] Required display name accepts whitespace only
+# [BUG-BP-07] The profile accepts a name made of spaces
 
 > Issue-ready report (matches `.github/ISSUE_TEMPLATE/bug.yml`). **Not filed automatically.**
-> Seeded defect #7 of the QA Practice Bug Playground (`profile-name-whitespace-only`).
+> Seeded defect #7 of the QA Practice Demo Shop, Bug Hunt mode (`profile-name-whitespace-only`).
 
 | Field | Value |
 |---|---|
 | Bug ID | BUG-BP-07 |
 | Test case | TC-BUG-007 |
-| Area | Profile · Display name |
-| Severity | **Major** |
+| Area | Account |
+| Severity | **Medium** (from the shop's own bug list) |
 | Priority | _needs-triage (human decision)_ |
 | Determinism | Deterministic |
 | Production-safe test | Yes — client-side only, production guard active, no writes |
 
 ## Description
-Required display name accepts whitespace only.
+The display name is required, but the shop does not remove spaces before it checks the field. An order can have no customer name.
 
 ## Preconditions
 - Signed in (demo session).
-- Bug Playground requires sign-in; reproduced with the app's offline demo session (no credentials).
 
 ## Steps to reproduce
-1. Open /bug-playground/.
-2. Account menu → Edit profile.
-3. Enter three spaces as Display name (required) and press Save.
+1. Open `/demo-shop/?mode=bug-hunt`.
+2. Open “Account”.
+3. Delete the display name and enter three spaces.
+4. Click “Save”.
 
 ## Expected result
-- Save is rejected with a validation message; the dialog stays open.
+- The message is “Enter your name.” and nothing is saved.
 
 ## Actual result
-- The dialog closes and "Profile saved" is shown. (An empty name is correctly rejected with "Display name required.")
-
-## Severity rationale
-Major (severity from the application's own defect registry). Required data can be blank; downstream screens show empty names.
+- The message is “Profile saved”.
 
 ## Environment
 | | |
 |---|---|
-| Application | https://qapractice.hakdogan.com/bug-playground/ |
-| Build revision | `3d14d23` (`/release-info.json`) |
+| Application | `/demo-shop/?mode=bug-hunt` |
+| Build | Local development build, 2026-12-28. **Not yet verified in production** (the Demo Shop is not released) |
 | Browsers verified | Chromium, Firefox, WebKit (Playwright 1.65.1; Chromium with `--disable-quic`) |
-| Framework | playwright-quality-framework (uncommitted, local) |
-| CI | not available (GitHub Actions billing) |
 
 ## Evidence
-- Production run, Chromium: `evidence/runs/20261122T203512Z-be6b68/` (results.json, HTML report)
-- Production run, Firefox + WebKit: `evidence/runs/20261122T203901Z-89f84e/`
-- Isolated local run: `evidence/runs/20261122T203431Z-873667/`
+- Local run, Chromium + Firefox + WebKit: `evidence/runs/20261228T002202Z-c42ba3/`
 - Reproduction tests pass, so no failure screenshot/trace is produced; run the reproduction test with `--trace on` to capture one.
 
 ## Automation
-- Reproduction: `apps/qa-practice/tests/bug-playground/account.bugs.spec.ts` — `reproduce(tc('TC-BUG-007'), bug('BUG-BP-07'))`
+- Reproduction: `apps/qa-practice/tests/demo-shop/account.bugs.spec.ts` — `reproduce(tc('TC-BUG-007'), bug('BUG-BP-07'))`
 - Expected behaviour: same file — `test.fail(… expected(tc('TC-BUG-007'), bug('BUG-BP-07')))`
 - Run: `npx playwright test --project=qa-practice-chromium --grep "BUG-BP-07"`
