@@ -10,8 +10,6 @@ export function fakeUserApi(guard: NetworkGuard, { emailExists = false } = {}): 
   const page = <T>(data: T[]) => ({ data, page: 1, limit: 10, total: data.length, totalPages: 1 });
 
   guard.mock({ url: path('/health'), json: { mode: 'online', api: 'connected', database: 'connected', nextResetAt: null } });
-  guard.mock({ url: path('/users\\?.*search=Mia.*'), json: page([MIA]) });
-  guard.mock({ url: path('/users\\?.*search=.*'), json: page([]) });
   guard.mock({ url: path('/users\\?.*'), json: page([TOM, MIA]) });
   guard.mock({
     url: path('/users'),

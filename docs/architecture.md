@@ -16,7 +16,7 @@ pages/                page objects (locators + actions, no assertions); one file
   demo-shop/          every page of the shop. Header, footer and messages are in components/demo-shop.component.ts
   components/         parts that more than one page uses
 data/                 expected values and synthetic test data (@example.test), same folders as the tests
-fixtures/             test, expect, tc() and one fixture per page object; api.ts and db.ts have the fixtures of the API and database tests
+fixtures/             test, expect, tc() and one fixture per page object; api.ts, db.ts and full-stack.ts have the fixtures of the API, database and local Full Stack tests
 utils/                small helpers: console log, clock, downloads, readiness of the page
 test-cases/           manual test cases with TC-IDs
 agents/seed.spec.ts   seed for Playwright Test Agents

@@ -5,9 +5,6 @@ export const CUSTOMER = { id: 'u-1002', name: 'Mia Schmidt', email: 'mia.schmidt
 export const COURSE = { sku: 'PW-01', name: 'Playwright Course', price: 149 } as const;
 export const BOOK = { sku: 'BK-08', name: 'Agile Testing Stories', price: 24 } as const;
 
-export const QUANTITY_ERROR = 'Enter a whole number from 1 to 10.';
-export const INVALID_QUANTITIES = ['', '0', '11', '1.5'] as const;
-
 export type Place = 'UI' | 'API' | 'Database';
 export type Answer = 'No bug' | Place;
 export type Mode = 'No bug' | BugMode | 'Surprise me';
@@ -77,7 +74,3 @@ Steps to reproduce:
 
 Expected result: One order with the total $298.00 in UI, API and DB.
 Actual result: ${REPORTS[mode].actual}`;
-
-/** The practice API on this computer, with its public training token. Used only by *.local.spec.ts. */
-export const LOCAL_API = 'http://localhost:4000/api/v1';
-export const QA_TOKEN = 'qa-training-token';

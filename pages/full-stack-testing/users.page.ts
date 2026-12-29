@@ -5,11 +5,6 @@ import { moduleHeading, openModule } from '../../utils/module';
 /** /full-stack-testing/users/ has the users of the practice database. Every button is one request to the API. */
 export class UsersPage {
   readonly heading: Locator;
-  readonly search: Locator;
-  readonly rows: Locator;
-  readonly noUser: Locator;
-  /** "2 users · Page 1 of 1". */
-  readonly count: Locator;
   readonly addUser: Locator;
   /** Message after a change, with the request to the API. */
   readonly lastChange: Locator;
@@ -23,10 +18,6 @@ export class UsersPage {
 
   constructor(private readonly page: Page) {
     this.heading = moduleHeading(page, 'Users');
-    this.search = page.getByLabel('Search users', { exact: true });
-    this.rows = page.getByRole('table').locator('tbody').getByRole('row');
-    this.noUser = page.getByText('No user found.', { exact: true });
-    this.count = page.getByRole('navigation', { name: 'Pages' }).getByText(/users? · Page/);
     this.addUser = page.getByRole('button', { name: 'Add user', exact: true });
     this.lastChange = page.getByRole('status', { name: 'Last change', exact: true });
     this.form = page.getByRole('dialog', { name: 'Add user', exact: true });
