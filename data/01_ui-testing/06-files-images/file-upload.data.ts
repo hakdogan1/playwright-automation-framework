@@ -8,9 +8,6 @@
 export const UPLOAD_CAP_BYTES = 1024 * 1024;
 
 export const UPLOAD_TEXT = {
-  noFile: 'No file chosen',
-  previewReady: 'Preview hydrated.',
-  previewAlt: 'Avatar preview',
   unsupportedType: 'Unsupported file type. Use a PNG or JPG.',
   tooLarge: 'File exceeds 1MB cap.',
 } as const;

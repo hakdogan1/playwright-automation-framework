@@ -6,7 +6,6 @@ export class FramesPage {
   static readonly path = '/ui-testing/frames/';
 
   readonly heading: Locator;
-  readonly scenarioLinks: Locator;
   /** TC-FRAME-001: a button inside one frame. */
   readonly simpleFrame: FrameLocator;
   readonly simpleSend: Locator;
@@ -23,7 +22,6 @@ export class FramesPage {
 
   constructor(private readonly page: Page) {
     this.heading = moduleHeading(page, 'iFrames & Shadow DOM');
-    this.scenarioLinks = page.getByRole('navigation', { name: 'Scenario index' }).getByRole('link');
     this.simpleFrame = page.getByTestId('simple-frame').contentFrame();
     this.simpleSend = this.simpleFrame.getByRole('button', { name: 'Send', exact: true });
     this.simpleStatus = this.simpleFrame.getByRole('status');

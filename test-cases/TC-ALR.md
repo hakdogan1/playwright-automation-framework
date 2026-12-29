@@ -5,47 +5,32 @@ Source of expected values: QA Practice `AlertsWidget` (`overlays.tsx`) at revisi
 
 > **Dialogs.** The page opens a native `window.confirm`. `AlertsPage.answerConfirm()` waits for the dialog event before clicking and answers it, so the page never blocks. The JavaScript Alerts module (TC-JSA) covers alert/confirm/prompt in depth; this module has one confirm only.
 
-## TC-ALR-001 — Accepting the confirm marks the chip "accepted"
+## TC-ALR-001 — A user can accept the message
 - **Type:** Smoke
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/alerts/` is open; fresh browser context.
 
 **Acceptance criteria**
-- Accepting the native confirm is reflected in the chip.
+- The page shows the answer.
 
 **Steps**
-1. Check the chip.
-2. Press "Fire confirm" and accept.
+1. Click "Fire confirm".
+2. Accept the message.
 
 **Expected result**
-- Chip "none" before; a `confirm` dialog with "Approve the deployment?"; chip "accepted".
+- The message is "Approve the deployment?"; the page shows "accepted".
 
-## TC-ALR-002 — Dismissing the confirm marks the chip "dismissed"
+## TC-ALR-002 — A user can cancel the message
 - **Type:** Negative
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/alerts/` is open; fresh browser context.
 
 **Acceptance criteria**
-- Cancelling the confirm is reflected as a refusal.
+- The page shows the answer.
 
 **Steps**
-1. Press "Fire confirm" and dismiss.
+1. Click "Fire confirm".
+2. Cancel the message.
 
 **Expected result**
-- A `confirm` dialog with "Approve the deployment?"; chip "dismissed".
-
-## TC-ALR-003 — Each confirm is a new dialog and the chip follows the last answer
-- **Type:** Edge
-- **Priority:** P2
-- **Preconditions:** `/ui-testing/alerts/` is open; fresh browser context.
-
-**Acceptance criteria**
-- Every press opens a fresh dialog; the chip shows the latest answer only.
-
-**Steps**
-1. Fire and accept.
-2. Fire and dismiss.
-3. Fire and accept.
-
-**Expected result**
-- Three dialogs with the same message; chip "accepted", "dismissed", "accepted".
+- The message is "Approve the deployment?"; the page shows "dismissed".

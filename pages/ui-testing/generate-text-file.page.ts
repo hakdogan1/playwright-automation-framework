@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { captureDownload, objectUrlLog, recordObjectUrls, type CapturedDownload } from '../../utils/downloads';
+import { captureDownload, type CapturedDownload } from '../../utils/downloads';
 import { moduleHeading, openModule } from '../../utils/module';
 
 /** /ui-testing/generate-text-file/ — a textarea whose content is downloaded as a .txt Blob (no network). */
@@ -22,12 +22,7 @@ export class GenerateTextFilePage {
     return captureDownload(this.page, () => this.button.click());
   }
 
-  objectUrls() {
-    return objectUrlLog(this.page);
-  }
-
   async goto(): Promise<void> {
-    await recordObjectUrls(this.page);
     await openModule(this.page, { path: GenerateTextFilePage.path, heading: this.heading, ready: this.button });
   }
 }

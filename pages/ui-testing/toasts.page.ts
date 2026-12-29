@@ -10,14 +10,11 @@ export class ToastsPage {
   readonly heading: Locator;
   readonly region: Locator;
   readonly emptyState: Locator;
-  /** All toasts in display order (role status = success, alert = error). */
-  readonly toasts: Locator;
 
   constructor(private readonly page: Page) {
     this.heading = moduleHeading(page, 'Toast Messages');
     this.region = page.getByTestId('toast-region');
     this.emptyState = this.region.getByText('No active toast messages.', { exact: true });
-    this.toasts = this.region.locator('[role="status"], [role="alert"]');
   }
 
   trigger(kind: ToastKind): Locator {
@@ -41,10 +38,5 @@ export class ToastsPage {
 
   async advance(ms: number): Promise<void> {
     await this.page.clock.runFor(ms);
-  }
-
-  /** A removed toast stays in the DOM until its exit animation ends, which needs real time. */
-  async resumeRealTime(): Promise<void> {
-    await this.page.clock.resume();
   }
 }

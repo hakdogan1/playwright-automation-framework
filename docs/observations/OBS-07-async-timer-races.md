@@ -19,4 +19,4 @@ Findings 1 and 2 were measured identically in Chromium, Firefox and WebKit on pr
 Finding 1 is the classic "late response overwrites the newer state" race of real data loading (fetch without `AbortController`, timers without `clearTimeout`): users see a success and an error together and cannot tell which one is true. Finding 2 is the same pattern on a smaller scale. For a practice lab about loaders, these are good exercises, but they should be documented as such.
 
 ## Automation
-Not automated. TC-LDR-001…006 and TC-LZY-001…003 assert only the intended, source-verified behaviour and avoid these sequences. If the owner confirms these as defects, they can follow the Bug Playground pattern (reproduce + `test.fail` expected test with a Bug-ID). That needs approval and is outside this phase.
+Not automated. TC-LDR and TC-LZY assert only the intended, source-verified behaviour and avoid these sequences. If the owner confirms these as defects, they can follow the Bug Playground pattern (reproduce + `test.fail` expected test with a Bug-ID). That needs approval and is outside this phase.

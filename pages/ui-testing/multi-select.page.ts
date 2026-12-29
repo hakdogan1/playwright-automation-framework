@@ -6,7 +6,6 @@ export class MultiSelectPage {
   static readonly path = '/ui-testing/multi-select/';
   readonly heading: Locator;
   readonly picker: Locator;
-  readonly options: Locator;
   /** Selected chips in display order. */
   readonly chips: Locator;
   readonly emptyState: Locator;
@@ -14,7 +13,6 @@ export class MultiSelectPage {
   constructor(private readonly page: Page) {
     this.heading = moduleHeading(page, 'Multi Select');
     this.picker = page.getByTestId('skills-picker');
-    this.options = this.picker.getByRole('button').filter({ hasNotText: '×' });
     this.chips = this.picker.getByTestId(/^ms-chip-/);
     this.emptyState = this.picker.getByText('No skills picked yet.');
   }

@@ -23,4 +23,4 @@ Other notes:
 In real products, `postMessage` handlers that skip the origin check are a classic cross-frame injection point: any page that can frame or open the app can send "trusted" messages. For a practice lab about frames, checking `e.source === nestedFrame.contentWindow` (or the origin) would also teach the right pattern. Finding 2 matters for learners: a test written for a nested frame (`frameLocator(a).frameLocator(b)`) fails here.
 
 ## Automation
-Not automated. TC-IFR-001…008 assert only the intended, source-verified behaviour. If the owner confirms these as defects, they can follow the Bug Playground pattern (reproduce + `test.fail` expected test with a Bug-ID). That needs approval and is outside Faz 2C.2D.
+Not automated. TC-IFR asserts only the intended, source-verified behaviour. If the owner confirms these as defects, they can follow the Bug Playground pattern (reproduce + `test.fail` expected test with a Bug-ID). That needs approval and is outside Faz 2C.2D.

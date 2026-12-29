@@ -22,17 +22,5 @@ export const VALID_CHECKOUT = {
 } as const;
 export const CHECKOUT_MESSAGES = {
   success: 'Order submitted successfully. Confirmation VL-2042 is ready.',
-  emptyErrors: [
-    'Customer Email is required.',
-    'Full Name is required.',
-    'Shipping Address is required.',
-    'City is required.',
-    'Payment Method is required.',
-    'Customer Email must be valid.',
-    'Review order must be confirmed.',
-    'Terms not accepted.',
-  ],
   declined: 'Declined payment blocks checkout.',
-  review: 'Review order must be confirmed.',
-  terms: 'Terms not accepted.',
 } as const;

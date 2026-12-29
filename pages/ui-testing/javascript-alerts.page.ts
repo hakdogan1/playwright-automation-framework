@@ -10,7 +10,6 @@ export class JavaScriptAlertsPage {
   readonly alertButton: Locator;
   readonly confirmButton: Locator;
   readonly requiredPromptButton: Locator;
-  readonly optionalPromptButton: Locator;
   readonly result: Locator;
   readonly promptValue: Locator;
 
@@ -20,7 +19,6 @@ export class JavaScriptAlertsPage {
     this.alertButton = demo.getByRole('button', { name: 'Click for JS Alert', exact: true });
     this.confirmButton = demo.getByRole('button', { name: 'Click for JS Confirm', exact: true });
     this.requiredPromptButton = demo.getByRole('button', { name: 'Click for JS Prompt (Required)', exact: true });
-    this.optionalPromptButton = demo.getByRole('button', { name: 'Click for JS Prompt (Optional)', exact: true });
     this.result = demo.getByTestId('js-dialog-result');
     this.promptValue = demo.getByTestId('js-prompt-value');
   }

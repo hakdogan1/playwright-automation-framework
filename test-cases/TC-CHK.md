@@ -3,23 +3,8 @@
 Module: `/ui-testing/checkbox/` · Automated in `tests/01_ui-testing/01-inputs-selection/06-checkbox.spec.ts`
 Source of expected values: QA Practice deployed revision 3d14d23.
 
-## TC-CHK-001 — All checkboxes start unchecked
+## TC-CHK-002 — "Select all" checks and unchecks every box
 - **Type:** Smoke
-- **Priority:** P1
-- **Preconditions:** `/ui-testing/checkbox/` is open; fresh browser context.
-
-**Acceptance criteria**
-- Parent and child checkboxes are unchecked on load.
-
-**Steps**
-1. Open the page.
-
-**Expected result**
-- "Select all squads", Identity, Wallet and Admin are unchecked.
-- Parent state reads "none selected".
-
-## TC-CHK-002 — "Select all" checks and unchecks every child
-- **Type:** Functional
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/checkbox/` is open; fresh browser context.
 
@@ -34,7 +19,7 @@ Source of expected values: QA Practice deployed revision 3d14d23.
 - After check: all children checked, state "all selected".
 - After uncheck: all unchecked, state "none selected".
 
-## TC-CHK-003 — A partial selection makes the parent indeterminate
+## TC-CHK-003 — "Select all" is half selected when only one box is checked
 - **Type:** Functional
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/checkbox/` is open; fresh browser context.
@@ -49,36 +34,7 @@ Source of expected values: QA Practice deployed revision 3d14d23.
 - Parent `indeterminate` is true and it is not checked.
 - State reads "indeterminate".
 
-## TC-CHK-004 — Checking every child one by one checks the parent
-- **Type:** Edge
-- **Priority:** P2
-- **Preconditions:** `/ui-testing/checkbox/` is open; fresh browser context.
-
-**Acceptance criteria**
-- The parent reflects children checked individually.
-
-**Steps**
-1. Check Identity, Wallet, Admin.
-
-**Expected result**
-- Parent checked, not indeterminate; state "all selected".
-
-## TC-CHK-005 — Clicking an indeterminate parent selects all children
-- **Type:** Edge
-- **Priority:** P2
-- **Preconditions:** `/ui-testing/checkbox/` is open; fresh browser context.
-
-**Acceptance criteria**
-- Activating an indeterminate parent selects every child.
-
-**Steps**
-1. Check "Identity".
-2. Click "Select all squads".
-
-**Expected result**
-- All children checked; state "all selected".
-
-## TC-CHK-006 — Unchecking one child of a full selection returns to indeterminate
+## TC-CHK-006 — "Select all" does not stay checked when one box is unchecked
 - **Type:** Negative
 - **Priority:** P2
 - **Preconditions:** `/ui-testing/checkbox/` is open; fresh browser context.

@@ -16,11 +16,7 @@ export class DateRangePage {
   readonly startTime: Locator;
   readonly endTime: Locator;
   readonly toggle: Locator;
-  readonly reset: Locator;
   readonly chip: Locator;
-  readonly viewMonth: Locator;
-  readonly prevMonth: Locator;
-  readonly nextMonth: Locator;
   readonly cells: Locator;
 
   constructor(private readonly page: Page) {
@@ -29,11 +25,7 @@ export class DateRangePage {
     this.startTime = this.panel.getByTestId('range-start-time');
     this.endTime = this.panel.getByTestId('range-end-time');
     this.toggle = this.panel.getByTestId('range-open');
-    this.reset = this.panel.getByTestId('range-reset');
     this.chip = this.panel.getByTestId('range-chip');
-    this.viewMonth = this.panel.getByTestId('range-view-month');
-    this.prevMonth = this.panel.getByRole('button', { name: 'Previous month', exact: true });
-    this.nextMonth = this.panel.getByRole('button', { name: 'Next month', exact: true });
     this.cells = this.panel.locator('[data-testid^="range-cell-"]');
   }
 

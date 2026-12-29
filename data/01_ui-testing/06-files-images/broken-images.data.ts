@@ -22,9 +22,4 @@ export const WRONG_ALT = 'Decorative dashboard image';
 
 export const SLOW_DELAY_MS = 1_400;
 
-export const COUNTS = {
-  failed: (n: number) => `Failed images: ${n}`,
-  loading: (n: number) => `Loading images: ${n}`,
-} as const;
-
 export const LAYOUT = { risk: 'Layout: risk of shift', stable: 'Layout: stable fallback box' } as const;

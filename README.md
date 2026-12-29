@@ -7,7 +7,7 @@ bug drafts** that a human reviews before anything is filed.
 
 Reference application: [QA Practice](https://qapractice.hakdogan.com) (read-only, production).
 
-> Status (2026-12-29): the 46 UI Testing pages, the home page, Full Stack Testing, Users and the Demo Shop have automated tests. In total: 357 TC-IDs and 15 Bug-IDs. The 15 bugs are the known defects of the Demo Shop in Bug Hunt mode. API and DB tests are the next step.
+> Status (2026-12-29): the 46 UI Testing pages, the home page, Full Stack Testing, Users and the Demo Shop have automated tests. In total: 196 TC-IDs and 15 Bug-IDs. The 15 bugs are the known defects of the Demo Shop in Bug Hunt mode. API and DB tests are the next step.
 
 ## Latest results (2026-12-29, on a computer, local site)
 
@@ -29,7 +29,7 @@ Run against production (QA Practice build `3d14d23`, read-only guard). Evidence 
 | `20261123T230900Z-155c28` | All UI modules on Chromium, Firefox, WebKit (391 each) + mobile smoke (53), including the Bug Playground | **1,225 passed / 1 failed** · 0 flaky · 0 retries · 0 skipped. 45 known Bug Playground defects failed as expected (`test.fail`, 15 per desktop browser) |
 | `20261124T070041Z-768718` | Targeted rerun after the fix: Date Range on all four projects, each test 3 times | **132 / 132 passed** |
 
-- **The failure:** WebKit, TC-DTR-005 ("a third pick starts a new range"). The test clicked days 10, 20 and 25 in quick succession. The click on 25 reached the app before React had re-rendered the pick of 20, and the app's `pick()` reads the selection from the render closure, so the range became 10 → 25.
+- **The failure:** WebKit, TC-DTR-005 ("a third pick starts a new range", since removed). The test clicked days 10, 20 and 25 in quick succession. The click on 25 reached the app before React had re-rendered the pick of 20, and the app's `pick()` reads the selection from the render closure, so the range became 10 → 25.
 - **The fix (test side, no assertion changed):** `DateRangePage.pick()` waits until each pick has changed the chip before the next click, as a user who sees each result. The race in the app's code is recorded in [OBS-06](docs/observations/OBS-06-date-range-time-handling.md).
 - Production Guard: 1,226 reports in production/enforce mode, no request other than GET, no unknown host. Analytics was stubbed; the Bug Playground's backend reads were blocked as expected (OBS-01).
 - **Deferred:** payment test-card flows (local-only), the locked-account and used-email triggers (need reserved domains), API and DB tests (v1.1). Open product findings: OBS-01…OBS-10 (drafts, not filed).

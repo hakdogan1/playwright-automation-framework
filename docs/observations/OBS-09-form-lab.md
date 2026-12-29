@@ -23,7 +23,7 @@ Findings 1–3 and 5 were measured identically in Chromium, Firefox and WebKit o
 Finding 1 is a classic controlled-select defect: users see a valid choice and get a "required" error. Finding 2 is the same stale-timer race as OBS-07 (Loader): a cleared form reports success. Finding 3 lets the next submission behave differently from what the screen shows. Finding 6 means test data that copies the lab's own examples is real-looking personal data on someone's domain; the framework's privacy gate rejects it, so the "locked account" and "email already used" cases are **not automated**. They can be added after a reviewed privacy exception (`privacy-allowlist.json`, protected by AI Guard), or after the lab switches to reserved domains.
 
 ## Not automated for other reasons
-- **Payment test-card flows** (success, declined, authentication required) need a card number in a field. The framework does not type card numbers into the production site; TC-PAY covers every other rule. Running them against a local build of the app is possible once the owner decides how (it needs a runner-config change, which AI Guard requires a human to approve).
+- **Payment test-card flows**: the success flow is TC-PAY-007 (sixteen zeros, not a real card number). The declined and authentication-required cards are not automated.
 
 ## Automation
 Not automated. The TC-LGN, TC-CNT, TC-ADR, TC-PAY, TC-CKO, TC-PRF, TC-MSF and TC-VER cases assert only the intended, source-verified behaviour and avoid these states. If the owner confirms these as defects, they can follow the Bug Playground pattern (reproduce + `test.fail` expected test with a Bug-ID). That needs approval and is outside this phase.

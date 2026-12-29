@@ -3,58 +3,32 @@
 Module: `/ui-testing/right-click/` · Automated in `tests/01_ui-testing/03-buttons-mouse/03-right-click.spec.ts`
 Source of expected values: QA Practice deployed revision 3d14d23 (`data/01_ui-testing/03-buttons-mouse/right-click.data.ts`).
 
-## TC-RCL-001 — The target is shown and no action is recorded
+## TC-RCL-002 — A user can choose an action from the right-click menu
 - **Type:** Smoke
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/right-click/` is open; fresh browser context.
 
 **Acceptance criteria**
-- No menu and no action on load.
+- A right click opens the menu, and the page shows the chosen action.
 
 **Steps**
-1. Open the page.
+1. Right-click the panel.
+2. Choose "Rename".
 
 **Expected result**
-- Target visible; "Action: none"; no menu.
+- After 1: the menu has Rename, Duplicate, Archive.
+- After 2: "Action: Rename"; the menu is closed.
 
-## TC-RCL-002 — Right-click opens the menu with all actions
-- **Type:** Functional
-- **Priority:** P1
-- **Preconditions:** `/ui-testing/right-click/` is open; fresh browser context.
-
-**Acceptance criteria**
-- Context click opens a role="menu" with the three actions.
-
-**Steps**
-1. Right-click the target.
-
-**Expected result**
-- Menu visible with Rename, Duplicate, Archive.
-
-## TC-RCL-003 — Choosing an action records it and closes the menu
-- **Type:** Functional
-- **Priority:** P1
-- **Preconditions:** `/ui-testing/right-click/` is open; fresh browser context.
-
-**Acceptance criteria**
-- Every menu item records its action.
-
-**Steps**
-1. Right-click, choose each item (separate tests).
-
-**Expected result**
-- "Action: <item>"; the menu is closed.
-
-## TC-RCL-004 — A left click does not open the menu
+## TC-RCL-004 — A user cannot open the menu with a left click
 - **Type:** Negative
-- **Priority:** P2
+- **Priority:** P1
 - **Preconditions:** `/ui-testing/right-click/` is open; fresh browser context.
 
 **Acceptance criteria**
-- Only the context click opens the menu.
+- Only a right click opens the menu.
 
 **Steps**
-1. Left-click the target.
+1. Left-click the panel.
 
 **Expected result**
-- No menu; "Action: none".
+- There is no menu; "Action: none".

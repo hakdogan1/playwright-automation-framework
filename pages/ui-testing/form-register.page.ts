@@ -55,12 +55,6 @@ export class FormRegisterPage {
     await this.page.clock.runFor(ms);
   }
 
-  async reload(): Promise<void> {
-    await this.page.reload();
-    await openModule(this.page, { path: FormRegisterPage.path, heading: this.heading, ready: this.form.submit });
-    await pauseClock(this.page);
-  }
-
   async goto(): Promise<void> {
     await this.page.clock.install();
     await openModule(this.page, { path: FormRegisterPage.path, heading: this.heading, ready: this.form.submit });

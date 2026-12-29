@@ -23,45 +23,45 @@ without a mock/safe design.
 
 | Slug | Title | Category | Status | TC prefix | Notes |
 |---|---|---|---|---|---|
-| buttons | Buttons | Forms | **Automated** (Phase 1) | TC-BTN | 9 TCs |
-| inputs | Inputs | Forms | **Automated** (Phase 1) | TC-INP | 7 TCs |
-| select | Single Select | Selection | **Automated** (Phase 1) | TC-DDL | native select (TC-DDL-001/002) |
-| searchable-select | Searchable Select | Selection | **Automated** (Phase 1) | TC-DDL | combobox (TC-DDL-003…008) |
-| modals | Popups / Modals | Overlays | **Automated** (Phase 1) | TC-MOD | 7 TCs |
-| checkbox | Checkboxes | Selection | **Automated** (2A) | TC-CHK | parent/indeterminate logic |
-| radio | Radio Buttons | Selection | **Automated** (2A) | TC-RAD | group + keyboard |
-| multi-select | Multi Select | Selection | **Automated** (2A) | TC-MSL | toggle chips |
-| tabs | Tabs | Navigation | **Automated** (2A) | TC-TAB | hash deep links |
-| accordions | Accordions | Navigation | **Automated** (2A) | TC-ACC | single-open, aria-controls |
-| javascript-alerts | JavaScript Alerts | Overlays | **Automated** (2A) | TC-JSA | native dialogs, prompt loop |
+| buttons | Buttons | Forms | **Automated** (Phase 1) | TC-BTN | 4 TCs: click, disabled, hover, loading |
+| inputs | Inputs | Forms | **Automated** (Phase 1) | TC-INP | 3 TCs: sign in, weak password, wrong email |
+| select | Single Select | Selection | **Automated** (Phase 1) | TC-DDL | 1 TC (one test for each tool): native select |
+| searchable-select | Searchable Select | Selection | **Automated** (Phase 1) | TC-DDL | 3 TCs: search and select, no match, keyboard |
+| modals | Popups / Modals | Overlays | **Automated** (Phase 1) | TC-MOD | 3 TCs: add a row, no title, close without saving |
+| checkbox | Checkboxes | Selection | **Automated** (2A) | TC-CHK | 3 TCs: select all, half selected, one box unchecked |
+| radio | Radio Buttons | Selection | **Automated** (2A) | TC-RAD | 2 TCs: choose a plan, second click |
+| multi-select | Multi Select | Selection | **Automated** (2A) | TC-MSL | 2 TCs: pick, remove the only skill |
+| tabs | Tabs | Navigation | **Automated** (2A) | TC-TAB | 3 TCs: open a tab, direct link, wrong link |
+| accordions | Accordions | Navigation | **Automated** (2A) | TC-ACC | 2 TCs: open a section, close it |
+| javascript-alerts | JavaScript Alerts | Overlays | **Automated** (2A) | TC-JSA | 3 TCs: alert, confirm, required prompt |
 | double-click | Double Click | Mouse | **Automated** (2A) | TC-DBL | inline edit |
 | right-click | Right Click | Mouse | **Automated** (2A) | TC-RCL | role="menu" |
 | static-table | Static Table | Tables | **Automated** (2A) | TC-TBL | header-based cell lookup |
 | pagination | Pagination | Tables | **Automated** (2A) | TC-PAG | boundaries |
-| keyboard-keys | Keyboard Keys | Forms | **Automated** (2C.1) | TC-KEY | 10 TCs (13 tests): typing metrics, OTP, debounced search (fake clock), password score, phone mask, challenge |
-| slider | Slider Interaction Lab | Selection | **Automated** (2C.1) | TC-SLD | 8 TCs (11 tests): bug switches, clamping, keyboard, drag (centre start, bounded press value; Firefox mousedown commit documented in TC-SLD.md). Layout observation OBS-02 (draft) |
-| date-picker | Date Picker | Date & Files | **Automated** (2C.4) | TC-DTP | 7 TCs: today fixed with `setFixedTime`, pick closes the calendar, time applied before/after, year crossing, leap day. OBS-06 (draft) also applies |
-| date-range | Date Range Picker | Date & Files | **Automated** (2C.2E) | TC-DTR | 11 TCs (14 tests): today fixed with `page.clock.setFixedTime` (timers stay real), chip as oracle (cells have no a11y state), year rollover, cross-month ranges, month lengths incl. leap year. Observation OBS-06 (draft) |
-| broken-images | Image Handling Lab | Date & Files | **Automated** (2C.4) | TC-IMG | 9 TCs (11 tests): the four intentional bug switches on/off, fallbacks and alt texts, 1400 ms slow image on the paused fake clock; statuses read after Retry (hydration race). Observation OBS-08 (draft) |
-| file-upload | File Upload | Date & Files | **Automated** (2C.2B) | TC-UPL | 8 TCs (13 tests): synthetic in-memory PNG/JPEG/TXT/PDF, exact 1 MiB boundary, decoded preview size; client-only (no request with a write method or body). Observation OBS-03 (draft) |
-| file-download | File Download | Date & Files | **Automated** (2C.2C) | TC-DWN | 7 TCs (9 tests): TXT/CSV/PDF content checks in memory, Blob MIME/size via a test-side object-URL recorder, revoke after 500 ms; CSV address never stored or printed. Observation OBS-04 (draft) |
-| pdf-download | PDF Download | Date & Files | **Automated** (2C.6) | TC-PDF | 4 TCs: exact content, Blob MIME/size, revoke, blob: URL only (File Download helpers reused) |
-| generate-text-file | Generate Text File | Date & Files | **Automated** (2C.6) | TC-TXT | 5 TCs: exact content incl. multi-line and UTF-8 byte size, Blob MIME, revoke. Observation OBS-10 (draft) |
-| drag-drop | Drag & Drop | Mouse | **Automated** (2C.1) | TC-DND | 6 TCs: HTML5 drag between columns, order, no-op drop |
-| tables | Tables | Tables | **Automated** (2C.4) | TC-TBS | 3 TCs: route-level only; same `DynamicTableWidget` as dynamic-table, whose behaviour TC-DTB covers (`DynamicTablePage` with the Tables route) |
-| dynamic-table | Dynamic Table | Tables | **Automated** (2C.1) | TC-DTB | 9 TCs: search, filter, sort, paging, edit/cancel/delete (client state only) |
-| alerts | Alerts | Overlays | **Automated** (2C.3) | TC-ALR | 3 TCs: one native confirm, accept/dismiss/repeat |
-| notifications | Notifications | Overlays | **Automated** (2C.1) | TC-NTF | 7 TCs (15 tests): auto-dismiss on fake clock, Close on real clock (known clock limitation, TC-NTF.md) |
-| toasts | Toast Messages | Overlays | **Automated** (2C.3) | TC-TST | 6 TCs (7 tests): success auto-dismiss at 5000 ms on the paused fake clock, error stays, Close on the real clock (as TC-NTF). Observation OBS-07 (draft) |
-| loader | Loader / Spinner | Async | **Automated** (2C.3) | TC-LDR | 6 TCs: 1600 ms boundary on the paused fake clock, status role, error and recovery. Observation OBS-07 (draft) |
-| infinite-scroll | Infinite Scroll | Async | **Automated** (2C.3) | TC-INF | 6 TCs: scroll position set via `scrollTop` and the scroll event awaited, 24 px threshold, 350 ms per page, 60 items and end, no double load |
-| lazy-load | Lazy Loaded Elements | Async | **Automated** (2C.3) | TC-LZY | 3 TCs: click-triggered (not intersection-based), 1200 ms boundary on the paused fake clock. Observation OBS-07 (draft) |
-| new-tab | New Tab / Window | Navigation | **Automated** (2C.4) | TC-NWT | 4 TCs: popup tab (same context, so the guard applies), `noreferrer` (no opener, empty referrer), back link. Observation OBS-08 (draft) |
-| iframes | Iframes | Embed | **Automated** (2C.2D) | TC-IFR | 8 TCs: frame locators, frame boundary both ways, parent counter via postMessage (test-side message recorder), inline `srcdoc` frames with 0 frame requests. Observation OBS-05 (draft) |
-| shadow-dom | Shadow DOM | Embed | **Automated** (2C.4) | TC-SHD | 4 TCs: piercing locators, click and keyboard, one open root, nothing in the light DOM |
-| otp-login | OTP Login | Forms | **Automated** (2C.6) | TC-OTP | 10 TCs (11 tests): fixed demo code, no write request (network checked), paste distribution, resend; `OtpInput` component reused. Observation OBS-10 (draft) |
-| form-register | Register Form | Form Lab | **Automated** (2C.2A) | TC-FRM | 12 TCs (15 tests): `LabForm` component (shared `FormLabWidget` contract), fake + paused clock for the 360 ms validation; client-only (no network/storage in `form-lab.tsx`) |
-| form-login, form-contact, form-address, form-payment, form-checkout, form-profile, form-multi-step, form-validation-errors (8) | Form Lab | Form Lab | **Automated** (2C.5) | TC-LGN, TC-CNT, TC-ADR, TC-PAY, TC-CKO, TC-PRF, TC-MSF, TC-VER | 43 TCs (71 tests): one `LabFormPage` for the six configured forms (+ `LabForm` component), separate page objects for the wizard and the validation-errors lab; fake + paused clock. Not automated: payment test-card flows (no card numbers on production) and the locked-account / used-email triggers (non-reserved addresses, privacy gate). Observation OBS-09 (draft) |
+| keyboard-keys | Keyboard Keys | Forms | **Automated** (2C.1) | TC-KEY | 11 TCs (15 tests): characters, special keys, key states, shortcuts, focus, reset |
+| slider | Slider Interaction Lab | Selection | **Automated** (2C.1) | TC-SLD | 4 TCs: keyboard, mouse drag, two planted bugs. Layout observation OBS-02 (draft) |
+| date-picker | Date Picker | Date & Files | **Automated** (2C.4) | TC-DTP | 2 TCs: pick a day, no day; today fixed with `setFixedTime`. OBS-06 (draft) also applies |
+| date-range | Date Range Picker | Date & Files | **Automated** (2C.2E) | TC-DTR | 3 TCs: pick a range, days in the wrong order, no days; today fixed with `setFixedTime`. Observation OBS-06 (draft) |
+| broken-images | Image Handling Lab | Date & Files | **Automated** (2C.4) | TC-IMG | 6 TCs: good picture, broken pictures, the four planted bugs on and off; status read after Retry (hydration race). Observation OBS-08 (draft) |
+| file-upload | File Upload | Date & Files | **Automated** (2C.2B) | TC-UPL | 3 TCs: PNG, wrong type, one byte over 1 MB; files built in memory. Observation OBS-03 (draft) |
+| file-download | File Download | Date & Files | **Automated** (2C.2C) | TC-DWN | 3 TCs: TXT, CSV, PDF; the email in the CSV is never stored or printed. Observation OBS-04 (draft) |
+| pdf-download | PDF Download | Date & Files | **Automated** (2C.6) | TC-PDF | 1 TC: name and exact content |
+| generate-text-file | Generate Text File | Date & Files | **Automated** (2C.6) | TC-TXT | 1 TC: own text. Observation OBS-10 (draft) |
+| drag-drop | Drag & Drop | Mouse | **Automated** (2C.1) | TC-DND | 2 TCs: HTML5 drag to another column, drop outside the columns |
+| tables | Tables | Tables | **Automated** (2C.4) | TC-TBS | 2 TCs: search and filter; same `DynamicTableWidget` as dynamic-table |
+| dynamic-table | Dynamic Table | Tables | **Automated** (2C.1) | TC-DTB | 4 TCs: edit, cancel, sort, delete (client state only) |
+| alerts | Alerts | Overlays | **Automated** (2C.3) | TC-ALR | 2 TCs: accept, cancel |
+| notifications | Notifications | Overlays | **Automated** (2C.1) | TC-NTF | 3 TCs (5 tests): every message, time on the paused fake clock, error stays |
+| toasts | Toast Messages | Overlays | **Automated** (2C.3) | TC-TST | 3 TCs: every message, error stays, Close. Observation OBS-07 (draft) |
+| loader | Loader / Spinner | Async | **Automated** (2C.3) | TC-LDR | 2 TCs: loading on the paused fake clock, error. Observation OBS-07 (draft) |
+| infinite-scroll | Infinite Scroll | Async | **Automated** (2C.3) | TC-INF | 3 TCs: next 12 items, no double load, end after 60 items |
+| lazy-load | Lazy Loaded Elements | Async | **Automated** (2C.3) | TC-LZY | 1 TC: click-triggered (not intersection-based), 1200 ms delay on the paused fake clock. Observation OBS-07 (draft) |
+| new-tab | New Tab / Window | Navigation | **Automated** (2C.4) | TC-NWT | 2 TCs: open the new tab, go back. Observation OBS-08 (draft) |
+| iframes | Iframes | Embed | **Automated** (2C.2D) | TC-IFR | 2 TCs: message from the frame to the page, Enter does not send. Observation OBS-05 (draft) |
+| shadow-dom | Shadow DOM | Embed | **Automated** (2C.4) | TC-SHD | 1 TC: click inside an open shadow root |
+| otp-login | OTP Login | Forms | **Automated** (2C.6) | TC-OTP | 3 TCs: correct code, wrong code, pasted code; `OtpInput` component. Observation OBS-10 (draft) |
+| form-register | Register Form | Form Lab | **Automated** (2C.2A) | TC-FRM | 3 TCs: `LabForm` component (shared `FormLabWidget` contract), fake + paused clock for the 360 ms validation; client-only (no network/storage in `form-lab.tsx`) |
+| form-login, form-contact, form-address, form-payment, form-checkout, form-profile, form-multi-step, form-validation-errors (8) | Form Lab | Form Lab | **Automated** (2C.5) | TC-LGN, TC-CNT, TC-ADR, TC-PAY, TC-CKO, TC-PRF, TC-MSF, TC-VER | 18 TCs (28 tests): one `LabFormPage` for the six configured forms (+ `LabForm` component), separate page objects for the wizard and the validation-errors lab; fake + paused clock. Not automated: declined and authentication test cards and the locked-account / used-email triggers (non-reserved addresses, privacy gate). Observation OBS-09 (draft) |
 
 ## Other areas (outside `/ui-elements/`)
 

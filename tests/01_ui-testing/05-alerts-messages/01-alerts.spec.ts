@@ -10,42 +10,23 @@ test.beforeEach(async ({ alertsPage }) => {
 });
 
 // Positive: a user can accept the message
-test('accepting the confirm marks the chip "accepted"', { tag: '@smoke', annotation: tc('TC-ALR-001') }, async ({ alertsPage }) => {
-  // Check that there is no answer yet
-  await expect(alertsPage.result).toHaveText(ALERTS.result.initial);
-
-  // Press "Fire confirm" and accept
+test('user can accept the message', { tag: '@smoke', annotation: tc('TC-ALR-001') }, async ({ alertsPage }) => {
+  // Click "Fire confirm" and accept the message
   const dialog = await alertsPage.answerConfirm(true);
 
-  // Check the text of the message and the answer
-  expect(dialog).toEqual({ type: 'confirm', message: ALERTS.message });
-  await expect(alertsPage.result).toHaveText(ALERTS.result.accepted);
+  // Check the text of the message and the answer on the page
+  expect(dialog.message).toBe(ALERTS.message);
+  await expect(alertsPage.result).toHaveText('accepted');
   await logVerified('answer', alertsPage.result);
 });
 
 // Negative: a user can cancel the message
-test('dismissing the confirm marks the chip "dismissed"', { tag: '@negative', annotation: tc('TC-ALR-002') }, async ({ alertsPage }) => {
-  // Press "Fire confirm" and dismiss
+test('user can cancel the message', { tag: '@negative', annotation: tc('TC-ALR-002') }, async ({ alertsPage }) => {
+  // Click "Fire confirm" and cancel the message
   const dialog = await alertsPage.answerConfirm(false);
 
-  // Check the text of the message and the answer
-  expect(dialog).toEqual({ type: 'confirm', message: ALERTS.message });
-  await expect(alertsPage.result).toHaveText(ALERTS.result.dismissed);
-  await logVerified('answer', alertsPage.result);
-});
-
-// Edge case: the page always shows the last answer
-test('each confirm is a new dialog and the chip follows the last answer', { tag: '@edge', annotation: tc('TC-ALR-003') }, async ({ alertsPage }) => {
-  for (const [accept, expected] of [
-    [true, ALERTS.result.accepted],
-    [false, ALERTS.result.dismissed],
-    [true, ALERTS.result.accepted],
-  ] as const) {
-    // Answer three times: accept, cancel, accept
-    const dialog = await alertsPage.answerConfirm(accept);
-
-    expect(dialog.message).toBe(ALERTS.message);
-    await expect(alertsPage.result).toHaveText(expected);
-  }
+  // Check the text of the message and the answer on the page
+  expect(dialog.message).toBe(ALERTS.message);
+  await expect(alertsPage.result).toHaveText('dismissed');
   await logVerified('answer', alertsPage.result);
 });

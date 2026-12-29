@@ -18,7 +18,6 @@ export class MultiStepFormPage {
   readonly address: Locator;
   readonly city: Locator;
   readonly language: Locator;
-  readonly newsletter: Locator;
   /** Review step summary "<first name> · <email> · <address>, <city>". */
   readonly reviewSummary: Locator;
 
@@ -38,7 +37,6 @@ export class MultiStepFormPage {
     this.address = id('address');
     this.city = id('city');
     this.language = id('language');
-    this.newsletter = id('newsletter');
     this.reviewSummary = this.root.getByText(/^.* · .* · .*, .*$/);
   }
 

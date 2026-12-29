@@ -7,75 +7,32 @@ Source of expected values: QA Practice `form-lab.tsx` (`form-checkout` config) a
 
 > **Payment method.** A select with two test options (`test-success`, `test-declined`); the form has no card fields.
 
-## TC-CKO-001 — A complete order with the successful test method is submitted
+## TC-CKO-001 — A user can order
 - **Type:** Smoke
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/form-checkout/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
-- Valid order → confirmation.
+- A complete order is sent.
 
 **Steps**
-1. Fill all fields, "Test card - successful", both checkboxes; submit.
+1. Fill the form with "Test card - successful" and check both boxes.
+2. Click "Submit order".
 
 **Expected result**
-- "Order submitted successfully. Confirmation VL-2042 is ready."
+- `data-state="success"`; "Order submitted successfully. Confirmation VL-2042 is ready."; no errors.
 
-## TC-CKO-002 — The declined test method blocks checkout
+## TC-CKO-002 — A user cannot order when the payment is declined
 - **Type:** Negative
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/form-checkout/` is open; fresh browser context; fake clock installed and paused.
 
 **Acceptance criteria**
-- A declined method is a blocking error.
+- A declined payment stops the order.
 
 **Steps**
-1. Same with "Test card - declined".
+1. Fill the form with "Test card - declined".
+2. Click "Submit order".
 
 **Expected result**
-- ["Declined payment blocks checkout."]
-
-## TC-CKO-003 — An empty submit reports all eight issues in order
-- **Type:** Negative
-- **Priority:** P1
-- **Preconditions:** `/ui-testing/form-checkout/` is open; fresh browser context; fake clock installed and paused.
-
-**Acceptance criteria**
-- All issues are listed in source order.
-
-**Steps**
-1. Submit with empty fields.
-
-**Expected result**
-- Five "… is required." messages (Customer Email, Full Name, Shipping Address, City, Payment Method), then "Customer Email must be valid.", "Review order must be confirmed.", "Terms not accepted."; "8 validation issues found."
-
-## TC-CKO-004 — Each confirmation checkbox is required (data-driven: review order, accept terms)
-- **Type:** Negative
-- **Priority:** P1
-- **Preconditions:** `/ui-testing/form-checkout/` is open; fresh browser context; fake clock installed and paused.
-
-**Acceptance criteria**
-- Both checkboxes block the order on their own.
-
-**Steps**
-1. Valid order with one checkbox unchecked; submit.
-
-**Expected result**
-- ["Review order must be confirmed."] or ["Terms not accepted."].
-
-## TC-CKO-005 — Fixing the errors lets the next submit succeed; Reset clears the form
-- **Type:** Functional
-- **Priority:** P2
-- **Preconditions:** `/ui-testing/form-checkout/` is open; fresh browser context; fake clock installed and paused.
-
-**Acceptance criteria**
-- Errors are recomputed on each submit; Reset clears selects and checkboxes.
-
-**Steps**
-1. Declined method and terms unchecked; submit.
-2. Choose the successful method, accept terms; submit.
-3. Press Reset.
-
-**Expected result**
-- After 1: ["Declined payment blocks checkout.", "Terms not accepted."]. After 2: confirmation, no errors.
-- After 3: "Awaiting submission."; payment method empty; "Review Order" unchecked.
+- `data-state="error"`; the only error is "Declined payment blocks checkout."

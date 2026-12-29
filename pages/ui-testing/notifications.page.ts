@@ -28,28 +28,14 @@ export class NotificationsPage {
     return this.region.getByTestId(`toast-${kind}-message`);
   }
 
-  closeButton(kind: NotificationKind): Locator {
-    return this.region.getByRole('button', { name: `Close ${kind} notification`, exact: true });
-  }
-
-  /** Install Playwright's clock first so auto-dismiss timers are controlled by the test. */
-  /** With freezeTimers the fake clock is installed and paused: only advance() moves time. */
-  async goto(options: { freezeTimers?: boolean } = {}): Promise<void> {
-    if (options.freezeTimers) await this.page.clock.install();
+  /** The clock is stopped: only advance() moves the time. */
+  async goto(): Promise<void> {
+    await this.page.clock.install();
     await openModule(this.page, { path: NotificationsPage.path, heading: this.heading, ready: this.trigger('success') });
-    if (options.freezeTimers) await pauseClock(this.page);
+    await pauseClock(this.page);
   }
 
   async advance(ms: number): Promise<void> {
     await this.page.clock.runFor(ms);
-  }
-
-  /**
-   * Lets time flow again. A dismissed toast stays in the DOM until its exit animation ends, and
-   * that animation does not finish on the paused clock (measured: removal took 1.8–3.4 real s
-   * after resume in Chromium, Firefox and WebKit).
-   */
-  async resumeRealTime(): Promise<void> {
-    await this.page.clock.resume();
   }
 }

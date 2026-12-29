@@ -12,8 +12,6 @@ export const PROFILE = def('form-profile', 'Profile Update Form', 'Update profil
 
 export const VALID_PROFILE = { displayName: 'Test Runner', email: 'qa.profile@example.test', phone: '0301234567', language: 'de', timezone: 'Europe/Berlin' } as const;
 export const PROFILE_MESSAGES = {
-  success: (file?: string) => `Profile updated${file ? ` with ${file}` : ''}.`,
-  invalidEmail: 'Email must be valid.',
-  invalidPhone: 'Invalid phone.',
+  success: 'Profile updated.',
   fileType: 'Upload invalid file type.',
 } as const;

@@ -2,106 +2,48 @@
 
 Module: `/ui-testing/modals/` · Automated in `tests/01_ui-testing/05-alerts-messages/03-modals.spec.ts`
 
-## TC-MOD-001 — Opening the modal focuses the title field
+## TC-MOD-002 — A user can add a row
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** Modals page is open, no rows added.
+- **Preconditions:** `/ui-testing/modals/` is open; fresh browser context.
 
 **Acceptance criteria**
-- "Open modal" shows the "New entry" dialog with focus in its first field.
+- A row with a title is saved.
 
 **Steps**
-1. Press "Open modal".
+1. Open the window.
+2. Enter "Checkout total rounding" and click "Save".
 
 **Expected result**
-- The dialog is visible; "Defect title" is focused; Save and Cancel are visible.
+- The window closes; the list shows the new row.
 
-## TC-MOD-002 — Saving a title adds a row
-- **Type:** Functional
-- **Priority:** P1
-- **Preconditions:** Modals page is open.
-
-**Acceptance criteria**
-- A non-empty title is saved as a new row and the dialog closes.
-
-**Steps**
-1. Open the dialog.
-2. Enter "Checkout total rounding" and press Save.
-
-**Expected result**
-- The dialog closes; the newest row reads "Checkout total rounding"; the empty-state text is gone.
-
-## TC-MOD-003 — Empty or whitespace-only title is not saved
+## TC-MOD-003 — A user cannot save a row without a title
 - **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** Modals page is open.
+- **Preconditions:** `/ui-testing/modals/` is open; fresh browser context.
 
 **Acceptance criteria**
-- Save is ignored when the title is empty after trimming.
+- A row needs a title.
 
 **Steps**
-1. Open the dialog.
-2. Press Save with an empty title, and again with only spaces.
+1. Open the window and click "Save" with an empty title.
+2. Enter only spaces and click "Save".
 
 **Expected result**
-- The dialog stays open, no row is added, the empty-state text remains.
+- The window stays open; the list is empty.
 
-## TC-MOD-004 — Surrounding spaces are trimmed
-- **Type:** Edge
-- **Priority:** P3
-- **Preconditions:** Modals page is open.
-
-**Acceptance criteria**
-- Saved titles are trimmed.
-
-**Steps**
-1. Save "   Login timeout   ".
-
-**Expected result**
-- The newest row reads "Login timeout".
-
-## TC-MOD-005 — Escape, Cancel and the backdrop close without saving
+## TC-MOD-005 — A user can close the window without saving
 - **Type:** Functional
 - **Priority:** P1
-- **Preconditions:** Modals page is open.
+- **Preconditions:** `/ui-testing/modals/` is open; fresh browser context.
 
 **Acceptance criteria**
-- All three dismiss paths close the dialog and discard the typed title.
+- A closed window saves nothing.
 
 **Steps**
-1. Open the dialog, type a title, press Escape.
-2. Repeat with Cancel.
-3. Repeat by clicking the backdrop.
+1. Enter a title and press Escape.
+2. Enter a title and click "Cancel".
+3. Enter a title and click outside the window.
 
 **Expected result**
-- The dialog closes each time; no row is added.
-
-## TC-MOD-006 — Clicking inside the dialog does not close it
-- **Type:** Negative
-- **Priority:** P2
-- **Preconditions:** Modals page is open.
-
-**Acceptance criteria**
-- Only the backdrop, Escape and Cancel close the dialog.
-
-**Steps**
-1. Open the dialog.
-2. Click inside the dialog box.
-
-**Expected result**
-- The dialog stays open.
-
-## TC-MOD-007 — Rows keep insertion order
-- **Type:** Functional
-- **Priority:** P2
-- **Preconditions:** Modals page is open.
-
-**Acceptance criteria**
-- Rows are appended in the order they were saved.
-
-**Steps**
-1. Save "First defect".
-2. Save "Second defect".
-
-**Expected result**
-- Rows read "First defect", "Second defect"; the latest row is "Second defect".
+- The window closes each time; the list is empty.

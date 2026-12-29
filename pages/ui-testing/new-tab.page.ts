@@ -4,7 +4,6 @@ import { moduleHeading, openModule } from '../../utils/module';
 /** /ui-testing/new-tab/ — a target="_blank" link to a destination page. */
 export class NewTabPage {
   static readonly path = '/ui-testing/new-tab/';
-  static readonly destinationPath = '/ui-testing/new-tab/destination/';
   readonly heading: Locator;
   readonly link: Locator;
 
