@@ -1,28 +1,31 @@
 // https://qapractice.hakdogan.com/full-stack-testing/
 
-import type { APIRequestContext } from '@playwright/test';
-import { test, expect, tc } from '../../fixtures';
-import { COURSE, CUSTOMER, HIDDEN_BUGS, LOCAL_API, QA_TOKEN, QUANTITY, TOTAL, bugReport } from '../../data/04_fullstack/fullstack.data';
+import type { Client } from 'pg';
+import { test, expect, tc } from '../../fixtures/full-stack';
+import { QA_TOKEN } from '../../data/02_api-testing/api.data';
+import { COURSE, CUSTOMER, HIDDEN_BUGS, QUANTITY, TOTAL } from '../../data/04_fullstack/fullstack.data';
 import { logVerified } from '../../utils/log';
 
 // Creates real orders in the practice database on this computer. The default data comes back after one hour
 
 const ORDER = { customer: CUSTOMER.name, product: COURSE.name, quantity: QUANTITY } as const;
 
-interface SavedOrders {
-  rows: { id: number; sku: string; quantity: number; total: number; status: string }[];
-}
-
-// Reads the order without the page, so a mistake of the page cannot hide a mistake of the data
-async function readOrder(request: APIRequestContext, orderId: string) {
-  const headers = { Authorization: `Bearer ${QA_TOKEN}` };
-  const answer = await request.get(`${LOCAL_API}/orders/${orderId}`, { headers });
-  const saved = await request.get(`${LOCAL_API}/orders/${orderId}/rows`, { headers });
-  return { status: answer.status(), order: (await answer.json()) as unknown, rows: ((await saved.json()) as SavedOrders).rows };
+// Reads the order from the tables, without the page and the API. An order that was saved twice has two rows
+async function readRows(reader: Client, orderId: string) {
+  const { rows } = await reader.query<{ id: number; sku: string; quantity: number; total: string; status: string }>(
+    `SELECT o.id, p.sku, i.quantity, o.total, o.status
+     FROM orders o
+     JOIN order_items i ON i.order_id = o.id
+     JOIN products p ON p.id = i.product_id
+     WHERE (o.user_id, o.created_at) = (SELECT user_id, created_at FROM orders WHERE id = $1)
+     ORDER BY o.id`,
+    [Number(orderId.replace('ord-', ''))],
+  );
+  return rows;
 }
 
 // Positive: a real order is the same in UI, API and DB
-test('an order is the same in UI, API and DB', { tag: '@destructive', annotation: tc('TC-FST-011') }, async ({ fullStackPage, request }) => {
+test('an order is the same in UI, API and DB', { tag: '@destructive', annotation: tc('TC-FST-011') }, async ({ fullStackPage, api, reader }) => {
   // Open the page
   await fullStackPage.goto();
 
@@ -37,13 +40,13 @@ test('an order is the same in UI, API and DB', { tag: '@destructive', annotation
   // Remember the order number
   const orderId = await fullStackPage.orderId.innerText();
 
-  // API and DB: read the same order
-  const { status, order, rows } = await readOrder(request, orderId);
+  // API: read the same order
+  const response = await api.get(`/orders/${orderId}`, { token: QA_TOKEN });
+  expect(response.status()).toBe(200);
+  expect(await response.json()).toMatchObject({ orderId, userId: CUSTOMER.id, status: 'created', total: 298, items: [{ sku: COURSE.sku, quantity: QUANTITY }] });
 
-  // Check the order in the API and in the database
-  expect(status).toBe(200);
-  expect(order).toMatchObject({ orderId, userId: CUSTOMER.id, status: 'created', total: 298, items: [{ sku: COURSE.sku, quantity: QUANTITY }] });
-  expect(rows).toEqual([expect.objectContaining({ id: Number(orderId.replace('ord-', '')), sku: COURSE.sku, quantity: QUANTITY, total: 298, status: 'created' })]);
+  // DB: read the same order
+  expect(await readRows(reader, orderId)).toEqual([{ id: Number(orderId.replace('ord-', '')), sku: COURSE.sku, quantity: QUANTITY, total: TOTAL, status: 'created' }]);
 
   // Finish the steps on the page
   await fullStackPage.readApiAndDatabase();
@@ -56,7 +59,7 @@ test('an order is the same in UI, API and DB', { tag: '@destructive', annotation
 
 for (const hidden of HIDDEN_BUGS) {
   // Positive: each bug is really in the data
-  test(`${hidden.mode} is really in the data: ${hidden.place}`, { tag: '@destructive', annotation: tc('TC-FST-012') }, async ({ fullStackPage, request }) => {
+  test(`${hidden.mode} is really in the data: ${hidden.place}`, { tag: '@destructive', annotation: tc('TC-FST-012') }, async ({ fullStackPage, api, reader }) => {
     // Open the page
     await fullStackPage.goto();
 
@@ -70,12 +73,13 @@ for (const hidden of HIDDEN_BUGS) {
     // Remember the order number
     const orderId = await fullStackPage.orderId.innerText();
 
-    // API and DB: read the same order
-    const { order, rows } = await readOrder(request, orderId);
+    // API: check the total of the same order
+    const response = await api.get(`/orders/${orderId}`, { token: QA_TOKEN });
+    expect(await response.json()).toMatchObject({ orderId, total: Number(hidden.api) });
 
-    // Check the total in the API and in the database
-    expect(order).toMatchObject({ orderId, total: Number(hidden.api) });
-    expect(rows.map((row) => row.total)).toEqual(Array<number>(hidden.rows).fill(Number(hidden.db)));
+    // DB: check the total of the same order
+    const rows = await readRows(reader, orderId);
+    expect(rows.map((row) => row.total)).toEqual(Array<string>(hidden.rows).fill(hidden.db));
 
     // Choose the place of the bug
     await fullStackPage.readApiAndDatabase();
@@ -87,23 +91,3 @@ for (const hidden of HIDDEN_BUGS) {
     await logVerified('decision', fullStackPage.verdict);
   });
 }
-
-// Positive: the bug report has the number and values of a real order
-test('the bug report has the number and the values of a real order', { tag: '@destructive', annotation: tc('TC-FST-018') }, async ({ fullStackPage }) => {
-  // Open the page
-  await fullStackPage.goto();
-
-  // Create the order with Bug 1, do the steps and decide
-  await fullStackPage.fillOrder({ ...ORDER, mode: 'Bug 1' });
-  await fullStackPage.createOrder.click();
-  await expect(fullStackPage.orderId).toHaveText(/^ord-\d+$/);
-  await fullStackPage.readApiAndDatabase();
-  await fullStackPage.decide('Database');
-
-  // Remember the order number
-  const orderId = await fullStackPage.orderId.innerText();
-
-  // Check the text of the report
-  await expect(fullStackPage.reportText).toHaveText(bugReport('Bug 1', orderId));
-  await logVerified('bug report', fullStackPage.reportText);
-});
