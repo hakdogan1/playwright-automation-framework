@@ -3,7 +3,7 @@
 Module: `/ui-testing/tables/` · Automated in `tests/01_ui-testing/04-tables-loading/02-tables.spec.ts`
 Source of expected values: QA Practice `TablesWidget` (`data.tsx`) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `data/01_ui-testing/04-tables-loading/dynamic-table.data.ts`.
 
-> **Same component as Dynamic Table.** `TablesWidget` returns `<DynamicTableWidget />`. The widget's behaviour is covered in depth by TC-DTB-001…009 on `/ui-testing/dynamic-table/`; it is not re-automated here. These cases only prove that this route renders and wires the widget (`DynamicTablePage` with the Tables route).
+> **Same component as Dynamic Table.** `TablesWidget` returns `<DynamicTableWidget />`. The widget's behaviour is covered in depth by TC-DTB-001…009 on `/ui-testing/dynamic-table/`; it is not re-automated here. These cases only prove that this route renders and wires the widget (`TablesPage`).
 
 ## TC-TBS-001 — The Tables route renders the dynamic users table
 - **Type:** Smoke

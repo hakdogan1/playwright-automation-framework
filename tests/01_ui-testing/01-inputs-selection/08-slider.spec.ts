@@ -1,7 +1,7 @@
 // https://qapractice.hakdogan.com/ui-testing/slider/
 
 import { test, expect, tc } from '../../../fixtures';
-import { SLIDER_BUGS, SliderPage } from '../../../pages/01_ui-testing/01-inputs-selection/slider.page';
+import { SLIDER_BUGS, SliderPage } from '../../../pages/ui-testing/slider.page';
 import { logVerified } from '../../../utils/log';
 
 const ALL_BUGS_OFF = { dragStale: false, clickOffset: false, keyboardBlocked: false, displayOffByOne: false };

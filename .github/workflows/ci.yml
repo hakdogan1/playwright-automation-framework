@@ -1,6 +1,7 @@
 name: CI
 
-# Prepared but not yet verified on GitHub Actions (billing currently blocks runs).
+# Pull requests and main run the @smoke tests against the live site. To run all tests, start this
+# workflow by hand: Actions → CI → Run workflow.
 # Everything here also runs locally: npm run check && npm run test:qa-practice
 #
 # Trust boundary (docs/ai-workflow.md, "Baseline approval"):
@@ -161,7 +162,8 @@ jobs:
     # quality runs with always(), so a skipped baseline job would otherwise skip this job too.
     if: always() && needs.quality.result == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # One test at a time on the live site (playwright.config.ts), so the run of all tests takes long.
+    timeout-minutes: 60
     # Only one run at a time tests the live site: two runs together make the shared hosting answer 503.
     # The other runs wait for their turn (queue: max), they are not cancelled.
     concurrency:
@@ -181,7 +183,12 @@ jobs:
       # exactly that run (format checked by the export: YYYYMMDDTHHMMSSZ-<6 hex>).
       - name: Fix the evidence run ID
         run: echo "PQF_RUN_ID=$(date -u +%Y%m%dT%H%M%SZ)-$(openssl rand -hex 3)" >> "$GITHUB_ENV"
-      - run: npx playwright test --project=qa-practice-chromium --project=qa-practice-mobile
+      - name: Smoke tests
+        if: github.event_name != 'workflow_dispatch'
+        run: npx playwright test --project=qa-practice-chromium --project=qa-practice-mobile --grep @smoke
+      - name: All tests (started by hand)
+        if: github.event_name == 'workflow_dispatch'
+        run: npx playwright test --project=qa-practice-chromium --project=qa-practice-mobile
       # Raw evidence (traces, screenshots, videos, error context, HTML report) never leaves the runner.
       # Only a complete export of this run that passed the rescan is published; there is no fallback.
       - name: Sanitized evidence export (metadata only)

@@ -2,7 +2,7 @@
 
 import { test, expect, tc } from '../../../fixtures';
 import { EXIT_ANIMATION_MS, NOTIFICATIONS } from '../../../data/01_ui-testing/05-alerts-messages/notifications.data';
-import type { NotificationKind } from '../../../pages/01_ui-testing/05-alerts-messages/notifications.page';
+import type { NotificationKind } from '../../../pages/ui-testing/notifications.page';
 import { logVerified } from '../../../utils/log';
 
 // The tests about time stop the clock. The tests about Close use the real clock, because the closing animation needs it (see TC-NTF.md)

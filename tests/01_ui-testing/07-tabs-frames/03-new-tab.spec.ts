@@ -2,7 +2,7 @@
 
 import { test, expect, tc } from '../../../fixtures';
 import { NEW_TAB } from '../../../data/01_ui-testing/07-tabs-frames/new-tab.data';
-import { NewTabPage } from '../../../pages/01_ui-testing/07-tabs-frames/new-tab.page';
+import { NewTabPage } from '../../../pages/ui-testing/new-tab.page';
 import { logVerified } from '../../../utils/log';
 
 // Open the New Tab page before each test
