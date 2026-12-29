@@ -49,7 +49,7 @@ The same checks run in CI: [GitHub Actions](.github/workflows/ci.yml) or Jenkins
 On GitHub, pull requests and `main` run the `@smoke` tests against the live site, one at a time. To run all tests there, start the workflow by hand: Actions → CI → Run workflow.
 Jenkins also keeps the Playwright and Allure reports of each build (`REPORTS`, on by default). They hold raw evidence, so use it only on a private Jenkins. The Allure trend compares builds of the same suite and keeps the last 20.
 Without `TEST_ENV`, tests run with the strictest (production) policy.
-Every run writes its evidence to `evidence/runs/<runId>/` (git-ignored). Evidence is preserved by default; see the retention policy.
+Every run writes its evidence to `evidence/runs/<runId>/` (git-ignored). Tests never delete evidence; `npm run evidence:prune` removes old runs, see the retention policy.
 
 | Variable | Values | Default |
 |---|---|---|

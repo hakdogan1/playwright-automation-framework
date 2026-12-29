@@ -11,7 +11,7 @@ import { applyRetention, decide, runClassFromEnv, scanRuns, verifyRuns, type Ret
  */
 const DAY = 24 * 3600 * 1000;
 const NOW = Date.parse('2026-11-22T12:00:00Z');
-const POLICY: RetentionPolicy = { keepRoutinePassingRuns: 1, keepRoutinePassingDays: 7 };
+const POLICY: RetentionPolicy = { keepNewestRuns: 1, keepPassedDays: 7, keepFailedDays: 30 };
 
 let base = '';
 let root = '';
@@ -44,9 +44,16 @@ test.afterEach(() => rmSync(base, { recursive: true, force: true }));
 const decisionFor = (runId: string) => decide(scanRuns(root), POLICY, 'current', NOW).find((d) => d.runId === runId);
 
 test.describe('retention decisions (isolated temp folder)', () => {
-  test('1. a failed run is kept', () => {
-    run(id(1), { status: 'failed', ageDays: 400 });
-    expect(decisionFor(id(1))).toMatchObject({ action: 'keep', reason: expect.stringContaining('failing evidence') });
+  test('1. a failed run is kept for 30 days, a passed run for 7 days', () => {
+    run(id(1), { status: 'failed', ageDays: 29 });
+    run(id(2), { status: 'failed', ageDays: 31 });
+    run(id(3), { ageDays: 6 });
+    run(id(4), { ageDays: 8 });
+    run(id(5), { ageDays: 1 }); // the newest run, always kept
+    expect(decisionFor(id(1))?.action).toBe('keep');
+    expect(decisionFor(id(2))).toMatchObject({ action: 'delete', reason: 'failed run older than 30 days' });
+    expect(decisionFor(id(3))?.action).toBe('keep');
+    expect(decisionFor(id(4))).toMatchObject({ action: 'delete', reason: 'passed run older than 7 days' });
   });
 
   test('2. a KEEP-pinned run is kept', () => {
@@ -55,7 +62,7 @@ test.describe('retention decisions (isolated temp folder)', () => {
     expect(decisionFor(id(1))).toMatchObject({ action: 'keep', reason: 'KEEP file' });
   });
 
-  for (const cls of ['milestone', 'release', 'security', 'unclassified', 'something-else']) {
+  for (const cls of ['milestone', 'release', 'security']) {
     test(`3. a "${cls}" run is kept`, () => {
       run(id(1), { cls, ageDays: 400 });
       run(id(2), { ageDays: 1 });
@@ -63,9 +70,24 @@ test.describe('retention decisions (isolated temp folder)', () => {
     });
   }
 
-  test('4. a missing manifest is never deleted', () => {
-    run(id(1), { manifest: 'missing' });
-    expect(decisionFor(id(1))).toMatchObject({ action: 'keep', reason: expect.stringContaining('manifest missing') });
+  for (const cls of ['routine', 'unclassified', 'something-else']) {
+    test(`3. an old "${cls}" run is an everyday run and is deletable`, () => {
+      run(id(1), { cls, ageDays: 400 });
+      run(id(2), { ageDays: 1 });
+      expect(decisionFor(id(1))?.action).toBe('delete');
+    });
+  }
+
+  test('4. an unfinished run (no manifest) is kept for 7 days after its start', () => {
+    const young = '20261120T000000Z-aaaaaa';
+    const old = '20261110T000000Z-bbbbbb';
+    const pinned = '20261110T000000Z-cccccc';
+    run(young, { manifest: 'missing' });
+    run(old, { manifest: 'missing' });
+    run(pinned, { manifest: 'missing', keep: true });
+    expect(decisionFor(young)?.action).toBe('keep');
+    expect(decisionFor(old)).toMatchObject({ action: 'delete', reason: 'unfinished run older than 7 days' });
+    expect(decisionFor(pinned)).toMatchObject({ action: 'keep', reason: 'KEEP file' });
   });
 
   test('5. a corrupt or inconsistent manifest is never deleted', () => {
@@ -86,14 +108,14 @@ test.describe('retention decisions (isolated temp folder)', () => {
     expect(existsSync(old)).toBe(true);
   });
 
-  test('7. an old, unpinned, passing routine run beyond the newest N is deleted with --apply', () => {
+  test('7. an old, unpinned, passed run beyond the newest N is deleted with --apply', () => {
     const newest = run(id(3), { ageDays: 1 });
     const young = run(id(2), { ageDays: 3 });
     const old = run(id(1), { ageDays: 30 });
     const result = applyRetention({ root, policy: POLICY, dryRun: false, now: NOW });
     expect(result.deleted).toEqual([id(1)]);
     expect(existsSync(old)).toBe(false);
-    expect(existsSync(newest)).toBe(true); // newest routine run
+    expect(existsSync(newest)).toBe(true); // newest finished run
     expect(existsSync(young)).toBe(true); // younger than the age limit
   });
 
@@ -119,7 +141,7 @@ test.describe('retention decisions (isolated temp folder)', () => {
     writeFileSync(join(victim, 'precious.txt'), 'outside data');
     symlinkSync(victim, join(root, id(9)));
     run(id(1), { ageDays: 1 });
-    const result = applyRetention({ root, policy: { keepRoutinePassingRuns: 0, keepRoutinePassingDays: 0 }, dryRun: false, now: NOW });
+    const result = applyRetention({ root, policy: { keepNewestRuns: 0, keepPassedDays: 0, keepFailedDays: 0 }, dryRun: false, now: NOW });
     expect(result.decisions.find((d) => d.runId === id(9))).toMatchObject({ action: 'keep', reason: expect.stringContaining('symlink') });
     expect(existsSync(join(victim, 'precious.txt'))).toBe(true);
     expect(() => applyRetention({ root: join(root, id(9)) })).toThrow(/must be an existing directory \(not a symlink\)/);
@@ -139,7 +161,7 @@ test.describe('retention decisions (isolated temp folder)', () => {
 
   test('the current run is never deleted', () => {
     run(id(1), { ageDays: 400 });
-    expect(decide(scanRuns(root), { keepRoutinePassingRuns: 0, keepRoutinePassingDays: 0 }, id(1), NOW)[0]?.reason).toBe('current run');
+    expect(decide(scanRuns(root), { keepNewestRuns: 0, keepPassedDays: 0, keepFailedDays: 0 }, id(1), NOW)[0]?.reason).toBe('current run');
   });
 
   test('the run class only comes from an explicit, valid PQF_RUN_CLASS', () => {

@@ -1,15 +1,13 @@
 /**
- * Evidence retention — preserve by default.
+ * Evidence retention.
  *
- * A run folder is deletable ONLY when ALL of these hold:
- *   - it is a real directory directly inside the evidence root (no symlink, valid run-ID name),
- *   - it has no KEEP file,
- *   - its run.json exists and parses,
- *   - the manifest says status "passed" AND retention class "routine" (set explicitly at run time),
- *   - it is not among the newest `keepRoutinePassingRuns` routine runs, and
- *   - it is older than `keepRoutinePassingDays`.
- * Everything else — failed runs, milestone/release/security/unclassified runs, missing or
- * corrupt manifests — is kept. Nothing is deleted unless the caller passes `dryRun: false`.
+ * No test run deletes evidence. `npm run evidence:prune` deletes a run only when it is old enough:
+ *   - passed runs: after 7 days,
+ *   - failed runs: after 30 days,
+ *   - unfinished runs (no run.json, for example a stopped run): 7 days after their start.
+ * Always kept: runs with a KEEP file, "milestone", "release" and "security" runs, the newest
+ * finished runs, corrupt manifests, symlinks and anything that is not a run folder.
+ * Nothing is deleted unless the caller passes `dryRun: false`.
  *
  * Self-contained (node: imports only) so the CLI runs with plain `node`.
  */
@@ -21,24 +19,30 @@ export type RunClass = (typeof RUN_CLASSES)[number];
 
 export const RUN_ID_PATTERN = /^\d{8}T\d{6}Z-[0-9a-f]{6}$/;
 
+/** Runs of these classes are never deleted. */
+const PROTECTED_CLASSES: readonly RunClass[] = ['milestone', 'release', 'security'];
+
 export interface RetentionPolicy {
-  /** Newest routine passing runs that are always kept. */
-  keepRoutinePassingRuns: number;
-  /** Routine passing runs younger than this are always kept. */
-  keepRoutinePassingDays: number;
+  /** The newest finished runs are always kept. */
+  keepNewestRuns: number;
+  /** Passed and unfinished runs are kept for this many days. */
+  keepPassedDays: number;
+  /** Failed runs are kept for this many days. */
+  keepFailedDays: number;
 }
 
-export const DEFAULT_RETENTION: RetentionPolicy = { keepRoutinePassingRuns: 10, keepRoutinePassingDays: 14 };
+export const DEFAULT_RETENTION: RetentionPolicy = { keepNewestRuns: 10, keepPassedDays: 7, keepFailedDays: 30 };
 
 export function retentionFromEnv(env: Record<string, string | undefined> = process.env): RetentionPolicy {
   const num = (v: string | undefined, d: number) => (v !== undefined && /^\d+$/.test(v) ? Number(v) : d);
   return {
-    keepRoutinePassingRuns: num(env.PQF_KEEP_ROUTINE_RUNS, DEFAULT_RETENTION.keepRoutinePassingRuns),
-    keepRoutinePassingDays: num(env.PQF_KEEP_ROUTINE_DAYS, DEFAULT_RETENTION.keepRoutinePassingDays),
+    keepNewestRuns: num(env.PQF_KEEP_NEWEST_RUNS, DEFAULT_RETENTION.keepNewestRuns),
+    keepPassedDays: num(env.PQF_KEEP_PASSED_DAYS, DEFAULT_RETENTION.keepPassedDays),
+    keepFailedDays: num(env.PQF_KEEP_FAILED_DAYS, DEFAULT_RETENTION.keepFailedDays),
   };
 }
 
-/** Run class from the environment. Anything unknown is "unclassified" (= kept). */
+/** Run class from the environment. Anything unknown is "unclassified" (an everyday run). */
 export function runClassFromEnv(env: Record<string, string | undefined> = process.env): RunClass {
   const v = env.PQF_RUN_CLASS?.trim().toLowerCase();
   return (RUN_CLASSES as readonly string[]).includes(v ?? '') ? (v as RunClass) : 'unclassified';
@@ -94,28 +98,40 @@ export function scanRuns(root: string): RunInfo[] {
     });
 }
 
+/** Start time from the run ID (YYYYMMDDTHHMMSSZ-hex). An unfinished run has no other date. */
+function startedAt(runId: string): number {
+  return Date.parse(runId.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z-.*$/, '$1-$2-$3T$4:$5:$6Z'));
+}
+
 /** Pure decision for every entry of the evidence root. */
 export function decide(runs: readonly RunInfo[], policy: RetentionPolicy, currentRunId: string, now = Date.now()): Decision[] {
-  const routine = runs
-    .filter((r) => r.kind === 'run' && !r.pinned && r.manifest === 'ok' && r.status === 'passed' && r.runClass === 'routine' && r.name !== currentRunId)
-    .sort((a, b) => (b.finishedAt ?? 0) - (a.finishedAt ?? 0));
-  const rank = new Map(routine.map((r, i) => [r.name, i]));
-  const cutoff = now - policy.keepRoutinePassingDays * 24 * 3600 * 1000;
+  const newest = new Set(
+    runs
+      .filter((r) => r.kind === 'run' && r.manifest === 'ok' && r.name !== currentRunId)
+      .sort((a, b) => (b.finishedAt ?? 0) - (a.finishedAt ?? 0))
+      .slice(0, policy.keepNewestRuns)
+      .map((r) => r.name),
+  );
 
   return runs.map((r): Decision => {
     const keep = (reason: string): Decision => ({ runId: r.name, action: 'keep', reason });
+    const byAge = (label: string, date: number, days: number): Decision => {
+      // An unreadable date is never a reason to delete.
+      if (Number.isNaN(date)) return keep(`${label} run without a valid date`);
+      if (date >= now - days * 24 * 3600 * 1000) return keep(`${label} run, not older than ${days} days`);
+      return { runId: r.name, action: 'delete', reason: `${label} run older than ${days} days` };
+    };
     if (r.name === currentRunId) return keep('current run');
     if (r.kind === 'symlink') return keep('symlink: never followed or deleted');
     if (r.kind === 'not-a-run') return keep('not a run folder (name or type)');
     if (r.pinned) return keep('KEEP file');
-    if (r.manifest === 'missing') return keep('manifest missing: never deleted automatically');
     if (r.manifest === 'corrupt') return keep('manifest corrupt or inconsistent: never deleted automatically');
-    if (r.status !== 'passed') return keep(`status ${r.status ?? 'unknown'}: failing evidence is kept`);
-    if (r.runClass !== 'routine') return keep(`class ${r.runClass ?? 'unclassified'}: only "routine" runs are deletable`);
-    const i = rank.get(r.name) ?? 0;
-    if (i < policy.keepRoutinePassingRuns) return keep(`routine passing run within newest ${policy.keepRoutinePassingRuns}`);
-    if ((r.finishedAt ?? now) >= cutoff) return keep(`routine passing run younger than ${policy.keepRoutinePassingDays} days`);
-    return { runId: r.name, action: 'delete', reason: `routine passing run older than ${policy.keepRoutinePassingDays} days and beyond newest ${policy.keepRoutinePassingRuns}` };
+    if (r.manifest === 'missing') return byAge('unfinished', startedAt(r.name), policy.keepPassedDays);
+    if (r.runClass && PROTECTED_CLASSES.includes(r.runClass)) return keep(`class ${r.runClass}: always kept`);
+    if (newest.has(r.name)) return keep(`among the newest ${policy.keepNewestRuns} finished runs`);
+    return r.status === 'passed'
+      ? byAge('passed', r.finishedAt ?? NaN, policy.keepPassedDays)
+      : byAge('failed', r.finishedAt ?? NaN, policy.keepFailedDays);
   });
 }
 

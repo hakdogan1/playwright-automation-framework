@@ -28,7 +28,7 @@ interface TriageEntry {
 }
 
 /**
- * Writes reports/bug-drafts/:
+ * Writes evidence/runs/<runId>/bug-drafts/:
  *   triage.json / triage.md   every non-passing test with its classification
  *   <fingerprint>.json / .md  a BugDraft for each product-defect candidate
  * It never contacts an issue tracker.
