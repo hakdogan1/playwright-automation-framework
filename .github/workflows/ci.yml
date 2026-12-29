@@ -161,7 +161,8 @@ jobs:
     # quality runs with always(), so a skipped baseline job would otherwise skip this job too.
     if: always() && needs.quality.result == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # One test at a time on the live site (playwright.config.ts), so the run takes longer.
+    timeout-minutes: 60
     # Only one run at a time tests the live site: two runs together make the shared hosting answer 503.
     # The other runs wait for their turn (queue: max), they are not cancelled.
     concurrency:

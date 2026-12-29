@@ -6,9 +6,6 @@ import { UiTestingPage } from '../../../pages/ui-testing/ui-testing.page';
 import { logVerified } from '../../../utils/log';
 import { collectPageProblems } from '../../../utils/page-problems';
 
-// GitHub tests the live site: there the pages open one after the other, because many pages at once make the hosting answer 503
-test.describe.configure({ mode: process.env.CI ? 'default' : 'parallel' });
-
 // One test for every page, so one broken page does not hide the others
 for (const { slug, title, missingFiles = [] } of UI_PAGES) {
   // Positive: the page opens without errors, fits on a phone and has a dark theme

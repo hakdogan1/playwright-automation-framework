@@ -45,7 +45,7 @@ scripts/              CLIs: tc-validate, ai-guard
 - **Fake clock = installed *and* paused.** `page.clock.install()` alone keeps following real time (+508…511 ms per 500 real ms in all three engines), so boundary assertions can race a slow machine. App page objects call `pauseClock()` (`utils/clock.ts`) once the page is ready; only `clock.runFor()` moves time afterwards. Animations that need real time (Notifications exit, manual Close) run on the real clock or after `clock.resume()`.
 - **One artifact folder per test.** Playwright deletes a test's output folder before the test runs, and titles that differ only in punctuation share a folder. The global setup (`core/reporting/collision-global-setup.ts`) refuses a run in which two tests would share one (see `docs/evidence-retention.md`).
 - **Raw evidence never leaves the machine.** `evidence/` is git-ignored. Only exception: the reports a private Jenkins keeps (`REPORTS` in the `Jenkinsfile`). `npm run privacy:check` fails when the publish set contains raw evidence, reports, binaries, unknown formats or sensitive content. Only `npm run evidence:export` (allow-listed metadata, masked and rescanned) produces something publishable. See `docs/evidence-privacy.md`.
-- **Production politeness:** 2 workers against production.
+- **Production politeness:** one test at a time against production, because the hosting answers 503 to many requests at once.
 
 ## Adapting to a new product
 Copy the repository. Replace `app.config.ts`, `tests/`, `pages/`, `data/`, `fixtures/` and `test-cases/`,

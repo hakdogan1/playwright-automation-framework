@@ -55,9 +55,10 @@ export default defineConfig({
   // Refuses to start a run in which two tests would share an artifact folder: Playwright deletes the
   // folder before each test, so the second would erase the first test's evidence (output-collisions.ts).
   globalSetup: './core/reporting/collision-global-setup.ts',
-  // Be gentle with production (shared hosting): 2 workers. The earlier "host stalls under
+  // Be gentle with production (shared hosting): one test at a time, because the hosting
+  // answers 503 when many files are requested at once. The earlier "host stalls under
   // parallel load" hypothesis was not supported by P1-7 diagnostics (docs/navigation-timeout.md).
-  workers: qa.env === 'production' ? 2 : isCI ? 2 : 4,
+  workers: qa.env === 'production' ? 1 : isCI ? 2 : 4,
   timeout: showBrowser ? 120_000 : 30_000,
   expect: { timeout: 7_000 },
   outputDir: `${run.dir}/artifacts`,
