@@ -10,3 +10,8 @@ export async function logVerified(what: string, locator: Locator): Promise<void>
   });
   console.log(`Verified ${what}: "${text}"`);
 }
+
+/** The same for API tests, which have no page. */
+export function logValue(what: string, value: string | number): void {
+  console.log(`Verified ${what}: "${value}"`);
+}

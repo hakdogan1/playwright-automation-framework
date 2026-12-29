@@ -5,7 +5,7 @@ The site (QA Practice)
 tests/                specs; every test carries tc('TC-…'); the numbers keep the order
   00_home/            the home page
   01_ui-testing/      same groups and order as the cards on /ui-testing/
-  02_api-testing/     planned
+  02_api-testing/     requests to the practice API; files with .local change data and run only on this computer
   03_db-testing/      planned
   04_fullstack/       one order on the screen, in the API and in the database
   05_demo-shop/       the shop and its planted bugs
@@ -16,7 +16,7 @@ pages/                page objects (locators + actions, no assertions); one file
   demo-shop/          every page of the shop. Header, footer and messages are in components/demo-shop.component.ts
   components/         parts that more than one page uses
 data/                 expected values and synthetic test data (@example.test), same folders as the tests
-fixtures/             test, expect, tc() and one fixture per page object
+fixtures/             test, expect, tc() and one fixture per page object; api.ts has the fixture of the API tests
 utils/                small helpers: console log, clock, downloads, readiness of the page
 test-cases/           manual test cases with TC-IDs
 agents/seed.spec.ts   seed for Playwright Test Agents

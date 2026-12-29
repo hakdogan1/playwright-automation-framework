@@ -101,6 +101,8 @@ export default defineConfig({
     {
       name: 'qa-practice-mobile',
       testDir: './tests',
+      // API tests have no screen, so once is enough.
+      testIgnore: ['**/*.local.spec.ts', '**/02_api-testing/**'],
       grep: /@smoke|@responsive/,
       use: { ...devices['Pixel 7'], ...qaOptions, ...siteChromium },
     },
@@ -128,7 +130,7 @@ export default defineConfig({
     },
     {
       // UI → API → database with the real practice API. Needs the site, qapractice-api and PostgreSQL on this
-      // computer: TEST_ENV=local BASE_URL=http://localhost:3100. The tests are @destructive, so production refuses them.
+      // computer: TEST_ENV=local BASE_URL=http://localhost:3100. The API tests need only the API: npm run test:api. The tests are @destructive, so production refuses them.
       name: 'qa-practice-fullstack-local',
       testDir: './tests',
       testMatch: '**/*.local.spec.ts',
