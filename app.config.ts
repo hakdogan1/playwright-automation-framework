@@ -19,3 +19,6 @@ export const PRACTICE_API = {
   production: 'https://api.qapractice.hakdogan.com/api/v1',
   local: 'http://localhost:4000/api/v1',
 } as const;
+
+/** The site on this computer, for the page tests that create real orders. */
+export const LOCAL_SITE = 'http://localhost:3100';
