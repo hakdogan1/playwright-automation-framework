@@ -67,7 +67,7 @@ export default class EvidenceReporter implements Reporter {
       projects,
       runtime: { playwright: this.config.version, node: process.version, os: `${platform()} ${release()} ${arch()}`, ci: !!process.env.CI },
       failures,
-      // Only runs explicitly classified "routine" (PQF_RUN_CLASS=routine) can ever become deletable.
+      // "milestone", "release" and "security" runs (PQF_RUN_CLASS) are never deleted by evidence:prune.
       retention: { class: runClassFromEnv() },
     };
     writeFileSync(join(this.run.dir, 'run.json'), `${JSON.stringify(manifest, null, 2)}\n`);

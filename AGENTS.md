@@ -18,7 +18,7 @@ That may be a product bug. Do not "heal" it.
 ## Allowed
 - Propose test plans (`specs/`) and new tests that follow the POM, fixtures and TC-ID conventions.
 - Fix locators and waits when the UI structure changed but the behaviour did not.
-- Analyse failures from traces (`npx playwright trace …`) and `reports/bug-drafts/`.
+- Analyse failures from traces (`npx playwright trace …`) and `evidence/runs/<runId>/bug-drafts/`.
 - Draft bug reports from `BugDraft` JSON for a human to review.
 
 ## Playwright Test Agents

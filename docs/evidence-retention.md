@@ -22,7 +22,7 @@ Earlier runs are never overwritten: Playwright only clears its own `outputDir`, 
 per run. Guard failures keep `evidence.json`, `guard-report.json`, a `guard-failure-N.png`
 screenshot and the trace, all written as files and listed in `run.json`.
 
-## Retention — preserve by default (`core/reporting/retention.ts`)
+## Retention (`core/reporting/retention.ts`)
 **No test run deletes evidence.** Cleanup is a separate, explicit command:
 
 ```bash
@@ -31,22 +31,20 @@ npm run evidence:prune     # --apply: deletes only runs marked "delete"
 npm run evidence:verify    # manifest consistency (missing manifests / attachments)
 ```
 
-A run is deletable **only if all** of these hold; otherwise it is kept:
+| Run | Kept for | Setting |
+|---|---|---|
+| Passed | 7 days | `PQF_KEEP_PASSED_DAYS` |
+| Unfinished (no `run.json`, for example a stopped run) | 7 days after its start | `PQF_KEEP_PASSED_DAYS` |
+| Failed | 30 days | `PQF_KEEP_FAILED_DAYS` |
 
-| Check | Kept when |
-|---|---|
-| Folder type | symlink, non-directory, or name not a run ID |
-| Pin | a `KEEP` file exists |
-| Manifest | `run.json` missing, unparsable, or inconsistent (runId/status/finishedAt) |
-| Result | status is not `passed` (failed runs are evidence) |
-| Class | `retention.class` is not `routine` (`milestone`, `release`, `security`, `unclassified`) |
-| Recency | among the newest `PQF_KEEP_ROUTINE_RUNS` (default 10) routine runs |
-| Age | younger than `PQF_KEEP_ROUTINE_DAYS` (default 14) |
+Always kept, whatever the age:
 
-The class is recorded at run time from `PQF_RUN_CLASS` (`routine`, `milestone`, `release`,
-`security`). Unset or unknown values become `unclassified` and are kept, so earlier runs
-(without a class) are protected retroactively. Mark everyday local runs as disposable with
-`PQF_RUN_CLASS=routine`; keep milestone and GO/NO-GO runs as `milestone`/`release` or pin them with `KEEP`.
+- a run with a `KEEP` file: `touch evidence/runs/<runId>/KEEP`. Use it for flaky test investigations and for runs shown in the portfolio;
+- a run of class `milestone`, `release` or `security` (`PQF_RUN_CLASS`, recorded at run time);
+- the newest 10 finished runs (`PQF_KEEP_NEWEST_RUNS`);
+- a run with a corrupt or inconsistent `run.json`, a symlink, or a folder that is not a run ID.
+
+An unset or unknown class becomes `unclassified` and follows the normal days, like `routine`.
 
 Safety: the CLI only works inside this checkout (`package.json` name check) on
 `<checkout>/evidence/runs`; the root must not be a symlink; each target is re-checked right
@@ -56,6 +54,8 @@ There is no size-based deletion: disk usage is a reason to run `evidence:plan`, 
 
 History: until Phase 2A.1 the reporter pruned automatically (newest 5 passing runs kept) and
 removed the Phase 1D final run folders on 2026-11-22; their logs remain in `evidence/phase-1d/`.
+From then until 2026-12-29 only old, passed `routine` runs were deletable. Everyday runs had no class,
+so the folder kept growing (3 GB); since then the days above apply.
 
 ## Sensitive data
 - JSON evidence, guard reports and bug drafts are redacted (`core/reporting/redact.ts`):
@@ -68,7 +68,7 @@ removed the Phase 1D final run folders on 2026-11-22; their logs remain in `evid
 
 ## Runs without a manifest (`evidence:verify` → `manifest missing`)
 
-The config always creates `evidence/runs/<runId>/`. `run.json`, `results.json` and `html/` are written only by the configured reporters. If a run passes `--reporter=…` on the CLI, it **replaces** those reporters, and the folder ends up holding only `artifacts/` with no manifest. A run that is still in progress also has no manifest until it finishes. Such runs are **kept**, never pruned (see the selection rules above). They are expected warnings, not data loss.
+The config always creates `evidence/runs/<runId>/`. `run.json`, `results.json` and `html/` are written only by the configured reporters. If a run passes `--reporter=…` on the CLI, it **replaces** those reporters, and the folder ends up holding only `artifacts/` with no manifest. A run that is still in progress also has no manifest until it finishes. Such runs are kept for 7 days after their start (see the table above). They are expected warnings, not data loss.
 
 Classification on 2026-11-23 (14 warnings; 15 after the CI flaky-gate mutation run, 18 after the Form Register clock diagnostics and 29 after the Faz 2C.2A.1 diagnostics, all on 2026-11-23; none caused by a framework reporting defect). It was revised after the independent QA review. The signal used is Playwright's own `artifacts/.last-run.json`, which the runner writes when a run finishes. If that file says `passed` but there is no `results.json`/`html`/`run.json`, the run completed while the config reporters did not run, which means a CLI reporter override. A missing `.last-run.json` means the run was interrupted.
 
@@ -84,9 +84,9 @@ Classification on 2026-11-23 (14 warnings; 15 after the CI flaky-gate mutation r
 | `20261123T081410Z-39e50b`, `…081425Z-1e1951`, `…081442Z-c3ef23`, `…081538Z-1b425f`, `…081614Z-a7e48d`, `…081654Z-9fa3d7` | passed | Diagnostic runs started by this session with `--reporter=line` (Faz 2C.2A.1). Temporary `zz-diag` specs, deleted afterwards, injected a 500 ms real delay to compare install-only with install + pauseAt (Keyboard Keys, Notifications, Bug Playground) | 2–8 test folders |
 | `20261123T083020Z-743d1e`, `…083036Z-7dcbf1`, `…083108Z-c7ab4b`, `…083507Z-da650f`, `…083524Z-414a74` | failed ×4 (intended), passed ×1 | Development runs of `evidence-collision.spec.ts` with `--reporter=line`: the pre-fix reproduction (red by design), the rejected in-folder marker attempt and harness fixes, then green | framework test folders |
 
-Complete runs that used the config reporters all verify as `ok`. Missing-manifest runs are kept (`retention.ts`, rule "manifest missing: never deleted automatically"; framework test `retention.spec.ts` #4).
+Complete runs that used the config reporters all verify as `ok`. Missing-manifest runs follow the 7-day rule (`retention.ts`; framework test `retention.spec.ts` #4).
 
-Convention: evidence runs use the config reporters. Diagnostic runs that override `--reporter` are allowed but leave manifest-less folders, which is acceptable because they are kept.
+Convention: evidence runs use the config reporters. Diagnostic runs that override `--reporter` are allowed but leave manifest-less folders. Add a `KEEP` file if such a run must stay longer than 7 days.
 
 ## Artifact folder collisions (found and guarded 2026-11-23)
 

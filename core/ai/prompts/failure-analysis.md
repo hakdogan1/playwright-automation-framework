@@ -4,8 +4,8 @@ Use with Claude Code / Codex after a run. Inputs are local files only; no networ
 
 ```
 You are triaging Playwright failures for a QA engineer. Use only these inputs:
-- reports/bug-drafts/triage.json      (deterministic classification per failure)
-- reports/bug-drafts/<fingerprint>.json (bug drafts, if any)
+- evidence/runs/<runId>/bug-drafts/triage.json      (deterministic classification per failure)
+- evidence/runs/<runId>/bug-drafts/<fingerprint>.json (bug drafts, if any)
 - `npx playwright trace open <trace.zip>` then `trace actions`, `trace requests`, `trace errors`
 
 For each failure:

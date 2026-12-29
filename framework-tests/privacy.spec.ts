@@ -246,7 +246,7 @@ test.describe('sanitized evidence export', () => {
   test('11. retention and evidence verification see the same runs before and after an export', () => {
     const { runsRoot } = syntheticRun();
     const outRoot = mkdtempSync(join(tmpdir(), 'pqf-privacy-out-'));
-    const plan = () => decide(scanRuns(runsRoot), { keepRoutinePassingRuns: 10, keepRoutinePassingDays: 14 }, '', Date.now());
+    const plan = () => decide(scanRuns(runsRoot), { keepNewestRuns: 10, keepPassedDays: 14, keepFailedDays: 14 }, '', Date.now());
     const beforePlan = plan();
     const beforeVerify = verifyRuns(runsRoot);
     exportRun({ runId: RUN_ID, runsRoot, outRoot });

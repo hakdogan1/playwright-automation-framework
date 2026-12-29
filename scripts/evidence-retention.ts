@@ -2,7 +2,7 @@
  * CLI: node scripts/evidence-retention.ts [--apply] [--verify]
  *
  *   (default)  dry-run: print every decision, delete nothing
- *   --apply    delete only runs the policy marks "delete" (routine, passing, old, unpinned)
+ *   --apply    delete only runs the policy marks "delete" (passed or unfinished: 7 days, failed: 30 days)
  *   --verify   manifest consistency report (exit 1 on problems), no deletion
  *
  * Works only inside this framework checkout: the evidence root is fixed to
