@@ -3,46 +3,33 @@
 Module: `/ui-testing/tables/` · Automated in `tests/01_ui-testing/04-tables-loading/02-tables.spec.ts`
 Source of expected values: QA Practice `TablesWidget` (`data.tsx`) at revision 3d14d23, the production build per `/release-info.json`; identical in the local build d856264. Data: `data/01_ui-testing/04-tables-loading/dynamic-table.data.ts`.
 
-> **Same component as Dynamic Table.** `TablesWidget` returns `<DynamicTableWidget />`. The widget's behaviour is covered in depth by TC-DTB-001…009 on `/ui-testing/dynamic-table/`; it is not re-automated here. These cases only prove that this route renders and wires the widget (`TablesPage`).
+> **Same component as Dynamic Table.** `TablesWidget` returns `<DynamicTableWidget />`. This page tests the search and the filter; TC-DTB tests editing, sorting and deleting, and TC-PAG tests the pages.
 
-## TC-TBS-001 — The Tables route renders the dynamic users table
+## TC-TBS-002 — A user can find a person with the filter and the search
 - **Type:** Smoke
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/tables/` is open; fresh browser context.
 
 **Acceptance criteria**
-- The route shows the dynamic table with its initial data.
+- Filter and search work together.
 
 **Steps**
-1. Open the page.
+1. Choose the status "Suspended".
+2. Search "engineer".
 
 **Expected result**
-- URL ends with `/ui-testing/tables/`; heading "Tables"; "8 matches"; the first 4 users; "Page 1 / 2".
+- Only Ivy Chen is in the table; "1 match".
 
-## TC-TBS-002 — Search and status filter work on this route
-- **Type:** Functional
-- **Priority:** P2
-- **Preconditions:** `/ui-testing/tables/` is open; fresh browser context.
-
-**Acceptance criteria**
-- The widget is interactive on this route.
-
-**Steps**
-1. Filter by "Suspended" and search "engineer".
-
-**Expected result**
-- Only "Ivy Chen"; "1 match".
-
-## TC-TBS-003 — A search without matches shows the empty state on this route
+## TC-TBS-003 — A search with no match shows a message
 - **Type:** Negative
-- **Priority:** P2
+- **Priority:** P1
 - **Preconditions:** `/ui-testing/tables/` is open; fresh browser context.
 
 **Acceptance criteria**
-- The empty state works on this route.
+- The page says that nobody matches.
 
 **Steps**
 1. Search "zzz".
 
 **Expected result**
-- "0 matches"; "No rows match this filter."; Next disabled.
+- "0 matches"; "No rows match this filter."

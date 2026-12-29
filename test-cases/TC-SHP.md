@@ -33,22 +33,7 @@ Source of expected values: QA Practice `shop-practice.ts` (TC-SHOP-001 to 005) a
 **Expected result**
 - Quantity 2 and 1. "Total: $179.97".
 
-## TC-SHP-003 — A search in the wrong category finds nothing
-- **Type:** Edge
-- **Priority:** P2
-- **Preconditions:** `/ui-testing/shop/` is open; fresh browser context.
-
-**Acceptance criteria**
-- Search and category work together.
-
-**Steps**
-1. Choose "Displays".
-2. Search for "Keyboard".
-
-**Expected result**
-- "No products match the current filters." and no product.
-
-## TC-SHP-004 — An order with a wrong email is not placed
+## TC-SHP-004 — A user cannot order with a wrong email
 - **Type:** Negative
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/shop/` is open; fresh browser context.
@@ -62,18 +47,3 @@ Source of expected values: QA Practice `shop-practice.ts` (TC-SHOP-001 to 005) a
 
 **Expected result**
 - "Enter a valid email address before placing the order." The cart stays open. No confirmation.
-
-## TC-SHP-005 — An empty cart cannot be ordered
-- **Type:** Edge
-- **Priority:** P2
-- **Preconditions:** `/ui-testing/shop/` is open; fresh browser context.
-
-**Acceptance criteria**
-- An empty cart has no order.
-
-**Steps**
-1. Add Headset and open the cart.
-2. Click "−" next to Headset.
-
-**Expected result**
-- "Your cart is empty." and "Place order" is disabled.

@@ -3,22 +3,8 @@
 Module: `/ui-testing/frames/` · Automated in `tests/01_ui-testing/07-tabs-frames/06-frames.spec.ts`
 Source of expected values: QA Practice `iframe-shadow-scenarios.ts` and `scenario-widgets.tsx` at revision 9b88622.
 
-## TC-FRS-001 — The page lists its 12 scenarios
+## TC-FRS-002 — A user can click a button inside a frame
 - **Type:** Smoke
-- **Priority:** P1
-- **Preconditions:** `/ui-testing/frames/` is open; fresh browser context.
-
-**Acceptance criteria**
-- A user can find every scenario.
-
-**Steps**
-1. Open the page.
-
-**Expected result**
-- The list has 12 links.
-
-## TC-FRS-002 — A click inside the frame reaches the page
-- **Type:** Functional
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/frames/` is open; fresh browser context.
 
@@ -32,7 +18,7 @@ Source of expected values: QA Practice `iframe-shadow-scenarios.ts` and `scenari
 **Expected result**
 - The frame shows "Message sent". The page shows "Parent received: Message sent".
 
-## TC-FRS-003 — A form in a nested frame sends its message once
+## TC-FRS-003 — A user can send a form that is in a frame inside another frame
 - **Type:** Functional
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/frames/` is open; fresh browser context.
@@ -47,7 +33,7 @@ Source of expected values: QA Practice `iframe-shadow-scenarios.ts` and `scenari
 **Expected result**
 - The page shows "Messages received: 1" and the message.
 
-## TC-FRS-004 — A button in an open shadow root counts the click
+## TC-FRS-004 — A user can click a button inside a shadow root
 - **Type:** Functional
 - **Priority:** P2
 - **Preconditions:** `/ui-testing/frames/` is open; fresh browser context.

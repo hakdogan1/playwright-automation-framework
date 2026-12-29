@@ -17,8 +17,6 @@ export type LabFieldValue = string | boolean | SyntheticFile;
 export abstract class LabFormPage<F extends string = string> {
   readonly heading: Locator;
   readonly form: LabForm;
-  /** "Success toast: …" or "Error toast: …" below the result. */
-  readonly toast: Locator;
 
   constructor(
     private readonly page: Page,
@@ -26,7 +24,6 @@ export abstract class LabFormPage<F extends string = string> {
   ) {
     this.heading = moduleHeading(page, definition.title);
     this.form = new LabForm(page.locator('body'), definition.slug);
-    this.toast = this.form.result.getByTestId(`${definition.slug}-toast`);
   }
 
   field(name: F): Locator {

@@ -19,12 +19,6 @@ export interface Registration {
 /** Validation runs in a `setTimeout` of this many ms after submit. */
 export const REGISTER_SUBMIT_DELAY_MS = 360;
 
-export const REGISTER_LABELS = {
-  submit: 'Create account',
-  loading: 'Validating...',
-  idleMessage: 'Awaiting submission.',
-} as const;
-
 export const VALID_REGISTRATION: Registration = {
   firstName: 'Test',
   lastName: 'Runner',
@@ -69,6 +63,3 @@ export const EMPTY_FORM_ERRORS = [
   REGISTER_ERRORS.passwordLength,
   REGISTER_ERRORS.terms,
 ] as const;
-
-/** Rejected by the app's EMAIL_RE /^[^\s@]+@[^\s@]+\.[^\s@]+$/. */
-export const INVALID_EMAILS = ['qa.runner', 'qa.runner@example', 'qa runner@example.test', 'qa.runner@@example.test'] as const;

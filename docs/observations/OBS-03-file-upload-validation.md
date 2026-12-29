@@ -26,4 +26,4 @@ Other observations:
 Findings 1 and 4 make the UI claim a state that is not the real one: the picture shown is not the selected file. In a real avatar or KYC upload this is how wrong images get submitted. Findings 2 and 3 show validation that differs from the promise in the UI text, which is a classic contract mismatch between client and server.
 
 ## Automation
-Not automated. TC-UPL-001…008 assert only the intended, source-verified behaviour. If the owner confirms these as defects, they can follow the Bug Playground pattern (reproduce + `test.fail` expected test with a Bug-ID). That needs approval and is outside Faz 2C.2B.
+Not automated. TC-UPL asserts only the intended, source-verified behaviour. If the owner confirms these as defects, they can follow the Bug Playground pattern (reproduce + `test.fail` expected test with a Bug-ID). That needs approval and is outside Faz 2C.2B.

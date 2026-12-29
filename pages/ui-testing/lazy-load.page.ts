@@ -22,9 +22,4 @@ export class LazyLoadPage {
   async advance(ms: number): Promise<void> {
     await this.page.clock.runFor(ms);
   }
-
-  /** A removed panel stays in the DOM until its exit animation ends, which needs real time. */
-  async resumeRealTime(): Promise<void> {
-    await this.page.clock.resume();
-  }
 }

@@ -11,4 +11,3 @@ export const VALIDATION_CASES = [
   { id: 'unchecked-terms', label: 'Unchecked terms', message: 'Terms checkbox is required.' },
   { id: 'server-error', label: 'Server error simulation', message: 'Server error simulation: 500 response, retry allowed.' },
 ] as const;
-export const VALIDATION_IDLE = 'Choose a negative scenario.';

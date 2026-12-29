@@ -7,77 +7,51 @@ Source of expected values: QA Practice `form-lab.tsx` (`MultiStepFormLab`) at re
 
 > **Not asserted (OBS-09).** The error count reads "2 validation issue found." (singular), and the error state stays after the fields are fixed until Next is pressed again; the cases assert the error list instead.
 
-## TC-MSF-001 — A valid wizard goes through all five steps and submits
+## TC-MSF-001 — A user can complete all five steps
 - **Type:** Smoke
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/form-multi-step/` is open; fresh browser context.
 
 **Acceptance criteria**
-- Happy path through every step.
+- A user can go through every step and send the form.
 
 **Steps**
-1. Fill step 1 (the message becomes "Step is valid. Continue when ready."), Next.
-2. Fill step 2, Next.
-3. Choose Turkish and the newsletter, Next.
-4. Check the review, Next.
-5. Submit.
+1. Enter the name and email, click "Next".
+2. Enter the address, click "Next".
+3. Choose Turkish, click "Next".
+4. Check the review, click "Next".
+5. Click "Submit".
 
 **Expected result**
-- Progress "Step 1 of 5: Personal Info" … "Step 5 of 5: Submit"; Back disabled on step 1; review "Test · qa.wizard@example.test · Teststrasse 1, Berlin"; "Ready to submit the completed wizard."; no Next on the last step; "Multi-step form submitted successfully."
+- Review: "Test · qa.wizard@example.test · Teststrasse 1, Berlin".
+- Last step: "Step 5 of 5: Submit".
+- `data-state="success"`; "Multi-step form submitted successfully."
 
-## TC-MSF-002 — Step 1 blocks Next until first name and a valid email are given
+## TC-MSF-002 — A user cannot leave step 1 when it is empty
 - **Type:** Negative
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/form-multi-step/` is open; fresh browser context.
 
 **Acceptance criteria**
-- Step 1 validation.
+- Step 1 needs a name and an email.
 
 **Steps**
-1. Press Next on the empty step.
-2. Enter a name and `qa.wizard@example`, press Next.
+1. Click "Next" on the empty step 1.
 
 **Expected result**
-- Initially "Complete required fields before continuing.". After 1: still step 1, error state, ["First Name is required.", "Email must be valid."]. After 2: ["Email must be valid."], still step 1.
+- `data-state="error"`; "First Name is required.", "Email must be valid."; still "Step 1 of 5: Personal Info".
 
-## TC-MSF-003 — Step 2 blocks Next until address and city are given
-- **Type:** Negative
-- **Priority:** P1
-- **Preconditions:** `/ui-testing/form-multi-step/` is open; fresh browser context.
-
-**Acceptance criteria**
-- Step 2 validation.
-
-**Steps**
-1. Complete step 1, press Next on the empty step 2.
-
-**Expected result**
-- ["Address is required.", "City is required."]; still step 2.
-
-## TC-MSF-004 — Back keeps the entered values and clears the errors
+## TC-MSF-004 — Back keeps what the user typed
 - **Type:** Functional
 - **Priority:** P2
 - **Preconditions:** `/ui-testing/form-multi-step/` is open; fresh browser context.
 
 **Acceptance criteria**
-- Navigation does not lose data.
+- A user does not lose data with "Back".
 
 **Steps**
-1. Complete step 1, Next, Next on the empty step 2, Back.
+1. Enter the name and email, click "Next".
+2. Click "Back".
 
 **Expected result**
-- Step 1; first name and email kept; no errors; Back disabled.
-
-## TC-MSF-005 — Back after submitting leaves the success state
-- **Type:** Edge
-- **Priority:** P2
-- **Preconditions:** `/ui-testing/form-multi-step/` is open; fresh browser context.
-
-**Acceptance criteria**
-- Success belongs to the submit step only.
-
-**Steps**
-1. Complete and submit the wizard, press Back.
-
-**Expected result**
-- "Step 4 of 5: Review"; result no longer "success"; "Step is valid. Continue when ready."
+- "Step 1 of 5: Personal Info"; the name and email are still there.

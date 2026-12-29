@@ -12,7 +12,7 @@ What a PDF file needs (ISO 32000-1, §7.5) but this one lacks:
 - **No cross-reference table** (`xref`) and **no `trailer`** with `/Root`. Readers have to repair the file or reject it.
 - **0 pages** (`/Count 0`, no page objects): even a repaired file shows nothing.
 
-**Why it matters:** a test that only checks the `%PDF-` signature (the usual first check) passes, while the file would not open as a document. TC-DWN-003 asserts what the app writes (header, objects, end marker) and leaves the gaps here, instead of claiming the file is valid.
+**Why it matters:** a test that only checks the `%PDF-` signature (the usual first check) passes, while the file would not open as a document. TC-PDF-001 asserts exactly what the app writes and leaves the gaps here, instead of claiming the file is valid.
 
 **Suggestion for the owner:** generate a minimal one-page PDF with an xref table and a trailer, or call the file a "PDF-signature sample".
 
@@ -20,7 +20,7 @@ What a PDF file needs (ISO 32000-1, §7.5) but this one lacks:
 The CSV's single data row uses an address on the app owner's real domain. It is deliberately not repeated here.
 
 - **Risk:** it gets copied into test data, reports and evidence by people practising, and it can be scraped.
-- **What the framework does:** the address is never stored. TC-DWN-002 checks only that the column holds a well-formed address, as a boolean.
+- **What the framework does:** the address is never stored. TC-DWN-002 checks only the first line (the column names).
 - **Suggestion:** use a reserved domain (`example.com` / `.test`, RFC 2606).
 
 ## Evidence

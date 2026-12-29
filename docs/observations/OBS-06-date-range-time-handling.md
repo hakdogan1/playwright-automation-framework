@@ -26,4 +26,4 @@ Also: day cells expose no selection state to assistive technology (`aria-pressed
 Finding 1 silently changes user input: a booking from 00:30 is displayed as 09:30, which nobody notices until it is wrong downstream. Findings 2 and 3 are the classic boundary gaps of date-time ranges (empty value, end before start on the same day). Finding 4 makes the calendar misleading as a calendar.
 
 ## Automation
-Not automated. TC-DTR-001…011 assert only the intended, source-verified behaviour and avoid these inputs. If the owner confirms these as defects, they can follow the Bug Playground pattern (reproduce + `test.fail` expected test with a Bug-ID). That needs approval and is outside Faz 2C.2E.
+Not automated. TC-DTR asserts only the intended, source-verified behaviour and avoids these inputs. If the owner confirms these as defects, they can follow the Bug Playground pattern (reproduce + `test.fail` expected test with a Bug-ID). That needs approval and is outside Faz 2C.2E.

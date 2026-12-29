@@ -17,16 +17,12 @@ export class BrokenImagesPage {
   static readonly path = '/ui-testing/broken-images/';
   readonly heading: Locator;
   readonly lab: Locator;
-  readonly failedCount: Locator;
-  readonly loadingCount: Locator;
   readonly layoutStatus: Locator;
   readonly reset: Locator;
 
   constructor(private readonly page: Page) {
     this.heading = moduleHeading(page, 'Image Handling Lab');
     this.lab = page.getByTestId('image-handling-lab');
-    this.failedCount = this.lab.getByTestId('image-lab-failed-count');
-    this.loadingCount = this.lab.getByTestId('image-lab-loading-count');
     this.layoutStatus = this.lab.getByTestId('image-lab-layout-status');
     this.reset = this.lab.getByRole('button', { name: 'Reset images', exact: true });
   }

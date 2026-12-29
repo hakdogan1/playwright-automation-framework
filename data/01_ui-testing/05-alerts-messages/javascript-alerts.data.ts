@@ -4,5 +4,4 @@ export const JS_DIALOGS = {
   confirm: 'Approve production deploy?',
   requiredPrompt: 'Enter a release tag (required):',
   requiredValidation: 'A release tag is required.',
-  optionalPrompt: 'Enter an optional note:',
 } as const;

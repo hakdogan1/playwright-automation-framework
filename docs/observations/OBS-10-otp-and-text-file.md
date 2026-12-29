@@ -20,4 +20,4 @@ Measured identically in Chromium, Firefox and WebKit on production (build 3d14d2
 Finding 1 is the core OTP rule (a code is valid for one user and one request); real systems that verify a code without binding it to the account allow account takeover. Finding 3 is a common usability defect: codes from SMS or e-mail are often formatted with a space or hyphen. Finding 4 is a minor validation gap.
 
 ## Automation
-Not automated. TC-OTP-001…010 and TC-TXT-001…005 assert only the intended, source-verified behaviour and avoid these inputs. If the owner confirms these as defects, they can follow the Bug Playground pattern (reproduce + `test.fail` expected test with a Bug-ID). That needs approval and is outside this phase.
+Not automated. TC-OTP-002, 006, 007 and TC-TXT-002 assert only the intended, source-verified behaviour and avoid these inputs. If the owner confirms these as defects, they can follow the Bug Playground pattern (reproduce + `test.fail` expected test with a Bug-ID). That needs approval and is outside this phase.

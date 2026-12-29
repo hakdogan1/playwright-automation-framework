@@ -14,9 +14,6 @@ export class DatePickerPage {
   readonly time: Locator;
   readonly combined: Locator;
   readonly toggle: Locator;
-  readonly viewMonth: Locator;
-  readonly prevMonth: Locator;
-  readonly nextMonth: Locator;
   readonly cells: Locator;
 
   constructor(private readonly page: Page) {
@@ -25,9 +22,6 @@ export class DatePickerPage {
     this.time = this.panel.getByLabel('Time (24h)', { exact: true });
     this.combined = this.panel.getByTestId('date-input');
     this.toggle = this.panel.getByTestId('date-open');
-    this.viewMonth = this.panel.getByTestId('date-view-month');
-    this.prevMonth = this.panel.getByRole('button', { name: 'Previous month', exact: true });
-    this.nextMonth = this.panel.getByRole('button', { name: 'Next month', exact: true });
     this.cells = this.panel.locator('[data-testid^="date-cell-"]');
   }
 

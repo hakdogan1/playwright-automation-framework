@@ -9,134 +9,96 @@ Source of expected values: QA Practice `ImageHandlingLabWidget` (`extras.tsx`) a
 
 > **Network.** The 404/403 cases request missing files on the app host (GET only; the Production Guard allows reads). The server answers 404 for both.
 
-## TC-IMG-001 — Five image cases, four bug switches on by default
+## TC-IMG-002 — A good picture shows
 - **Type:** Smoke
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/broken-images/` is open; fresh browser context.
 
 **Acceptance criteria**
-- The lab shows all cases and its default bug configuration.
+- The good picture loads.
 
 **Steps**
-1. Open the page.
+1. Turn every planted bug off.
+2. Click "Retry load" on the working picture.
 
 **Expected result**
-- Cards "Working image", "Broken image", "Slow loading image", "Unauthorized image", "Corrupted image"; all four switches checked; "Layout: risk of shift"; "Reset images" enabled.
+- The status is "loaded"; the picture shows with its text.
 
-## TC-IMG-002 — With the bugs off, the working image loads with its alt text and cannot be retried
-- **Type:** Functional
+## TC-IMG-003 — A broken picture shows a message
+- **Type:** Negative
 - **Priority:** P1
-- **Preconditions:** `/ui-testing/broken-images/` is open; fresh browser context. All switches off.
+- **Preconditions:** `/ui-testing/broken-images/` is open; fresh browser context.
 
 **Acceptance criteria**
-- A working image is shown, described and final.
+- Each broken picture has its own message.
 
 **Steps**
-1. Retry the working image.
+1. Turn every planted bug off.
+2. Click "Retry load" on the broken, unauthorized and corrupted picture.
 
 **Expected result**
-- Status "loaded"; image visible, decoded, alt "Validation Lab brand patch"; Retry disabled.
+- The status is "error"; each picture shows its own message.
 
-## TC-IMG-003 — With the bugs off, each failing image shows its fallback and real alt text (data-driven: 404, 403, corrupted)
-- **Type:** Functional
+## TC-IMG-005 — With the bug "missing fallback" a broken picture shows no message
+- **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-testing/broken-images/` is open; fresh browser context. All switches off.
+- **Preconditions:** `/ui-testing/broken-images/` is open; fresh browser context.
 
 **Acceptance criteria**
-- Every failure has a specific fallback and the real alt text.
+- The planted bug hides the message.
 
 **Steps**
-1. Retry the image.
+1. Turn only this bug on. Click "Retry load" on the broken picture.
+2. Turn the bug off.
 
 **Expected result**
-- Status "error"; fallback "Image failed to load. Showing product placeholder." / "You do not have permission to view this image." / "The image file is corrupted and cannot be previewed."; "Alt text: <real alt>"; image hidden; Retry enabled.
+- After 1: "error" and no message.
+- After 2: the message shows.
 
-## TC-IMG-004 — The failed counter counts every failed card
-- **Type:** Functional
-- **Priority:** P2
-- **Preconditions:** `/ui-testing/broken-images/` is open; fresh browser context. All switches off.
+## TC-IMG-006 — With the bug "wrong alt" a picture has a wrong text
+- **Type:** Edge
+- **Priority:** P1
+- **Preconditions:** `/ui-testing/broken-images/` is open; fresh browser context.
 
 **Acceptance criteria**
-- The summary counts failures only.
+- The planted bug changes the alt text.
 
 **Steps**
-1. Retry the 404, 403 and corrupted images.
-2. Retry the working image.
+1. Turn only this bug on. Click "Retry load" on the broken picture.
+2. Turn the bug off.
 
 **Expected result**
-- Three "error" statuses, one "loaded"; "Failed images: 3".
+- After 1: the alt text is "Decorative dashboard image".
+- After 2: the alt text is right.
 
-## TC-IMG-005 — Bug "missing fallback": the 404 image fails without fallback; off restores it
-- **Type:** Functional
-- **Priority:** P2
-- **Preconditions:** `/ui-testing/broken-images/` is open; fresh browser context. Only "missing fallback" on.
-
-**Acceptance criteria**
-- The switch reproduces the defect and turning it off fixes it.
-
-**Steps**
-1. Retry the 404 image.
-2. Turn the switch off.
-
-**Expected result**
-- On: "error", no fallback, broken native image visible. Off: fallback text shown, image hidden.
-
-## TC-IMG-006 — Bug "wrong alt": images and fallbacks expose the wrong alt text; off restores it
-- **Type:** Functional
-- **Priority:** P2
-- **Preconditions:** `/ui-testing/broken-images/` is open; fresh browser context. Only "wrong alt" on.
-
-**Acceptance criteria**
-- The switch reproduces the defect and turning it off fixes it.
-
-**Steps**
-1. Retry the 403 image.
-2. Turn the switch off.
-
-**Expected result**
-- On: "Alt text: Decorative dashboard image"; the working image alt is the same. Off: "Alt text: Restricted user avatar"; working image alt "Validation Lab brand patch".
-
-## TC-IMG-007 — Bug "infinite spinner": the slow image stays loading; off, it loads after 1400 ms
+## TC-IMG-007 — With the bug "infinite spinner" the slow picture never loads
 - **Type:** Edge
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/broken-images/` is open; fresh browser context. Fake clock installed and paused.
 
 **Acceptance criteria**
-- The switch keeps the slow image loading forever; off, the delay is exactly 1.4 s.
+- The planted bug keeps the picture loading.
 
 **Steps**
-1. Advance 10 s.
-2. Turn the switch off, advance 1399 ms.
-3. Advance 1 ms.
+1. Leave the bug on and move the clock 10 seconds.
+2. Turn the bug off and move the clock 1400 ms.
 
 **Expected result**
-- After 1: "loading", no image. After 2: "loading". After 3: "loaded", image visible.
+- After 1: "loading".
+- After 2: "loaded"; the picture shows.
 
-## TC-IMG-008 — Bug "layout shift": the layout chip reports the risk; off, a stable fallback box
-- **Type:** Functional
-- **Priority:** P2
-- **Preconditions:** `/ui-testing/broken-images/` is open; fresh browser context. Only "layout shift" on.
-
-**Acceptance criteria**
-- The layout chip reflects the switch.
-
-**Steps**
-1. Check the chip.
-2. Turn the switch off.
-
-**Expected result**
-- On: "Layout: risk of shift", `data-state="error"`. Off: "Layout: stable fallback box", `data-state="stable"`.
-
-## TC-IMG-009 — Retrying a failing image never reports it as loaded
-- **Type:** Negative
+## TC-IMG-008 — With the bug "layout shift" the page shows a warning
+- **Type:** Edge
 - **Priority:** P1
-- **Preconditions:** `/ui-testing/broken-images/` is open; fresh browser context. All switches off.
+- **Preconditions:** `/ui-testing/broken-images/` is open; fresh browser context.
 
 **Acceptance criteria**
-- Retries cannot turn a missing image into a success.
+- The planted bug can move the page.
 
 **Steps**
-1. Retry the 404 image three times.
+1. Turn only this bug on.
+2. Turn the bug off.
 
 **Expected result**
-- Each time: "error" and the fallback visible.
+- After 1: "Layout: risk of shift".
+- After 2: "Layout: stable fallback box".

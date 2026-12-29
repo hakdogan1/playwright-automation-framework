@@ -15,5 +15,7 @@ export class DragDropPage {
 
   async goto(): Promise<void> {
     await openModule(this.page, { path: DragDropPage.path, heading: this.heading, ready: this.board.card('QA review') });
+    // The loading screen covers the cards for about two seconds, and a drag cannot start under it
+    await this.page.getByRole('status', { name: 'Loading QA Practice' }).waitFor({ state: 'hidden' });
   }
 }

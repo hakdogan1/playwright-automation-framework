@@ -9,7 +9,6 @@ export class ValidationErrorsPage {
   readonly result: Locator;
   readonly message: Locator;
   readonly errors: Locator;
-  readonly toast: Locator;
 
   constructor(private readonly page: Page) {
     this.heading = moduleHeading(page, 'Validation Errors');
@@ -17,7 +16,6 @@ export class ValidationErrorsPage {
     this.result = this.root.getByTestId('form-validation-errors-result');
     this.message = this.result.locator('p').nth(1);
     this.errors = this.result.getByRole('list', { name: 'Validation errors' }).getByRole('listitem').locator('span:not([aria-hidden])');
-    this.toast = this.result.getByTestId('form-validation-errors-toast');
   }
 
   trigger(id: string): Locator {

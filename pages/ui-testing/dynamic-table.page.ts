@@ -12,9 +12,9 @@ export class DynamicTablePage {
   readonly table: DataTable;
   readonly sortByName: Locator;
   readonly emptyState: Locator;
-  readonly pageIndicator: Locator;
-  readonly previous: Locator;
-  readonly next: Locator;
+  /** "Save" and "Cancel" show only in the row that is being edited. */
+  readonly save: Locator;
+  readonly cancel: Locator;
   readonly lastAction: Locator;
 
   constructor(
@@ -31,9 +31,8 @@ export class DynamicTablePage {
     this.table = new DataTable(demo.getByRole('table'));
     this.sortByName = demo.getByRole('button', { name: /^Name/ });
     this.emptyState = demo.getByText('No rows match this filter.');
-    this.pageIndicator = demo.getByTestId('dynamic-page');
-    this.previous = demo.getByRole('button', { name: 'Prev', exact: true });
-    this.next = demo.getByRole('button', { name: 'Next', exact: true });
+    this.save = demo.getByRole('button', { name: 'Save', exact: true });
+    this.cancel = demo.getByRole('button', { name: 'Cancel', exact: true });
     this.lastAction = demo.getByTestId('dynamic-action-result');
   }
 
@@ -42,17 +41,13 @@ export class DynamicTablePage {
     return this.table.rows.locator('td:first-child');
   }
 
-  row(name: string): Locator {
-    return this.table.row(name);
-  }
-
-  button(row: Locator, name: 'Edit' | 'Save' | 'Cancel' | 'Delete'): Locator {
+  button(row: Locator, name: 'Edit' | 'Delete'): Locator {
     return row.getByRole('button', { name, exact: true });
   }
 
-  /** Inline editor field for a user id (aria-label "Role for usr-211"). */
-  editor(field: 'Name' | 'Email' | 'Role' | 'Status', userId: string): Locator {
-    return this.page.getByLabel(`${field} for ${userId}`, { exact: true });
+  /** The "Role" field of the row that is being edited. */
+  roleField(userId: string): Locator {
+    return this.page.getByLabel(`Role for ${userId}`, { exact: true });
   }
 
   async goto(): Promise<void> {

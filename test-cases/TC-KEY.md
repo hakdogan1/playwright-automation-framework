@@ -1,152 +1,171 @@
 # Keyboard Keys — test cases
 
 Module: `/ui-testing/keyboard-keys/` · Automated in `tests/01_ui-testing/01-inputs-selection/02-keyboard-keys.spec.ts`
-Source of expected values: QA Practice deployed revision 3d14d23 (`data/01_ui-testing/01-inputs-selection/keyboard-keys.data.ts`).
+Source of expected values: the Keyboard Keys page of QA Practice (2026-12-29). TC-KEY-001…009 have the same numbers as TC-KEYBOARD-001…009 on the page. TC-KEY-010 is the Caps Lock part of TC-KEYBOARD-002, TC-KEY-011 is the text part of TC-KEYBOARD-004.
+Test data: `data/01_ui-testing/01-inputs-selection/keyboard-keys.data.ts`. TC-KEY-002 and TC-KEY-006 are data-driven: one test for each key or combination.
 
-## TC-KEY-001 — The playground reports typing, last key and validation
+## TC-KEY-001 — User can type letters, numbers and special characters
 - **Type:** Smoke
 - **Priority:** P1
-- **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context. "Show live keyboard details" expanded.
+- **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context.
 
 **Acceptance criteria**
-- Metrics react to real key events.
+- Key shows the last character, Code shows the key on the keyboard.
 
 **Steps**
-1. Type "abc123456789" key by key.
-2. Press Space.
+1. Press `a`, `1` and `@` in Keyboard Input.
 
 **Expected result**
-- Characters typed = 13; Last key pressed = Space; Validation state goes Empty → Valid.
+- Key shows each character and the field has `a1@`. Code is `KeyA`, `Digit1` and `Digit2` (US keyboard, the layout Playwright uses).
 
-## TC-KEY-002 — Validation stays Invalid below 12 characters or without a digit
+## TC-KEY-002 — The page shows when the user holds a modifier key
+- **Type:** Functional
+- **Priority:** P1
+- **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context.
+
+**Acceptance criteria**
+- Each modifier key is `Pressed` only while the user holds it.
+
+**Steps**
+1. Click Keyboard Input.
+2. Hold and release the key: Ctrl, Shift, Alt or Meta.
+
+**Expected result**
+- The state of the key is `Pressed`, then `Released`.
+
+## TC-KEY-003 — User can correct a text with the keyboard
+- **Type:** Functional
+- **Priority:** P1
+- **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context.
+
+**Acceptance criteria**
+- Arrow keys move the cursor. Backspace and Delete remove one letter.
+
+**Steps**
+1. Type `cart`.
+2. Press ArrowLeft two times.
+3. Press Backspace, then Delete.
+
+**Expected result**
+- The text is `ct`.
+
+## TC-KEY-004 — The page shows the name of each special key
+- **Type:** Functional
+- **Priority:** P2
+- **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context.
+
+**Acceptance criteria**
+- Key and Code show the name of a key that types no character.
+
+**Steps**
+1. Press Enter, Space, Backspace, Delete, the arrow keys, Home, End, PageUp, PageDown, Escape and F2 one by one.
+
+**Expected result**
+- Key and Code show the name of the pressed key.
+- Home and End are checked only by name: on a Mac they do not move the cursor in a text area.
+
+## TC-KEY-005 — User can copy, cut and paste a text
+- **Type:** Functional
+- **Priority:** P1
+- **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context.
+
+**Acceptance criteria**
+- Select All, Copy, Cut and Paste work with the keyboard.
+
+**Steps**
+1. Type `hello`, select all and copy.
+2. Cut the text.
+3. Paste it again.
+
+**Expected result**
+- Last Shortcut shows `Select All`, `Copy`, `Cut` and `Paste`. The field is empty after Cut and has `hello` after Paste.
+
+## TC-KEY-006 — The page shows the keys the user presses together
+- **Type:** Functional
+- **Priority:** P2
+- **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context.
+
+**Acceptance criteria**
+- Last Shortcut shows a key pressed with Ctrl, Shift, Alt or Meta.
+
+**Steps**
+1. Press Shift+ArrowLeft or Alt+ArrowUp.
+
+**Expected result**
+- Last Shortcut shows the same keys.
+
+## TC-KEY-007 — User can move the focus with Tab
+- **Type:** Functional
+- **Priority:** P1
+- **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context.
+
+**Acceptance criteria**
+- Tab moves the focus forward, Shift+Tab moves it back.
+
+**Steps**
+1. Press Tab in Keyboard Input.
+2. Press Shift+Tab.
+
+**Expected result**
+- The Reset button is active, then Keyboard Input. Focused Field shows the same.
+
+## TC-KEY-008 — User cannot copy without a selected text
 - **Type:** Negative
 - **Priority:** P2
 - **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context.
 
 **Acceptance criteria**
-- Valid needs ≥12 characters, a letter and a digit (400 ms debounce).
+- A copy without a selection is not a copy.
 
 **Steps**
-1. Enter "abc12345678" (11 chars).
-2. Enter "abcdefghijklm" (no digit).
-3. Enter "abcdef123456" (exactly 12).
+1. Type `hello` and select nothing.
+2. Press the copy shortcut.
 
 **Expected result**
-- Invalid, Invalid, then Valid (boundary).
+- Last Shortcut shows `Ctrl+C` (`Meta+C` on a Mac), not `Copy`.
 
-## TC-KEY-003 — OTP boxes auto-advance and accept digits only
+## TC-KEY-009 — User can reset the page
 - **Type:** Functional
 - **Priority:** P1
 - **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context.
 
 **Acceptance criteria**
-- A digit moves focus forward; a non-digit is dropped.
+- Reset puts everything back to the start.
 
 **Steps**
-1. Focus box 1 and type "4a2".
+1. Type `hello` and select all.
+2. Press a letter with Caps Lock on.
+3. Click Reset.
 
 **Expected result**
-- Values ["4","2","","","",""]; focus on box 3.
+- The field is empty. Key, Code, Last Shortcut and Focused Field are `—`. Caps Lock is `Off`.
 
-## TC-KEY-004 — Backspace in an empty OTP box moves focus back
-- **Type:** Edge
+## TC-KEY-010 — The page shows if Caps Lock is on
+- **Type:** Functional
 - **Priority:** P2
 - **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context.
 
 **Acceptance criteria**
-- Backspace on an empty box focuses the previous box without clearing it.
+- Caps Lock is `On` or `Off`. The test sends the key event itself, because Playwright cannot turn on the real Caps Lock in Chromium.
 
 **Steps**
-1. Type "12" in box 1.
-2. Press Backspace in empty box 3.
+1. Press a letter with Caps Lock on.
+2. Press a letter with Caps Lock off.
 
 **Expected result**
-- Focus on box 2; values unchanged.
+- The state is `On`, then `Off`.
 
-## TC-KEY-005 — Search shows a spinner, then debounced results
+## TC-KEY-011 — Space adds a space and Enter adds a new line
 - **Type:** Functional
-- **Priority:** P1
-- **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context. Fake clock installed and paused (only advance() moves time).
-
-**Acceptance criteria**
-- Results appear only after the 550 ms debounce.
-
-**Steps**
-1. Type "Playwright".
-2. Advance 500 ms.
-3. Advance 100 ms more.
-
-**Expected result**
-- Spinner visible and no results at 500 ms; at 600 ms spinner gone and the 3 expected results shown.
-
-## TC-KEY-006 — A search without "play" reports no strong matches
-- **Type:** Negative
 - **Priority:** P2
-- **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context. Fake clock installed and paused (only advance() moves time).
-
-**Acceptance criteria**
-- Non-matching queries give a single message.
-
-**Steps**
-1. Type "cypress".
-2. Advance past the debounce.
-
-**Expected result**
-- One item: No strong matches for “cypress…”.
-
-## TC-KEY-007 — Password strength scoring (data-driven: 4 rows)
-- **Type:** Edge
-- **Priority:** P1
 - **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context.
 
 **Acceptance criteria**
-- Score label follows the documented 0–4 scale.
+- Space and Enter change the text.
 
 **Steps**
-1. Enter each of "abc", "abcdefgh", "Abc1", "Abcdefg1!".
+1. Type `one`, press Space and type `two`.
+2. Press Enter and type `three`.
 
 **Expected result**
-- Weak 1/4, Fair 2/4, Strong 3/4, Excellent 4/4, each with "(challenge needs ≥3)".
-
-## TC-KEY-008 — Phone mask formats digits, strips letters and stops at 10 digits
-- **Type:** Functional
-- **Priority:** P1
-- **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context.
-
-**Acceptance criteria**
-- Mask (XXX) XXX-XXXX; letters ignored; max 10 digits.
-
-**Steps**
-1. Type "555abc123456789" key by key.
-
-**Expected result**
-- Value "(555) 123-4567"; "Digits captured: 10/10".
-
-## TC-KEY-009 — The disabled input cannot be edited
-- **Type:** Negative
-- **Priority:** P3
-- **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context.
-
-**Acceptance criteria**
-- Disabled field keeps its seeded value.
-
-**Steps**
-1. Inspect the disabled input.
-
-**Expected result**
-- Disabled, not editable, value "Read-only release 2026-Q2".
-
-## TC-KEY-010 — Completing all inputs passes the challenge
-- **Type:** Functional
-- **Priority:** P1
-- **Preconditions:** `/ui-testing/keyboard-keys/` is open; fresh browser context.
-
-**Acceptance criteria**
-- Challenge banner appears only when OTP, search, password ≥3 and phone are complete.
-
-**Steps**
-1. Check no banner.
-2. Type 6 OTP digits, search "Playwright", password "Abcdefg1!", phone "5551234567".
-
-**Expected result**
-- No banner initially; then "SUCCESS — all QA inputs passed".
+- The text has two lines: `one two` and `three`.

@@ -7,8 +7,6 @@ export const LOGIN = def('form-login', 'Login Form', 'Sign in', { email: 'email'
 export const LOGIN_DEMO_PASSWORD = 'Password123!';
 export const VALID_LOGIN = { email: 'qa.login@example.test', password: LOGIN_DEMO_PASSWORD } as const;
 export const LOGIN_MESSAGES = {
-  success: (email: string, remember = false) => `Login success for ${email}${remember ? ' with remember me enabled' : ''}.`,
-  emptyErrors: ['Email is required.', 'Password is required.', 'Email must be valid.'],
-  invalidEmail: 'Email must be valid.',
+  success: (email: string) => `Login success for ${email}.`,
   invalidPassword: 'Invalid password.',
 } as const;

@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { captureDownload, objectUrlLog, recordObjectUrls, type CapturedDownload } from '../../utils/downloads';
+import { captureDownload, type CapturedDownload } from '../../utils/downloads';
 import { moduleHeading, openModule } from '../../utils/module';
 
 /** /ui-testing/pdf-download/ — one button that downloads a fixed PDF built as a Blob (no network). */
@@ -20,12 +20,7 @@ export class PdfDownloadPage {
     return captureDownload(this.page, () => this.button.click());
   }
 
-  objectUrls() {
-    return objectUrlLog(this.page);
-  }
-
   async goto(): Promise<void> {
-    await recordObjectUrls(this.page);
     await openModule(this.page, { path: PdfDownloadPage.path, heading: this.heading, ready: this.button });
   }
 }

@@ -1,7 +1,5 @@
 /** Expected values of /ui-testing/loader/. Source: QA Practice revision 3d14d23 (`LoaderWidget`). */
 export const LOADER = {
-  idle: 'Load metrics',
-  busy: 'Loading…',
   spinner: 'Fetching live ledger metrics…',
   delayMs: 1_600,
   metrics: [

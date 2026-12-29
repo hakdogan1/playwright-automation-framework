@@ -8,7 +8,6 @@ export class PaginationPage {
   readonly heading: Locator;
   readonly records: Locator;
   readonly currentPage: Locator;
-  readonly visibleRange: Locator;
   readonly paginator: Paginator;
 
   constructor(private readonly page: Page) {
@@ -16,7 +15,6 @@ export class PaginationPage {
     const widget = page.getByTestId('pagination-widget');
     this.records = widget.getByRole('list', { name: 'Paginated test records' }).getByRole('listitem');
     this.currentPage = widget.getByTestId('pagination-current-page');
-    this.visibleRange = widget.getByTestId('pagination-visible-range');
     this.paginator = new Paginator(widget);
   }
 

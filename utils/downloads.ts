@@ -1,51 +1,6 @@
 import { readFileSync } from 'node:fs';
 import type { Download, Page } from '@playwright/test';
 
-/** What the page passed to URL.createObjectURL (type and size of the Blob behind a download). */
-export interface ObjectUrlRecord {
-  url: string;
-  type: string;
-  size: number;
-}
-
-interface ObjectUrlLog {
-  created: ObjectUrlRecord[];
-  revoked: string[];
-}
-
-declare global {
-  interface Window {
-    __pqfObjectUrls?: ObjectUrlLog;
-  }
-}
-
-/**
- * Records every Blob turned into an object URL and every revoked URL, so a test can check the
- * MIME type of a client-side download (Playwright's Download object does not expose it).
- * Observation only: the original functions are called unchanged. Call before navigating.
- */
-export async function recordObjectUrls(page: Page): Promise<void> {
-  await page.addInitScript(() => {
-    const log: ObjectUrlLog = { created: [], revoked: [] };
-    window.__pqfObjectUrls = log;
-    const create = URL.createObjectURL.bind(URL);
-    const revoke = URL.revokeObjectURL.bind(URL);
-    URL.createObjectURL = (object: Blob | MediaSource) => {
-      const url = create(object);
-      if (object instanceof Blob) log.created.push({ url, type: object.type, size: object.size });
-      return url;
-    };
-    URL.revokeObjectURL = (url: string) => {
-      log.revoked.push(url);
-      revoke(url);
-    };
-  });
-}
-
-export async function objectUrlLog(page: Page): Promise<ObjectUrlLog> {
-  return page.evaluate(() => window.__pqfObjectUrls ?? { created: [], revoked: [] });
-}
-
 export interface CapturedDownload {
   download: Download;
   name: string;

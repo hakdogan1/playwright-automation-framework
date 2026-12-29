@@ -20,11 +20,6 @@ export class ModalsPage {
     this.latestRow = page.getByTestId('modal-row');
   }
 
-  /** Rows added through the dialog, in insertion order. */
-  rows(): Locator {
-    return this.openButton.locator('xpath=following-sibling::ul[1]').getByRole('listitem');
-  }
-
   async goto(): Promise<void> {
     await this.page.goto(ModalsPage.path);
     await expect(this.heading).toBeVisible();
