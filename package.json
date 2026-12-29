@@ -18,7 +18,7 @@
     "test:qa-practice": "playwright test --project=qa-practice-chromium --project=qa-practice-mobile",
     "test:ui:all": "playwright test --project=qa-practice-chromium tests/01_ui-testing/00_all-ui-test/00-all-pages.spec.ts",
     "test:api": "TEST_ENV=local playwright test --project=qa-practice-chromium --project=qa-practice-fullstack-local tests/02_api-testing",
-    "test:db": "TEST_ENV=local node --env-file=../qapractice-api/.env node_modules/@playwright/test/cli.js test --project=qa-practice-fullstack-local tests/03_db-testing",
+    "test:db": "playwright test --project=qa-practice-fullstack-local tests/03_db-testing",
     "test:cross-browser": "playwright test --project=qa-practice-firefox --project=qa-practice-webkit",
     "report": "playwright show-report \"$(head -1 evidence/latest)/html\"",
     "report:allure": "ALLURE_NO_ANALYTICS=true allure allure2 \"$(head -1 evidence/latest)/allure-results\" --output \"$(head -1 evidence/latest)/allure\" --name \"QA Practice\" && allure open \"$(head -1 evidence/latest)/allure\"",

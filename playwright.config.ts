@@ -4,7 +4,7 @@ import { resolveEnvironment } from './core/config/env';
 import { ensureRun } from './core/reporting/run-context';
 import { buildPolicy } from './core/guard/policy';
 import type { CoreOptions } from './core/fixtures';
-import { qaPractice, QA_PRACTICE_ANALYTICS_IDS } from './app.config';
+import { LOCAL_SITE, PRACTICE_API, qaPractice, QA_PRACTICE_ANALYTICS_IDS } from './app.config';
 
 const isCI = !!process.env.CI;
 // On your own computer you see the browser, and it waits half a second after each step.
@@ -37,6 +37,17 @@ const qaOptions: Partial<CoreOptions> & { baseURL: string; headless: boolean; la
   guardPolicy: buildPolicy({ env: qa.env, appHosts: [qaHost] }),
   analyticsIds: QA_PRACTICE_ANALYTICS_IDS,
   requireTcId: true,
+};
+// Always this computer. The local policy lets unknown hosts through, so the online API is blocked by name.
+const localOptions: typeof qaOptions = {
+  ...qaOptions,
+  baseURL: LOCAL_SITE,
+  testEnv: 'local',
+  guardPolicy: buildPolicy({
+    env: 'local',
+    appHosts: [new URL(LOCAL_SITE).host, new URL(PRACTICE_API.local).host],
+    extraRules: [{ name: 'online-api', host: new URL(PRACTICE_API.production).host, action: 'block', category: 'backend-blocked', reason: 'Local tests never use the online API.' }],
+  }),
 };
 const siteChromium = { launchOptions: { ...chromiumLaunch.launchOptions, slowMo } };
 const seedOptions: typeof qaOptions = { ...qaOptions, requireTcId: false };
@@ -127,14 +138,14 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], ...seedOptions, ...siteChromium },
     },
     {
-      // UI → API → database with the real practice API. Needs the site, qapractice-api and PostgreSQL on this
-      // computer: TEST_ENV=local BASE_URL=http://localhost:3100. The API tests need only the API: npm run test:api. The tests are @destructive, so production refuses them.
+      // Tests that change data. They always use this computer, also without TEST_ENV, so the run button of VS Code works.
+      // They need qapractice-api and PostgreSQL; the page tests also need the site (npx next dev -p 3100).
       name: 'qa-practice-fullstack-local',
       testDir: './tests',
       testMatch: '**/*.local.spec.ts',
       testIgnore: [],
       default: false,
-      use: { ...devices['Desktop Chrome'], ...qaOptions, ...siteChromium },
+      use: { ...devices['Desktop Chrome'], ...localOptions, ...siteChromium },
     },
     {
       name: 'qa-practice-webkit',
