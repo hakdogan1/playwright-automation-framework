@@ -83,6 +83,7 @@ Docs: [architecture](docs/architecture.md) · [production guard](docs/production
 | `npx playwright test --project=qa-practice-chromium tests/05_demo-shop` | Only the tests of one folder or file. Use this while you change a page |
 | `HEADLESS=1 npm run test:smoke` | The site tests show the browser on your computer and wait half a second after each step. `HEADLESS=1` hides it and runs at full speed |
 | `npm run test:ui:all` | Opens all 46 UI pages and checks that each one is healthy |
+| `npm run test:api` | The API tests. Needs the practice API and its database on this computer (port 4000) |
 | `npm run test:cross-browser` | Firefox + WebKit (needs `npx playwright install firefox webkit`) |
 | `npm run tc:validate` | Test cases ⇄ tests consistency |
 | `npm run ai:guard` | Fails if a change touches test oracles without approval (exit 2 = could not inspect) |

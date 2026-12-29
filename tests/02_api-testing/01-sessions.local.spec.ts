@@ -1,0 +1,38 @@
+// https://qapractice.hakdogan.com/api-testing/
+
+import { test, expect, tc } from '../../fixtures/api';
+import { MIA } from '../../data/02_api-testing/api.data';
+import { sessionSchema } from '../../data/02_api-testing/schemas';
+import { logValue } from '../../utils/log';
+
+// Positive: the token of a sign-in really works
+test('user can sign in', { tag: '@destructive', annotation: tc('TC-API-001') }, async ({ api }) => {
+  // Sign in
+  const response = await api.post('/sessions', { data: { email: MIA.email, password: MIA.password } });
+
+  // Check the answer
+  expect(response.status()).toBe(201);
+  const session = sessionSchema.parse(await response.json());
+  expect(session.userId).toBe(MIA.id);
+
+  // Use the token to read the own profile
+  const profile = await api.get(`/users/${MIA.id}`, { token: session.token });
+
+  // Check the profile
+  expect(profile.status()).toBe(200);
+  expect(await profile.json()).toMatchObject({ id: MIA.id, email: MIA.email });
+  logValue('signed in user', session.userId);
+});
+
+// Negative: a wrong password gives no token
+test('user cannot sign in with a wrong password', { tag: '@negative', annotation: tc('TC-API-002') }, async ({ api }) => {
+  // Sign in with a wrong password
+  const response = await api.post('/sessions', { data: { email: MIA.email, password: 'wrong-password' } });
+
+  // Check the error
+  expect(response.status()).toBe(401);
+  const error: unknown = await response.json();
+  expect(error).toMatchObject({ error: 'unauthorized' });
+  expect(error).not.toHaveProperty('token');
+  logValue('status', response.status());
+});

@@ -13,3 +13,9 @@ export const qaPractice: AppDefinition = {
 
 /** GA4 property shared with hakdogan.com (public, from the app source). */
 export const QA_PRACTICE_ANALYTICS_IDS = ['G-L3VW7MVS0V'] as const;
+
+/** The practice API behind the site. Tests that change data use only the local one. */
+export const PRACTICE_API = {
+  production: 'https://api.qapractice.hakdogan.com/api/v1',
+  local: 'http://localhost:4000/api/v1',
+} as const;
