@@ -101,8 +101,6 @@ export default defineConfig({
     {
       name: 'qa-practice-mobile',
       testDir: './tests',
-      // API tests have no screen, so once is enough.
-      testIgnore: ['**/*.local.spec.ts', '**/02_api-testing/**'],
       grep: /@smoke|@responsive/,
       use: { ...devices['Pixel 7'], ...qaOptions, ...siteChromium },
     },
