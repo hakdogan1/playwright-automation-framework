@@ -1,8 +1,8 @@
 // https://qapractice.hakdogan.com/full-stack-testing/cancel-order/
 
 import { test, expect, tc } from '../../fixtures/full-stack';
-import { QA_TOKEN } from '../../data/02_api-testing/api.data';
 import { COURSE, CUSTOMER, QUANTITY, TOTAL } from '../../data/04_fullstack/fullstack.data';
+import { QA_TOKEN } from '../../utils/credentials';
 import { logVerified } from '../../utils/log';
 
 // Creates and cancels a real order in the practice database on this computer. The default data comes back after one hour

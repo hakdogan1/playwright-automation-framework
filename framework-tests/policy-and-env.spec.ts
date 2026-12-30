@@ -1,8 +1,12 @@
+import { spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { parseEnv } from 'node:util';
 import { test, expect } from '@playwright/test';
 import { evaluateRequest, buildPolicy, hostMatches } from '../core/guard/policy';
 import { NetworkGuard, GuardViolationError } from '../core/guard/guard';
-import { resolveEnvironment, EnvironmentConfigError, type AppDefinition } from '../core/config/env';
+import { loadDotEnv, resolveEnvironment, EnvironmentConfigError, type AppDefinition } from '../core/config/env';
 import { tc, bug, tcIdsOf } from '../core/fixtures/annotations';
+import { readCredentials } from '../utils/credentials';
 
 /** Pure unit tests: no browser, no network. */
 
@@ -52,6 +56,72 @@ test.describe('resolveEnvironment', () => {
       guardMode: 'observe',
       defaulted: false,
     });
+  });
+});
+
+test.describe('.env and logins', () => {
+  const EXAMPLE = parseEnv(readFileSync('.env.example', 'utf8'));
+
+  test('.env is loaded, but a value from the terminal wins', ({}, testInfo) => {
+    const file = testInfo.outputPath('.env');
+    writeFileSync(file, 'TEST_ENV=local\nLOGIN_PASSWORD="from file"\n');
+    const env: Record<string, string | undefined> = { LOGIN_PASSWORD: 'from terminal' };
+    loadDotEnv(file, env);
+    expect(env).toEqual({ TEST_ENV: 'local', LOGIN_PASSWORD: 'from terminal' });
+  });
+
+  test('CI does not read .env, and a missing file is fine', ({}, testInfo) => {
+    const file = testInfo.outputPath('.env');
+    writeFileSync(file, 'TEST_ENV=local\n');
+    const ci = { CI: 'true' };
+    loadDotEnv(file, ci);
+    expect(ci).toEqual({ CI: 'true' });
+    const empty = {};
+    loadDotEnv(testInfo.outputPath('missing.env'), empty);
+    expect(empty).toEqual({});
+  });
+
+  test('.env cannot weaken the production guard', ({}, testInfo) => {
+    const file = testInfo.outputPath('.env');
+    const load = (content: string) => {
+      const env: Record<string, string | undefined> = {};
+      writeFileSync(file, content);
+      loadDotEnv(file, env);
+      return () => resolveEnvironment(app, env);
+    };
+    expect(load('GUARD_MODE=observe')).toThrow(/observe is not allowed/);
+    expect(load('TEST_ENV=local\nBASE_URL=https://app.example.com')).toThrow(/production host/);
+  });
+
+  test('a copy of .env.example keeps the safe production default', () => {
+    expect(resolveEnvironment(app, EXAMPLE)).toMatchObject({ env: 'production', guardMode: 'enforce', defaulted: true });
+  });
+
+  test('the demo login is the same in .env.example and in the test cases', () => {
+    for (const file of ['test-cases/TC-INP.md', 'test-cases/TC-LGN.md']) expect(readFileSync(file, 'utf8')).toContain(EXAMPLE.LOGIN_EMAIL);
+  });
+
+  test('a login comes from the environment, else from .env.example', () => {
+    // The two database connections are not logins
+    const LOGINS = Object.fromEntries(Object.entries(EXAMPLE).filter(([name]) => !name.endsWith('_URL')));
+    expect(readCredentials({})).toEqual(LOGINS);
+    expect(readCredentials({ LOGIN_PASSWORD: 'mine', API_QA_TOKEN: '' })).toEqual({ ...LOGINS, LOGIN_PASSWORD: 'mine' });
+  });
+
+  test('a wrong login shows the name of the variable, not its value', () => {
+    let message = '';
+    try {
+      readCredentials({ LOGIN_EMAIL: 'my-secret-value' });
+    } catch (error) {
+      message = String(error);
+    }
+    expect(message).toContain('LOGIN_EMAIL');
+    expect(message).not.toContain('my-secret-value');
+  });
+
+  test('Git ignores .env files and publishes only .env.example', () => {
+    const ignored = (file: string) => spawnSync('git', ['check-ignore', '-q', '--no-index', file]).status === 0;
+    expect(['.env', '.env.local', '.env.production', '.env.example'].map(ignored)).toEqual([true, true, true, false]);
   });
 });
 

@@ -9,7 +9,6 @@ export const STOCK_ORDER = { sku: 'QA-COURSE-03', quantity: 4 } as const;
 export const REFUSED_ORDER = { userId: 'u-1010', items: [{ sku: 'DB-03', quantity: 1 }, { sku: 'BK-07', quantity: 10 }] } as const;
 export const REFUSED_CUSTOMER_ID = 1010;
 
-export const MIA_EMAIL = 'mia.schmidt@example.com';
 export const UNKNOWN_USER_ID = 999_999;
 
 /** The 200 orders of the default data. Later orders can have a bug on purpose. */

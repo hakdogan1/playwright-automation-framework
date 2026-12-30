@@ -17,14 +17,14 @@ pages/                page objects (locators + actions, no assertions); one file
   components/         parts that more than one page uses
 data/                 expected values and synthetic test data (@example.test), same folders as the tests
 fixtures/             test, expect, tc() and one fixture per page object; api.ts, db.ts and full-stack.ts have the fixtures of the API, database and local Full Stack tests
-utils/                small helpers: console log, clock, downloads, readiness of the page
+utils/                small helpers: logins from the environment (credentials.ts), console log, clock, downloads, readiness of the page
 test-cases/           manual test cases with TC-IDs
 agents/seed.spec.ts   seed for Playwright Test Agents
 app.config.ts         hosts and environments of the site
 
 The reusable part
 core/                 must not import the code of the site (enforced by ESLint)
-  config/env.ts       fail-safe TEST_ENV / BASE_URL / GUARD_MODE resolution (zod)
+  config/env.ts       fail-safe TEST_ENV / BASE_URL / GUARD_MODE resolution (zod); loads .env, but never in CI
   guard/              policy table + NetworkGuard (browser routes, WebSockets, APIRequestContext)
   fixtures/           test = guard + evidence + quality gates (TC-ID, @destructive); tc(), bug()
   reporting/          classifier, BugDraft, bug-draft reporter, TC validator

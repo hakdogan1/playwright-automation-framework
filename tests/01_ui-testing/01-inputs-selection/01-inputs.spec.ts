@@ -1,6 +1,8 @@
 // https://qapractice.hakdogan.com/ui-testing/inputs/
 
 import { test, expect, tc } from '../../../fixtures';
+import { WEAK_PASSWORD, WRONG_EMAIL } from '../../../data/01_ui-testing/01-inputs-selection/inputs.data';
+import { LOGIN_USER } from '../../../utils/credentials';
 import { logVerified } from '../../../utils/log';
 
 // Positive: a user with a correct email and password can sign in
@@ -9,12 +11,12 @@ test('user can sign in', { tag: '@smoke', annotation: tc('TC-INP-008') }, async 
   await inputsPage.openFromHomePage();
 
   // Enter a correct email and password, then click "Sign in"
-  await inputsPage.email.fill('demo@hakdogan.com');
-  await inputsPage.password.fill('Password123!');
+  await inputsPage.email.fill(LOGIN_USER.email);
+  await inputsPage.password.fill(LOGIN_USER.password);
   await inputsPage.signIn.click();
 
   // Check that the success message shows the same email
-  await expect(inputsPage.result).toContainText('Login successful — welcome, demo@hakdogan.com');
+  await expect(inputsPage.result).toContainText(`Login successful — welcome, ${LOGIN_USER.email}`);
 
   // Write the message from the page to the console
   await logVerified('message', inputsPage.result);
@@ -26,8 +28,8 @@ test('user cannot sign in with a weak password', { tag: '@negative', annotation:
   await inputsPage.openFromHomePage();
 
   // Enter a correct email and a password that is too weak, then click "Sign in"
-  await inputsPage.email.fill('demo@hakdogan.com');
-  await inputsPage.password.fill('123');
+  await inputsPage.email.fill(LOGIN_USER.email);
+  await inputsPage.password.fill(WEAK_PASSWORD);
   await inputsPage.signIn.click();
 
   // Check that the page shows the password error
@@ -43,8 +45,8 @@ test('user cannot sign in with a wrong email', { tag: '@negative', annotation: t
   await inputsPage.openFromHomePage();
 
   // Enter an email without "@" and a correct password, then click "Sign in"
-  await inputsPage.email.fill('demo.hakdogan.com');
-  await inputsPage.password.fill('Password123!');
+  await inputsPage.email.fill(WRONG_EMAIL);
+  await inputsPage.password.fill(LOGIN_USER.password);
   await inputsPage.signIn.click();
 
   // Check that the page shows the email error

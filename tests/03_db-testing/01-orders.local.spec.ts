@@ -2,9 +2,9 @@
 
 import type { Client } from 'pg';
 import { test, expect, tc } from '../../fixtures/db';
-import { QA_TOKEN } from '../../data/02_api-testing/api.data';
 import { orderSchema } from '../../data/02_api-testing/schemas';
 import { PAYMENT_TOKEN, REFUSED_CUSTOMER_ID, REFUSED_ORDER, SAVED_ORDER, STOCK_ORDER } from '../../data/03_db-testing/db.data';
+import { QA_TOKEN } from '../../utils/credentials';
 import { logValue } from '../../utils/log';
 
 // The API creates the order. The test reads the tables itself

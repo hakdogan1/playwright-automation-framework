@@ -1,8 +1,9 @@
 // https://qapractice.hakdogan.com/api-testing/
 
 import { test, expect, tc } from '../../fixtures/api';
-import { ORDER, ORDER_TO_CANCEL, QA_TOKEN, TOO_MANY } from '../../data/02_api-testing/api.data';
+import { ORDER, ORDER_TO_CANCEL, TOO_MANY } from '../../data/02_api-testing/api.data';
 import { orderSchema, productSchema } from '../../data/02_api-testing/schemas';
+import { QA_TOKEN } from '../../utils/credentials';
 import type { PracticeApi } from '../../utils/practice-api';
 import { logValue } from '../../utils/log';
 
