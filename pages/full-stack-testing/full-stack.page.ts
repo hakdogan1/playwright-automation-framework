@@ -40,7 +40,7 @@ export class FullStackPage {
   readonly report: Locator;
   readonly reportText: Locator;
 
-  constructor(private readonly page: Page) {
+  constructor(protected readonly page: Page) {
     const step = (heading: string) => page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2, name: heading, exact: true }) });
     const button = (name: string) => page.getByRole('button', { name, exact: true });
     this.customer = page.getByLabel('Customer', { exact: true });
