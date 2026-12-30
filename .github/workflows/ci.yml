@@ -1,6 +1,7 @@
 name: CI
 
-# Pull requests and main run the @smoke tests against the live site. To run all tests, start this
+# Pull requests run the @smoke tests against the live site. main runs them only when no green pull
+# request tested exactly the same files in the last day. To run all tests, start this
 # workflow by hand: Actions → CI → Run workflow.
 # Everything here also runs locally: npm run check && npm run test:qa-practice
 #
@@ -101,8 +102,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
+      actions: read
       contents: read
       pull-requests: read
+    outputs:
+      smoke_tested: ${{ steps.tested.outputs.same }}
     steps:
       - name: AI Guard gate (fail closed)
         env:
@@ -156,11 +160,28 @@ jobs:
         run: npm run ai:guard
       - run: npx playwright install --with-deps chromium
       - run: npm run test:framework
+      # A Git tree names the content of every file. A pull request with green smoke tests stores the
+      # artifact tested-<tree> for one day. Any doubt or API error means "not tested": the smoke tests run.
+      - name: Did a green pull request test the same files?
+        id: tested
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          same=false
+          tree="$(git rev-parse 'HEAD^{tree}')"
+          runs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100&name=tested-${tree}" --jq '.artifacts[] | select(.expired | not) | .workflow_run.id')" || runs=''
+          for run in $runs; do
+            green="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${run}" --jq '.path == ".github/workflows/ci.yml" and .event == "pull_request" and .conclusion == "success" and .head_repository.full_name == .repository.full_name' || true)"
+            if [ "$green" = "true" ]; then same=true; echo "Run $run tested the same files. The smoke tests do not run again."; break; fi
+          done
+          echo "Same files already tested: $same (tree $tree)"
+          echo "same=$same" >> "$GITHUB_OUTPUT"
 
   qa-practice:
     needs: quality
     # quality runs with always(), so a skipped baseline job would otherwise skip this job too.
-    if: always() && needs.quality.result == 'success'
+    if: always() && needs.quality.result == 'success' && needs.quality.outputs.smoke_tested != 'true'
     runs-on: ubuntu-24.04
     # One test at a time on the live site (playwright.config.ts), so the run of all tests takes long.
     timeout-minutes: 60
@@ -186,6 +207,20 @@ jobs:
       - name: Smoke tests
         if: github.event_name != 'workflow_dispatch'
         run: npx playwright test --project=qa-practice-chromium --project=qa-practice-mobile --grep @smoke
+      - name: Name the tested files
+        id: tree
+        if: github.event_name == 'pull_request'
+        run: |
+          tree="$(git rev-parse 'HEAD^{tree}')"
+          echo "$tree" > "$RUNNER_TEMP/tested-tree.txt"
+          echo "sha=$tree" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: tested-${{ steps.tree.outputs.sha }}
+          path: ${{ runner.temp }}/tested-tree.txt
+          if-no-files-found: error
+          retention-days: 1
       - name: All tests (started by hand)
         if: github.event_name == 'workflow_dispatch'
         run: npx playwright test --project=qa-practice-chromium --project=qa-practice-mobile
