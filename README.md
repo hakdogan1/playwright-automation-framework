@@ -168,3 +168,6 @@ Docs: [architecture](docs/architecture.md) · [production guard](docs/production
 ## Rules
 No fixed sleeps, no `force`, no hidden retries. Role/label locators first.
 Test data uses `@example.test`. AI never changes assertions or files issues (see `AGENTS.md`).
+
+## License
+[MIT](LICENSE)

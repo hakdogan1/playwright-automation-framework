@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Reusable Playwright + TypeScript quality framework with a production guard, TC traceability and bug drafting. Reference app: QA Practice.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": ">=22.18"
   },
