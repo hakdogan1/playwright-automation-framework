@@ -21,4 +21,4 @@ export const PRACTICE_API = {
 } as const;
 
 /** The site on this computer, for the page tests that create real orders. */
-export const LOCAL_SITE = 'http://localhost:3100';
+export const LOCAL_SITE = 'http://localhost:3200';

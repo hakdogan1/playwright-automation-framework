@@ -139,7 +139,7 @@ export default defineConfig({
     },
     {
       // Tests that change data. They always use this computer, also without TEST_ENV, so the run button of VS Code works.
-      // They need qapractice-api and PostgreSQL; the page tests also need the site (npx next dev -p 3100).
+      // They need qapractice-api and PostgreSQL; the page tests also need the site (npx next dev -p 3200).
       name: 'qa-practice-fullstack-local',
       testDir: './tests',
       testMatch: '**/*.local.spec.ts',
