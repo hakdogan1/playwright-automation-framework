@@ -2,8 +2,8 @@
 
 import type { Client } from 'pg';
 import { test, expect, tc } from '../../fixtures/full-stack';
-import { QA_TOKEN } from '../../data/02_api-testing/api.data';
 import { COURSE, CUSTOMER, HIDDEN_BUGS, QUANTITY, TOTAL } from '../../data/04_fullstack/fullstack.data';
+import { QA_TOKEN } from '../../utils/credentials';
 import { logVerified } from '../../utils/log';
 
 // Creates real orders in the practice database on this computer. The default data comes back after one hour

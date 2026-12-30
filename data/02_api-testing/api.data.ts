@@ -1,8 +1,8 @@
-/** Test data of the practice API. Tokens and password are public: the API page of the site shows them. */
-export const QA_TOKEN = 'qa-training-token';
-export const ADMIN_TOKEN = 'admin-training-token';
+/** Test data of the practice API. The logins and tokens are in utils/credentials.ts. */
 
-export const MIA = { id: 'u-1002', email: 'mia.schmidt@example.com', password: 'Practice123!' } as const;
+/** Mia Schmidt, the customer who signs in (API_USER). */
+export const MIA = { id: 'u-1002' } as const;
+export const WRONG_PASSWORD = 'wrong-password';
 
 /** A new email for each run, so two runs never meet. */
 export const newUser = () => ({ email: `api-${crypto.randomUUID()}@example.test`, firstName: 'Sam', lastName: 'Tester' });

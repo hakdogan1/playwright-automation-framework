@@ -38,6 +38,7 @@ Run against production (QA Practice build `3d14d23`, read-only guard). Evidence 
 ```bash
 npm ci
 npx playwright install chromium
+cp .env.example .env          # .env.example ==> .env: your local settings and logins
 npm run check                 # typecheck, lint, TC validator, privacy gate, framework self-tests
 npm run privacy:check         # fail-closed check of what Git would publish (docs/evidence-privacy.md)
 npm run evidence:export -- <runId>  # sanitized, metadata-only copy of one run (never uploads)
@@ -51,11 +52,82 @@ Jenkins also keeps the Playwright and Allure reports of each build (`REPORTS`, o
 Without `TEST_ENV`, tests run with the strictest (production) policy.
 Every run writes its evidence to `evidence/runs/<runId>/` (git-ignored). Tests never delete evidence; `npm run evidence:prune` removes old runs, see the retention policy.
 
+### Run each kind of test
+
+| Tests | What you need | Command |
+|---|---|---|
+| UI, on the live site (read-only) | only this repository | `npm run test:qa-practice` |
+| UI, only the most important ones | only this repository | `npm run test:smoke` |
+| Full Stack pages, with prepared API answers | only this repository | `npm run test:fullstack` |
+| API | the practice API in Docker | `npm run test:api` |
+| Database | the practice API in Docker | `npm run test:db` |
+| Full Stack: page, API and database together | the practice API in Docker and QA Practice on `http://localhost:3200` | `npm run test:fullstack:local` |
+
+**The practice API in Docker.** You need Docker Desktop. Both folders must be next to each other:
+```bash
+cd ..
+git clone https://github.com/hakdogan1/qapractice-api.git
+cd qapractice-api
+docker compose up -d --wait   # database, tables, demo data and the API on port 4000
+cd ../playwright-automation-framework
+npm run test:api
+npm run test:db
+```
+The connections are ready in `.env.example`, so your `.env` already has them.
+These tests change data, so they use only the database on your computer, never the online one. Stop it with `docker compose down` in `qapractice-api`.
+The source of the QA Practice site is not public, so the last kind of test runs only for its owner. `npm run test:fullstack` tests the same pages for everybody.
+On Windows, run the commands in WSL.
+
 | Variable | Values | Default |
 |---|---|---|
 | `TEST_ENV` | `local`, `ci`, `staging`, `production` | `production` (safe default) |
 | `BASE_URL` | absolute URL | from `app.config.ts` |
 | `GUARD_MODE` | `enforce`, `observe` (not allowed in production) | `enforce` |
+| `HEADLESS` | `1` hides the browser | not set: you see the browser |
+| `LOGIN_EMAIL`, `LOGIN_PASSWORD` | login of the sign-in forms | public demo login |
+| `API_USER_EMAIL`, `API_USER_PASSWORD` | a customer of the practice API | public demo login |
+| `API_QA_TOKEN`, `API_ADMIN_TOKEN` | tokens of the practice API | public demo tokens |
+| `READER_URL`, `WRITER_URL` | connections to the local practice database | the database of `docker compose up`, with public practice passwords |
+
+## Settings and logins
+
+**On your computer: `.env.example` ==> `.env`**
+
+1. Copy `.env.example` and name the copy `.env`: `cp .env.example .env`
+2. Change your values only in `.env`. It starts with the public demo logins, so the tests work at once.
+
+Keep `.env.example` in the project. The framework loads `.env` for you, also in VS Code.
+The first value it finds wins: 1. your terminal, 2. `.env`, 3. the demo login in `.env.example`.
+
+**What belongs where**
+
+| Place | Content |
+|---|---|
+| `.env` | your own settings, logins and tokens. Only on your computer |
+| `.env.example` | the names of all variables, the public demo logins of QA Practice and the connections to the local practice database |
+| `utils/credentials.ts` | reads and checks the logins. An error shows the name of the variable, never its value |
+| `core/config/env.ts` | checks `TEST_ENV`, `BASE_URL` and `GUARD_MODE` |
+| `data/` | wrong passwords, other test data and expected results |
+
+**Git.** Git ignores `.env` and `.env.*`. Only `.env.example` is published, so never write a real password in it. If a real password was pushed, change the password first: deleting the file does not remove it from the Git history.
+
+**CI.** CI does not read `.env`. The tests of QA Practice need no secrets there. For a private app, keep the logins in the CI tool and give them only to the step that runs the tests.
+
+GitHub: Settings → Secrets and variables → Actions → New repository secret.
+```yaml
+- run: npm run test:smoke
+  env:
+    LOGIN_EMAIL: ${{ secrets.LOGIN_EMAIL }}
+    LOGIN_PASSWORD: ${{ secrets.LOGIN_PASSWORD }}
+```
+Jenkins: Manage Jenkins → Credentials → Add, kind "Username with password", ID `app-login`.
+```groovy
+withCredentials([usernamePassword(credentialsId: 'app-login', usernameVariable: 'LOGIN_EMAIL', passwordVariable: 'LOGIN_PASSWORD')]) {
+  sh 'npm run test:smoke'
+}
+```
+Both tools hide the values in the log, but not in screenshots, videos and traces. Use test accounts only, and keep these files private.
+An empty or missing secret falls back to the demo login. GitHub gives no secrets to pull requests from forks.
 
 ## What is inside
 | Layer | Path | Purpose |
@@ -83,8 +155,10 @@ Docs: [architecture](docs/architecture.md) · [production guard](docs/production
 | `npx playwright test --project=qa-practice-chromium tests/05_demo-shop` | Only the tests of one folder or file. Use this while you change a page |
 | `HEADLESS=1 npm run test:smoke` | The site tests show the browser on your computer and wait half a second after each step. `HEADLESS=1` hides it and runs at full speed |
 | `npm run test:ui:all` | Opens all 46 UI pages and checks that each one is healthy |
-| `npm run test:api` | The API tests. Needs the practice API and its database on this computer (port 4000) |
-| `npm run test:db` | The database tests. Also needs the repository `qapractice-api` next to this one: its `.env` file has the local connections |
+| `npm run test:api` | The API tests. Needs the practice API in Docker, see [Run each kind of test](#run-each-kind-of-test) |
+| `npm run test:db` | The database tests. Needs the same |
+| `npm run test:fullstack` | The Full Stack pages on the live site, with prepared API answers |
+| `npm run test:fullstack:local` | Real orders through page, API and database. Also needs the site on port 3200 |
 | `npm run test:cross-browser` | Firefox + WebKit (needs `npx playwright install firefox webkit`) |
 | `npm run tc:validate` | Test cases ⇄ tests consistency |
 | `npm run ai:guard` | Fails if a change touches test oracles without approval (exit 2 = could not inspect) |

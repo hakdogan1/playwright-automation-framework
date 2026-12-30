@@ -2,7 +2,8 @@
 
 import { test, expect, tc } from '../../fixtures/db';
 import { newUser } from '../../data/02_api-testing/api.data';
-import { FOREIGN_KEY_VIOLATION, MIA_EMAIL, NO_PERMISSION, UNIQUE_VIOLATION, UNKNOWN_USER_ID } from '../../data/03_db-testing/db.data';
+import { FOREIGN_KEY_VIOLATION, NO_PERMISSION, UNIQUE_VIOLATION, UNKNOWN_USER_ID } from '../../data/03_db-testing/db.data';
+import { API_USER } from '../../utils/credentials';
 import { logValue } from '../../utils/log';
 
 // The rules of the tables. The writer takes every change back, so no data stays
@@ -10,7 +11,7 @@ import { logValue } from '../../utils/log';
 // Negative: two users cannot have the same email
 test('the same email cannot be saved twice', { tag: '@negative', annotation: tc('TC-DB-004') }, async ({ writer }) => {
   // Save a user with the email of Mia
-  const save = writer.query("INSERT INTO users (email, first_name, last_name) VALUES ($1, 'Sam', 'Tester')", [MIA_EMAIL]);
+  const save = writer.query("INSERT INTO users (email, first_name, last_name) VALUES ($1, 'Sam', 'Tester')", [API_USER.email]);
 
   // Check the error of the database
   await expect(save).rejects.toMatchObject({ code: UNIQUE_VIOLATION, constraint: 'users_email_key' });

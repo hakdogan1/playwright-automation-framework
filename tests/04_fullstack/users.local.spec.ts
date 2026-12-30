@@ -1,7 +1,8 @@
 // https://qapractice.hakdogan.com/full-stack-testing/users/
 
 import { test, expect, tc } from '../../fixtures/full-stack';
-import { ADMIN_TOKEN, newUser } from '../../data/02_api-testing/api.data';
+import { newUser } from '../../data/02_api-testing/api.data';
+import { ADMIN_TOKEN } from '../../utils/credentials';
 import { logVerified } from '../../utils/log';
 
 // Creates a real user in the practice database on this computer and deletes it at the end

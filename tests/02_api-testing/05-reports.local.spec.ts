@@ -1,8 +1,9 @@
 // https://qapractice.hakdogan.com/api-testing/
 
 import { test, expect, tc } from '../../fixtures/api';
-import { CSV_HEADER, QA_TOKEN } from '../../data/02_api-testing/api.data';
+import { CSV_HEADER } from '../../data/02_api-testing/api.data';
 import { reportJobSchema } from '../../data/02_api-testing/schemas';
+import { QA_TOKEN } from '../../utils/credentials';
 import { logValue } from '../../utils/log';
 
 // The API needs about 2 seconds to make the file

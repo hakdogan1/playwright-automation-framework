@@ -1,12 +1,15 @@
+import { resolve } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 import { version as playwrightVersion } from '@playwright/test/package.json';
-import { resolveEnvironment } from './core/config/env';
+import { loadDotEnv, resolveEnvironment } from './core/config/env';
 import { ensureRun } from './core/reporting/run-context';
 import { buildPolicy } from './core/guard/policy';
 import type { CoreOptions } from './core/fixtures';
 import { LOCAL_SITE, PRACTICE_API, qaPractice, QA_PRACTICE_ANALYTICS_IDS } from './app.config';
 
 const isCI = !!process.env.CI;
+// Your own settings and logins (copy .env.example to .env). CI does not read this file.
+loadDotEnv(resolve(__dirname, '.env'));
 // On your own computer you see the browser, and it waits half a second after each step.
 // CI has no screen. HEADLESS=1 hides the browser and runs at full speed.
 const showBrowser = !isCI && !process.env.HEADLESS;

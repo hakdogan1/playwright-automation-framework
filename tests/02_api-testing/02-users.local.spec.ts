@@ -1,8 +1,9 @@
 // https://qapractice.hakdogan.com/api-testing/
 
 import { test, expect, tc } from '../../fixtures/api';
-import { ADMIN_TOKEN, MIA, newUser } from '../../data/02_api-testing/api.data';
+import { newUser } from '../../data/02_api-testing/api.data';
 import { sessionSchema, userSchema } from '../../data/02_api-testing/schemas';
+import { ADMIN_TOKEN, API_USER } from '../../utils/credentials';
 import { logValue } from '../../utils/log';
 
 // Positive: the whole life of a user
@@ -38,7 +39,7 @@ test('admin can add, change and delete a user', { tag: '@destructive', annotatio
 // Negative: two users cannot have the same email
 test('admin cannot add a user with an email that exists', { tag: '@negative', annotation: tc('TC-API-004') }, async ({ api }) => {
   // Add a user with the email of Mia
-  const response = await api.post('/users', { token: ADMIN_TOKEN, data: { ...newUser(), email: MIA.email } });
+  const response = await api.post('/users', { token: ADMIN_TOKEN, data: { ...newUser(), email: API_USER.email } });
 
   // Check the error
   expect(response.status()).toBe(409);
@@ -49,7 +50,7 @@ test('admin cannot add a user with an email that exists', { tag: '@negative', an
 // Special: a customer may not read the list of all users
 test('customer cannot see the list of users', { tag: '@negative', annotation: tc('TC-API-005') }, async ({ api }) => {
   // Sign in as a customer
-  const signIn = await api.post('/sessions', { data: { email: MIA.email, password: MIA.password } });
+  const signIn = await api.post('/sessions', { data: API_USER });
   const { token } = sessionSchema.parse(await signIn.json());
 
   // Ask for all users

@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { parseEnv } from 'node:util';
 import { z } from 'zod';
 
 /**
@@ -95,4 +97,13 @@ export function resolveEnvironment(
   }
 
   return { env, baseURL: baseURL.origin, guardMode, defaulted };
+}
+
+/**
+ * Adds the values of a local .env file. A value that is already set (terminal, npm script) always wins.
+ * CI never reads a .env file: its settings come only from the workflow and its secrets.
+ */
+export function loadDotEnv(file: string, env: Record<string, string | undefined> = process.env): void {
+  if (env.CI || !existsSync(file)) return;
+  for (const [name, value] of Object.entries(parseEnv(readFileSync(file, 'utf8')))) env[name] ??= value;
 }
