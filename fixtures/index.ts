@@ -17,6 +17,7 @@ import { PaginationPage } from '../pages/ui-testing/pagination.page';
 import { StaticTablePage } from '../pages/ui-testing/static-table.page';
 import { JavaScriptAlertsPage } from '../pages/ui-testing/javascript-alerts.page';
 import { FullStackPage } from '../pages/full-stack-testing/full-stack.page';
+import { CancelOrderPage } from '../pages/full-stack-testing/cancel-order.page';
 import { UsersPage } from '../pages/full-stack-testing/users.page';
 import { DemoShop } from '../pages/components/demo-shop.component';
 import { CatalogPage } from '../pages/demo-shop/catalog.page';
@@ -106,6 +107,7 @@ interface QaPracticePages {
   bugReportsPage: BugReportsPage;
   usersPage: UsersPage;
   fullStackPage: FullStackPage;
+  cancelOrderPage: CancelOrderPage;
   keyboardKeysPage: KeyboardKeysPage;
   sliderPage: SliderPage;
   dragDropPage: DragDropPage;
@@ -176,6 +178,7 @@ export const test = core.extend<QaPracticePages>({
   bugReportsPage: async ({ page }, use) => use(new BugReportsPage(page)),
   usersPage: async ({ page }, use) => use(new UsersPage(page)),
   fullStackPage: async ({ page }, use) => use(new FullStackPage(page)),
+  cancelOrderPage: async ({ page }, use) => use(new CancelOrderPage(page)),
   keyboardKeysPage: async ({ page }, use) => use(new KeyboardKeysPage(page)),
   sliderPage: async ({ page }, use) => use(new SliderPage(page)),
   dragDropPage: async ({ page }, use) => use(new DragDropPage(page)),
