@@ -131,7 +131,73 @@ test.describe('CI workflow: approval label and QA Practice gating', () => {
     expect(WORKFLOW).toContain('types: [opened, synchronize, reopened, labeled, unlabeled]');
   });
 
-  test('QA Practice runs whenever quality succeeded, also when the baseline job was skipped', () => {
-    expect(job('qa-practice')).toMatch(/^ {4}if: always\(\) && needs\.quality\.result == 'success'$/m);
+  test('QA Practice runs whenever quality succeeded, also when the baseline job was skipped, unless the same files are already tested', () => {
+    expect(job('qa-practice')).toMatch(/^ {4}if: always\(\) && needs\.quality\.result == 'success' && needs\.quality\.outputs\.smoke_tested != 'true'$/m);
+  });
+});
+
+test.describe('CI workflow: smoke tests are skipped on main only for files that a green pull request tested', () => {
+  const script = stepScript('Did a green pull request test the same files?');
+  const REPO = 'owner/repo';
+  const artifact = { expired: false, workflow_run: { id: 7 } };
+  const run = (over: Record<string, unknown> = {}) => ({
+    path: '.github/workflows/ci.yml', event: 'pull_request', conclusion: 'success',
+    head_repository: { full_name: REPO }, repository: { full_name: REPO }, ...over,
+  });
+
+  /** Runs the step with a stand-in `gh` that answers both calls through the real jq filter, or fails. */
+  function lookup(artifacts: unknown[] | 'fail', answer: unknown = 'fail'): { status: number | null; same: string; calls: string } {
+    const dir = mkdtempSync(join(tmpdir(), 'ci-tested-'));
+    try {
+      writeFileSync(join(dir, 'artifacts.json'), JSON.stringify({ artifacts }));
+      writeFileSync(join(dir, 'run.json'), JSON.stringify(answer));
+      const gh = join(dir, 'gh');
+      // Called as: gh api <path> --jq <filter>. An error prints its JSON body, as the real gh does.
+      writeFileSync(gh, `#!/bin/sh
+echo "$2" >> '${dir}/calls'
+fail() { echo '{"message": "Not Found"}'; exit 1; }
+case "$2" in
+  repos/${REPO}/actions/artifacts\\?*) ${artifacts === 'fail' ? 'fail' : `jq -r "$4" '${dir}/artifacts.json'`} ;;
+  repos/${REPO}/actions/runs/7) ${answer === 'fail' ? 'fail' : `jq -r "$4" '${dir}/run.json'`} ;;
+  *) fail ;;
+esac
+`);
+      chmodSync(gh, 0o755);
+      const out = join(dir, 'output');
+      writeFileSync(out, '');
+      const r = spawnSync('bash', ['-e', '-c', script], {
+        env: { PATH: `${dir}:${process.env.PATH ?? ''}`, GITHUB_OUTPUT: out, GITHUB_REPOSITORY: REPO }, encoding: 'utf8',
+      });
+      return { status: r.status, same: /^same=(.*)$/m.exec(readFileSync(out, 'utf8'))?.[1] ?? '', calls: readFileSync(join(dir, 'calls'), 'utf8') };
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  test('the same files in a green pull request: skipped', () => {
+    const tree = spawnSync('git', ['rev-parse', 'HEAD^{tree}'], { encoding: 'utf8' }).stdout.trim();
+    const result = lookup([artifact], run());
+    expect(result).toMatchObject({ status: 0, same: 'true' });
+    expect(result.calls).toContain(`name=tested-${tree}\n`);
+  });
+
+  test('no proof, an old proof or a run that does not count: not skipped', () => {
+    expect(lookup([])).toMatchObject({ status: 0, same: 'false' });
+    expect(lookup([{ ...artifact, expired: true }], run())).toMatchObject({ status: 0, same: 'false' });
+    for (const over of [{ conclusion: 'failure' }, { conclusion: null }, { event: 'push' }, { path: '.github/workflows/other.yml' }, { head_repository: { full_name: 'fork/repo' } }]) {
+      expect(lookup([artifact], run(over)), JSON.stringify(over)).toMatchObject({ status: 0, same: 'false' });
+    }
+  });
+
+  test('GitHub does not answer: not skipped', () => {
+    expect(lookup('fail')).toMatchObject({ status: 0, same: 'false' });
+    expect(lookup([artifact], 'fail')).toMatchObject({ status: 0, same: 'false' });
+  });
+
+  test('only a push looks for a proof, and only green smoke tests of a pull request leave one for one day', () => {
+    expect(job('quality')).toMatch(/id: tested\n {8}if: github\.event_name == 'push'\n/);
+    const qa = job('qa-practice');
+    expect(qa.indexOf('name: tested-')).toBeGreaterThan(qa.indexOf('--grep @smoke'));
+    expect(qa).toMatch(/if: github\.event_name == 'pull_request'\n {8}with:\n {10}name: tested-\$\{\{ steps\.tree\.outputs\.sha \}\}\n(?: {10}.*\n)* {10}retention-days: 1\n/);
   });
 });
