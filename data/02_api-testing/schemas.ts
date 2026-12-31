@@ -67,7 +67,7 @@ export const reviewListSchema = z.strictObject({
   averageRating: z.number().nullable(),
 });
 
-const orderSummary = {
+export const orderSchema = z.strictObject({
   orderId: z.string().regex(/^ord-\d+$/),
   userId,
   status: z.enum(['created', 'paid', 'shipped', 'delivered', 'cancelled']),
@@ -75,14 +75,11 @@ const orderSummary = {
   currency: z.string(),
   createdAt: date,
   updatedAt: date,
-};
-export const orderPageSchema = pageOf(z.strictObject(orderSummary));
-
-export const orderSchema = z.strictObject({
-  ...orderSummary,
   items: z.array(z.strictObject({ sku: z.string(), name: z.string(), quantity: z.int(), unitPrice: z.number(), lineTotal: z.number() })),
   payments: z.array(z.strictObject({ id: z.int(), amount: z.number(), method: z.string(), status: z.string(), createdAt: date })),
 });
+/** An order in a list has no products and no payments. */
+export const orderPageSchema = pageOf(orderSchema.omit({ items: true, payments: true }));
 
 export const reportJobSchema = z.strictObject({ jobId: z.string(), status: z.literal('queued'), etaSeconds: z.int() });
 
