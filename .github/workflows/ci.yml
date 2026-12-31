@@ -261,6 +261,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # The fixtures of the framework open a browser for every test, also without a page
+      - run: npx playwright install --with-deps chromium
       # The public practice passwords of the local database
       - name: Read the database connections from .env.example
         run: grep -E '^(READER|WRITER)_URL=' .env.example >> "$GITHUB_ENV"
