@@ -7,7 +7,7 @@ bug drafts** that a human reviews before anything is filed.
 
 Reference application: [QA Practice](https://qapractice.hakdogan.com) (read-only, production).
 
-> Status (2026-12-29): the 46 UI Testing pages, the home page, Full Stack Testing, Users and the Demo Shop have automated tests. In total: 196 TC-IDs and 15 Bug-IDs. The 15 bugs are the known defects of the Demo Shop in Bug Hunt mode. API and DB tests are the next step.
+> Status (2026-12-31): the 46 UI Testing pages, the home page, API Testing, DB Testing, Full Stack Testing, Users and the Demo Shop have automated tests. In total: 206 TC-IDs and 15 Bug-IDs. The 15 bugs are the known defects of the Demo Shop in Bug Hunt mode.
 
 ## Latest results (2026-12-29, on a computer, local site)
 
@@ -47,7 +47,8 @@ npm run report                # open the HTML report of the latest run
 npm run report:allure         # build and open the Allure report of the latest run
 ```
 The same checks run in CI: [GitHub Actions](.github/workflows/ci.yml) or Jenkins ([Jenkinsfile](Jenkinsfile), Linux agent with Docker). AI Guard runs only on GitHub.
-On GitHub, pull requests run the `@smoke` tests against the live site, one at a time. `main` runs them only when no green pull request tested the same files in the last day. To run all tests there, start the workflow by hand: Actions → CI → Run workflow.
+On GitHub, pull requests run two groups of tests: the `@smoke` tests against the live site, one at a time, and all API and database tests against a new practice API in Docker. `main` runs them only when no green pull request tested the same files in the last day. To run all tests there, start the workflow by hand: Actions → CI → Run workflow. The Full Stack tests with a real order run only on a computer, because they need the source of the site.
+Jenkins runs the same API and database tests in every build.
 Jenkins also keeps the Playwright and Allure reports of each build (`REPORTS`, on by default). They hold raw evidence, so use it only on a private Jenkins. The Allure trend compares builds of the same suite and keeps the last 20.
 Without `TEST_ENV`, tests run with the strictest (production) policy.
 Every run writes its evidence to `evidence/runs/<runId>/` (git-ignored). Tests never delete evidence; `npm run evidence:prune` removes old runs, see the retention policy.
@@ -157,6 +158,7 @@ Docs: [architecture](docs/architecture.md) · [production guard](docs/production
 | `npm run test:ui:all` | Opens all 46 UI pages and checks that each one is healthy |
 | `npm run test:api` | The API tests. Needs the practice API in Docker, see [Run each kind of test](#run-each-kind-of-test) |
 | `npm run test:db` | The database tests. Needs the same |
+| `npm run test:api-db` | Both together, as in CI |
 | `npm run test:fullstack` | The Full Stack pages on the live site, with prepared API answers |
 | `npm run test:fullstack:local` | Real orders through page, API and database. Also needs the site on port 3200 |
 | `npm run test:cross-browser` | Firefox + WebKit (needs `npx playwright install firefox webkit`) |

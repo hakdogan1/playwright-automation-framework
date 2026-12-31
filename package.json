@@ -19,6 +19,7 @@
     "test:ui:all": "playwright test --project=qa-practice-chromium tests/01_ui-testing/00_all-ui-test/00-all-pages.spec.ts",
     "test:api": "TEST_ENV=local playwright test --project=qa-practice-chromium --project=qa-practice-fullstack-local tests/02_api-testing",
     "test:db": "playwright test --project=qa-practice-fullstack-local tests/03_db-testing",
+    "test:api-db": "TEST_ENV=local playwright test --project=qa-practice-chromium --project=qa-practice-fullstack-local tests/02_api-testing tests/03_db-testing",
     "test:fullstack": "playwright test --project=qa-practice-chromium tests/04_fullstack",
     "test:fullstack:local": "playwright test --project=qa-practice-fullstack-local tests/04_fullstack",
     "test:cross-browser": "playwright test --project=qa-practice-firefox --project=qa-practice-webkit",

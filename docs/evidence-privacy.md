@@ -38,7 +38,7 @@ Screenshots, videos, traces, `error-context.md` and HTML reports are **never** e
   - Masks them for publication and rescans them. A non-text file or any remaining finding aborts the export and removes the staging folder.
   - On success it renames the folder into place (atomic, never overwriting) and writes `EXPORT.json` (files, hashes, excluded counts).
   - It reads raw evidence only and uploads nothing.
-- **CI** (`.github/workflows/ci.yml`; not yet run on GitHub, so its behaviour there is UNKNOWN).
+- **CI** (`.github/workflows/ci.yml`).
   - The quality job runs `privacy:check`.
   - The QA job fixes one run ID per job (`PQF_RUN_ID`), so the test run and the export use the same run.
   - The export runs even when tests fail (metadata of a failed run is still useful), but only for that run ID.
