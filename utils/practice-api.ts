@@ -19,6 +19,10 @@ export class PracticeApi {
     return this.send('POST', path, options);
   }
 
+  put(path: string, options?: CallOptions): Promise<APIResponse> {
+    return this.send('PUT', path, options);
+  }
+
   patch(path: string, options?: CallOptions): Promise<APIResponse> {
     return this.send('PATCH', path, options);
   }

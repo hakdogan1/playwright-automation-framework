@@ -1,8 +1,8 @@
 // https://qapractice.hakdogan.com/api-testing/
 
 import { test, expect, tc } from '../../fixtures/api';
-import { newUser } from '../../data/02_api-testing/api.data';
-import { sessionSchema, userSchema } from '../../data/02_api-testing/schemas';
+import { ADMIN, newUser, USER_WITH_ORDERS } from '../../data/02_api-testing/api.data';
+import { changedRoleSchema, sessionSchema, userSchema } from '../../data/02_api-testing/schemas';
 import { ADMIN_TOKEN, API_USER } from '../../utils/credentials';
 import { logValue } from '../../utils/log';
 
@@ -61,5 +61,45 @@ test('customer cannot see the list of users', { tag: '@negative', annotation: tc
   const error: unknown = await response.json();
   expect(error).toMatchObject({ error: 'forbidden' });
   expect(error).not.toHaveProperty('data');
+  logValue('status', response.status());
+});
+
+// Positive: only the role changes, and the answer says who changed it
+test('admin can change the role of a user', { tag: '@destructive', annotation: tc('TC-API-015') }, async ({ api }) => {
+  // Add a customer
+  const user = newUser();
+  const created = await api.post('/users', { token: ADMIN_TOKEN, data: user });
+  const { id } = userSchema.parse(await created.json());
+
+  // Change the role
+  const response = await api.put(`/users/${id}`, { token: ADMIN_TOKEN, data: { role: 'qa' } });
+
+  // Check the answer
+  expect(response.status()).toBe(200);
+  const admin = userSchema.parse(await (await api.get(`/users/${ADMIN.id}`, { token: ADMIN_TOKEN })).json());
+  expect(changedRoleSchema.parse(await response.json())).toMatchObject({ id, role: 'qa', updatedBy: admin.email });
+
+  // Read the user again: the role is saved, the name is the same
+  const read = await api.get(`/users/${id}`, { token: ADMIN_TOKEN });
+  expect(userSchema.parse(await read.json())).toMatchObject({ ...user, id, role: 'qa' });
+
+  // Delete the user
+  const deleted = await api.delete(`/users/${id}`, { token: ADMIN_TOKEN });
+  expect(deleted.status()).toBe(204);
+  logValue('user with the new role', id);
+});
+
+// Negative: the orders still need their customer
+test('admin cannot delete a user with orders', { tag: '@negative', annotation: tc('TC-API-016') }, async ({ api }) => {
+  // Delete a customer who has orders
+  const response = await api.delete(`/users/${USER_WITH_ORDERS.id}`, { token: ADMIN_TOKEN });
+
+  // Check the error
+  expect(response.status()).toBe(409);
+  expect(await response.json()).toEqual({ error: 'conflict', message: 'This user has orders or reviews and cannot be deleted' });
+
+  // Check that the user is still there
+  const read = await api.get(`/users/${USER_WITH_ORDERS.id}`, { token: ADMIN_TOKEN });
+  expect(read.status()).toBe(200);
   logValue('status', response.status());
 });

@@ -7,7 +7,7 @@ bug drafts** that a human reviews before anything is filed.
 
 Reference application: [QA Practice](https://qapractice.hakdogan.com) (read-only, production).
 
-> Status (2026-12-31): the 46 UI Testing pages, the home page, API Testing, DB Testing, Full Stack Testing, Users and the Demo Shop have automated tests. In total: 206 TC-IDs and 15 Bug-IDs. The 15 bugs are the known defects of the Demo Shop in Bug Hunt mode.
+> Status (2026-12-31): the 46 UI Testing pages, the home page, API Testing, DB Testing, Full Stack Testing, Users and the Demo Shop have automated tests. In total: 225 TC-IDs and 15 Bug-IDs. The 15 bugs are the known defects of the Demo Shop in Bug Hunt mode.
 
 ## Latest results (2026-12-29, on a computer, local site)
 
