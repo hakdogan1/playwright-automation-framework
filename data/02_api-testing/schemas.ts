@@ -19,6 +19,22 @@ export const userSchema = z.strictObject({
   updatedAt: date,
 });
 
+export const changedRoleSchema = z.strictObject({ id: userId, role: z.string(), updatedAt: date, updatedBy: z.email() });
+
+export const addressSchema = z.strictObject({
+  id: z.int(),
+  type: z.enum(['shipping', 'billing']),
+  street: z.string(),
+  city: z.string(),
+  postalCode: z.string(),
+  country: z.string(),
+});
+export const addressListSchema = z.strictObject({ data: z.array(addressSchema) });
+
+export const categoryListSchema = z.strictObject({
+  data: z.array(z.strictObject({ id: z.int(), name: z.string(), parent: z.string().nullable(), productCount: z.int() })),
+});
+
 export const productSchema = z.strictObject({
   sku: z.string(),
   name: z.string(),
@@ -31,7 +47,27 @@ export const productSchema = z.strictObject({
   updatedAt: date,
 });
 
-export const orderSchema = z.strictObject({
+/** A list with page numbers. */
+const pageOf = <T extends z.ZodType>(item: T) =>
+  z.strictObject({ data: z.array(item), page: z.int(), limit: z.int(), total: z.int(), totalPages: z.int() });
+
+export const productPageSchema = pageOf(productSchema);
+
+export const reviewSchema = z.strictObject({
+  id: z.int(),
+  userId,
+  sku: z.string(),
+  rating: z.int(),
+  comment: z.string().nullable(),
+  createdAt: date,
+});
+export const reviewListSchema = z.strictObject({
+  data: z.array(reviewSchema.omit({ userId: true, sku: true }).extend({ firstName: z.string() })),
+  total: z.int(),
+  averageRating: z.number().nullable(),
+});
+
+const orderSummary = {
   orderId: z.string().regex(/^ord-\d+$/),
   userId,
   status: z.enum(['created', 'paid', 'shipped', 'delivered', 'cancelled']),
@@ -39,8 +75,25 @@ export const orderSchema = z.strictObject({
   currency: z.string(),
   createdAt: date,
   updatedAt: date,
+};
+export const orderPageSchema = pageOf(z.strictObject(orderSummary));
+
+export const orderSchema = z.strictObject({
+  ...orderSummary,
   items: z.array(z.strictObject({ sku: z.string(), name: z.string(), quantity: z.int(), unitPrice: z.number(), lineTotal: z.number() })),
   payments: z.array(z.strictObject({ id: z.int(), amount: z.number(), method: z.string(), status: z.string(), createdAt: date })),
 });
 
 export const reportJobSchema = z.strictObject({ jobId: z.string(), status: z.literal('queued'), etaSeconds: z.int() });
+
+export const auditPageSchema = pageOf(
+  z.strictObject({
+    id: z.int(),
+    action: z.string(),
+    entity: z.string(),
+    entityId: z.int().nullable(),
+    changedBy: z.string().nullable(),
+    details: z.record(z.string(), z.unknown()),
+    createdAt: date,
+  }),
+);
