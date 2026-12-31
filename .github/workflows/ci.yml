@@ -241,3 +241,33 @@ jobs:
           if-no-files-found: error
           include-hidden-files: false
           retention-days: 14
+
+  # The API and database tests change data, so they use a new practice API and database in Docker, never the online ones.
+  api-and-db:
+    needs: quality
+    if: always() && needs.quality.result == 'success' && needs.quality.outputs.smoke_tested != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: hakdogan1/qapractice-api
+          path: qapractice-api
+      - name: Start the practice API and its database
+        run: docker compose -f qapractice-api/docker-compose.yml up -d --build --wait
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # The fixtures of the framework open a browser for every test, also without a page
+      - run: npx playwright install --with-deps chromium
+      # The public practice passwords of the local database
+      - name: Read the database connections from .env.example
+        run: grep -E '^(READER|WRITER)_URL=' .env.example >> "$GITHUB_ENV"
+      - name: API and database tests
+        run: npm run test:api-db
+      - name: Log of the practice API
+        if: failure()
+        run: docker compose -f qapractice-api/docker-compose.yml logs --tail 100
