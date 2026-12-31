@@ -10,7 +10,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "tc:validate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/tc-validate.ts",
+    "tc:validate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/tc-validate.ts && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-counts.ts",
+    "counts": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-counts.ts --write",
     "ai:guard": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/ai-guard.ts",
     "test": "playwright test",
     "test:framework": "playwright test --project=framework",
